@@ -17,6 +17,7 @@ import { ConsentGate } from "./consent-gate";
 import { SiteNotice } from "./site-notice";
 import { NavMenu } from "./nav-menu";
 import { Brand } from "./site-chrome";
+import { ThemeToggle } from "./theme-toggle";
 
 /** Pages a suspended member can still use (the API marks them @AllowSuspended). */
 const SUSPENDED_ALLOWED = "/app/appeals";
@@ -28,6 +29,7 @@ function TopBar() {
       <div className="site-header__inner">
         <Brand />
         <div className="cluster">
+          <ThemeToggle />
           <Link className="nav__link" href="/search">
             {copy.web.shell.findServices}
           </Link>

@@ -40,8 +40,13 @@ const sizes = [
   `--focus-width: ${String(focusRing.width)}px; --focus-offset: ${String(focusRing.offset)}px;`,
 ].join(" ");
 
-/** CSS custom properties generated from the shared design tokens, light by default with a dark override. */
+/**
+ * CSS custom properties generated from the shared design tokens. Light by default; dark follows
+ * the device setting unless the visitor chose a theme (`data-theme` on <html>, ThemeToggle).
+ */
 export const themeCss = `:root { color-scheme: light dark; ${sizes} ${toCssVariables(colors.light)} }
-@media (prefers-color-scheme: dark) { :root { ${toCssVariables(colors.dark)} } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ${toCssVariables(colors.dark)} } }
+:root[data-theme="dark"] { color-scheme: dark; ${toCssVariables(colors.dark)} }
+:root[data-theme="light"] { color-scheme: light; }
 html, body { margin: 0; background: var(--color-background); color: var(--color-text); }
 body { font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }`;

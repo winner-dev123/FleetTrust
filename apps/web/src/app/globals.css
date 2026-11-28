@@ -3339,11 +3339,17 @@ h3,
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --veil-start: 98%;
     --veil-mid: 94%;
     --veil-end: 80%;
   }
+}
+
+:root[data-theme="dark"] {
+  --veil-start: 98%;
+  --veil-mid: 94%;
+  --veil-end: 80%;
 }
 
 .site-main {
@@ -4187,4 +4193,37 @@ h3,
    fall on the open right-hand side instead of under the veil. */
 .page-hero::before {
   transform: scaleX(-1);
+}
+
+/* --- Light/dark switch (components/theme-toggle.tsx) ---------------------------------------- */
+
+.theme-toggle {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.3s var(--ease-spring);
+}
+
+.theme-toggle:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+  box-shadow: 0 8px 20px -12px rgb(23 104 229 / 55%);
+}
+
+.theme-toggle:active {
+  transform: rotate(-20deg) scale(0.95);
+}
+
+.theme-toggle[aria-pressed="true"] {
+  color: #ffd27a;
 }

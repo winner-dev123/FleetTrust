@@ -34,6 +34,7 @@ export const web = {
     footerExplore: "Explore",
     footerSupport: "Support",
     footerLegal: "Legal",
+    darkMode: "Dark mode",
   },
 
   errors: {
