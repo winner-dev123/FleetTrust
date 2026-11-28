@@ -8,6 +8,7 @@ import { useSession } from "@/lib/session";
 
 import { Icon } from "./icon";
 import { NavMenu } from "./nav-menu";
+import { ThemeToggle } from "./theme-toggle";
 
 export function SkipLink() {
   return (
@@ -59,6 +60,7 @@ export function SiteHeader() {
           />
         </div>
         <div className="site-header__account">
+          <ThemeToggle />
           <Link className="site-header__emergency" href="/emergency">
             {copy.web.site.emergencyHelp}
           </Link>

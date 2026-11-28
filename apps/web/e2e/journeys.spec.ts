@@ -19,6 +19,22 @@ test.afterAll(async () => {
   await expectNoContractErrors();
 });
 
+test("visitors can switch to dark mode and the choice is remembered", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/how-it-works");
+  const toggle = page.getByRole("button", { name: "Dark mode" }).first();
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  // Applied before the first paint on the next page, and switchable back.
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Dark mode" }).first().click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
 test("the home search suggests services, providers and places while typing", async ({ page }) => {
   await page.goto("/");
 

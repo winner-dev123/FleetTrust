@@ -5,6 +5,7 @@ import { DM_Sans, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { Motion } from "@/components/motion";
+import { THEME_BOOT_SCRIPT } from "@/lib/theme-boot";
 import { SkipLink } from "@/components/site-chrome";
 import { FirebaseSessionProvider } from "@/lib/session";
 
@@ -31,9 +32,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${manrope.variable}`}>
+    // suppressHydrationWarning: the boot script may set data-theme before React hydrates.
+    <html lang="en" className={`${dmSans.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         <style>{themeCss}</style>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>
       <body>
         <SkipLink />
