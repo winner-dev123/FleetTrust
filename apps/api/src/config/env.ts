@@ -114,7 +114,9 @@ export const apiEnvSchema = z
      * Map and geocoding adapter (OQ-13: vendor not chosen yet). `stub` geocodes a small built-in
      * list of cities; it is refused in production.
      */
-    MAP_PROVIDER: z.enum(["stub"]).default("stub"),
+    /** `stub`: a few known places (development, tests). `photon`: worldwide places (OpenStreetMap). */
+    MAP_PROVIDER: z.enum(["stub", "photon"]).default("stub"),
+    PHOTON_URL: z.url({ protocol: /^https$/ }).default("https://photon.komoot.io"),
     /** XYZ tile template handed to clients, e.g. https://tiles.example.com/{z}/{x}/{y}.png. */
     MAP_TILE_URL: z.url({ protocol: /^https$/ }).optional(),
     MAP_ATTRIBUTION: z.string().min(1).max(300).optional(),

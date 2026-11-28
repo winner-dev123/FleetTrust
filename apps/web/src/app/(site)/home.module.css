@@ -151,6 +151,7 @@
 }
 
 .inputWrap {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -1264,4 +1265,29 @@
       var(--color-background),
       color-mix(in srgb, var(--color-primary) 3%, var(--color-background))
     );
+}
+
+/*
+ * Narrow screens: the search button sits under the fields, so a floating suggestion list would
+ * cover it. The list opens in the flow instead and pushes the button down.
+ */
+@media (max-width: 1000px) {
+  .inputWrap {
+    flex-wrap: wrap;
+  }
+
+  .inputWrap input {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  .inputWrap :global(.suggest-popover) {
+    position: static;
+    flex-basis: 100%;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin-top: 8px;
+    box-shadow: 0 12px 28px -18px rgb(16 33 61 / 35%);
+  }
 }

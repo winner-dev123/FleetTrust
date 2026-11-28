@@ -26,6 +26,8 @@ import {
   fleetDashboardSchema,
   geocodeResultSchema,
   groupSchema,
+  placeSuggestionsSchema,
+  serviceSuggestionsSchema,
   inboxSchema,
   incidentSchema,
   INCIDENT_CATEGORY_LABELS,
@@ -611,6 +613,40 @@ route("GET", "/v1/geo/geocode", false, ({ query }) => ({
         },
       ]
     : [],
+}));
+route("GET", "/v1/search/suggest/services", false, ({ query }) => {
+  const q = (query.get("q") ?? "").toLowerCase();
+  return {
+    schema: serviceSuggestionsSchema,
+    body: {
+      services: "brake pad replacement".includes(q)
+        ? [{ name: "Brake pad replacement", category: "workshop" }]
+        : [],
+      providers: [
+        { name: "Acme Garage", slug: "acme-garage", locality: "Woodstock" },
+        { name: "Cape Tow", slug: "cape-tow", locality: "Salt River" },
+      ].filter((p) => p.name.toLowerCase().includes(q)),
+    },
+  };
+});
+route("GET", "/v1/search/suggest/places", false, ({ query }) => ({
+  schema: placeSuggestionsSchema,
+  body: {
+    attribution: "© OpenStreetMap contributors",
+    places: [
+      {
+        label: "Woodstock, South Africa",
+        location: { lat: -33.93, lng: 18.45 },
+        countryCode: "ZA",
+      },
+      {
+        label: "Salt River, South Africa",
+        location: { lat: -33.93, lng: 18.46 },
+        countryCode: "ZA",
+      },
+      { label: "Cape Town, South Africa", location: CAPE_TOWN, countryCode: "ZA" },
+    ].filter((p) => p.label.toLowerCase().includes((query.get("q") ?? "").toLowerCase())),
+  },
 }));
 for (const full of [false, true]) {
   route("GET", `/v1/search/providers${full ? "/full" : ""}`, full, ({ query }) => {

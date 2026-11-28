@@ -6,6 +6,9 @@ import {
   routeSearchRequestSchema,
   type RouteSearchResponse,
   searchProvidersQuerySchema,
+  type PlaceSuggestions,
+  type ServiceSuggestions,
+  suggestQuerySchema,
 } from "@fleettrust/types";
 import { Body, Controller, Get, HttpCode, Inject, Post, Query } from "@nestjs/common";
 
@@ -15,6 +18,7 @@ import { parseBody } from "../../platform/validation.js";
 import { Public } from "../identity/index.js";
 import { RouteSearchService } from "./route-search.service.js";
 import { SearchService } from "./search.service.js";
+import { SuggestService } from "./suggest.service.js";
 
 /**
  * Provider search. Visitors get approximate locations and distances (OQ-11); signed-in users
@@ -36,6 +40,29 @@ export class SearchController {
   @RateLimit({ name: "search", limit: 120, windowSeconds: 60, by: "user" })
   full(@Query() query: unknown): Promise<ProviderSearchPage> {
     return this.search.search(parseBody(searchProvidersQuerySchema, query), true);
+  }
+}
+
+/**
+ * Type-ahead suggestions for the search boxes: services and providers, and places. Public data
+ * only. The higher limit allows for typing; clients wait for a pause before asking.
+ */
+@Controller("v1/search/suggest")
+export class SuggestController {
+  constructor(private readonly suggest: SuggestService) {}
+
+  @Get("services")
+  @Public()
+  @RateLimit({ name: "suggest", limit: 120, windowSeconds: 60, by: "ip" })
+  services(@Query() query: unknown): Promise<ServiceSuggestions> {
+    return this.suggest.services(parseBody(suggestQuerySchema, query));
+  }
+
+  @Get("places")
+  @Public()
+  @RateLimit({ name: "suggest", limit: 120, windowSeconds: 60, by: "ip" })
+  places(@Query() query: unknown): Promise<PlaceSuggestions> {
+    return this.suggest.places(parseBody(suggestQuerySchema, query));
   }
 }
 
