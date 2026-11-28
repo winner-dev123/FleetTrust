@@ -3324,13 +3324,15 @@ h3,
  */
 
 :root {
-  --veil-start: 98%;
-  --veil-mid: 88%;
-  --veil-end: 30%;
-  --art-route-light: url("/images/bg-route-light.webp");
-  --art-route-warm: url("/images/bg-route-warm.webp");
-  --art-ribbons: url("/images/bg-ribbons-dark.webp");
-  --ribbon-veil: linear-gradient(90deg, rgb(8 31 68 / 95%), rgb(11 51 109 / 84%));
+  --veil-start: 96%;
+  --veil-mid: 86%;
+  --veil-end: 6%;
+  /* Banner photos (Unsplash License; sources in docs/product/image-credits.md). */
+  --art-route-light: url("/images/photo-coastal-road.webp");
+  --art-route-warm: url("/images/photo-workshop.webp");
+  --art-dusk: url("/images/photo-dusk-road.webp");
+  --art-ribbons: url("/images/photo-night-highway.webp");
+  --ribbon-veil: linear-gradient(90deg, rgb(8 31 68 / 94%) 35%, rgb(11 51 109 / 62%));
   --on-ribbon: #fff;
   --on-ribbon-muted: #c9d8ea;
   --on-ribbon-kicker: #8cc6ff;
@@ -3387,13 +3389,14 @@ h3,
   background: linear-gradient(
     90deg,
     color-mix(in srgb, var(--color-background) var(--veil-start), transparent) 0%,
-    color-mix(in srgb, var(--color-background) var(--veil-mid), transparent) 46%,
+    color-mix(in srgb, var(--color-background) var(--veil-mid), transparent) 50%,
     color-mix(in srgb, var(--color-background) var(--veil-end), transparent) 100%
   );
 }
 
 .feature-hero--route-light::before {
-  background-position: center 70%;
+  background-image: var(--art-dusk);
+  background-position: center 62%;
 }
 
 .feature-hero--route-warm::before {
@@ -3695,7 +3698,7 @@ h3,
       color-mix(in srgb, var(--color-background) var(--veil-mid), transparent) 56%,
       color-mix(in srgb, var(--color-background) var(--veil-end), transparent)
     ),
-    var(--art-route-warm) center / cover fixed;
+    var(--art-route-light) center 60% / cover fixed;
 }
 
 .emergency-page::before {
@@ -4178,4 +4181,10 @@ h3,
   .suggest-list__option[aria-selected="true"] {
     outline: 2px solid Highlight;
   }
+}
+
+/* The coastal road photo is mirrored where the text sits on the left, so the cliffs and the road
+   fall on the open right-hand side instead of under the veil. */
+.page-hero::before {
+  transform: scaleX(-1);
 }
