@@ -43,6 +43,12 @@ export {
   searchTerms,
   thinLine,
 } from "./search.js";
+export {
+  type PlaceSuggestionRow,
+  type ServiceSuggestionRows,
+  suggestPlaces,
+  suggestServices,
+} from "./suggest.js";
 export { distanceMeters, geographyOf, withinBoundingBox, withinMeters } from "./spatial.js";
 export {
   assertSameTenant,

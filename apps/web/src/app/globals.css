@@ -4087,3 +4087,95 @@ h3,
 .topic-pills {
   margin-top: var(--space-xl);
 }
+
+/* --- Type-ahead suggestions (components/suggest-input.tsx) -------------------------------- */
+
+.suggest-popover {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 14px);
+  left: -12px;
+  width: max(calc(100% + 24px), 360px);
+  max-width: calc(100vw - 32px);
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--color-border) 85%, transparent);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow:
+    0 28px 60px -24px rgb(16 33 61 / 38%),
+    0 6px 16px -8px rgb(16 33 61 / 12%);
+  animation: ft-pop 0.18s var(--ease-out);
+}
+
+.suggest-popover[hidden] {
+  display: none;
+}
+
+.suggest-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggest-popover__footer {
+  margin: 4px 0 0;
+  padding: 6px 10px 2px;
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.suggest-list > li + li {
+  margin-top: 2px;
+}
+
+.suggest-list__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: var(--color-text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* The highlighted option (mouse or arrow keys) is tinted and edged (WCAG 2.4.7). */
+.suggest-list__option[aria-selected="true"] {
+  background: color-mix(in srgb, var(--color-primary) 9%, var(--color-surface));
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+.suggest-list__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+}
+
+.suggest-list__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggest-list__detail {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .suggest-list__option[aria-selected="true"] {
+    outline: 2px solid Highlight;
+  }
+}

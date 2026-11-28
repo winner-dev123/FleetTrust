@@ -13,6 +13,7 @@ import {
   type MyOrganization,
   type PlanDto,
   type ProviderSearchPage,
+  type ServiceSuggestions,
 } from "@fleettrust/types";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -432,5 +433,59 @@ describe("map adapter", () => {
     const config = (await request(t.server).get("/v1/geo/map-config").expect(200))
       .body as MapConfig;
     expect(config).toEqual({ provider: "stub", tileUrl: null, attribution: null });
+  });
+});
+
+describe("type-ahead suggestions", () => {
+  const services = async (q: string) =>
+    (
+      await request(t.server)
+        .get(`/v1/search/suggest/services?q=${encodeURIComponent(q)}`)
+        .expect(200)
+    ).body as ServiceSuggestions;
+  const places = async (q: string) =>
+    (
+      await request(t.server)
+        .get(`/v1/search/suggest/places?q=${encodeURIComponent(q)}`)
+        .expect(200)
+    ).body as { places: GeocodeResult[]; attribution: string | null };
+
+  it("suggests published services, providers and places, never from suspended providers", async () => {
+    const owner = person("suggest-owner");
+    const { orgId } = await publish(owner, {
+      slug: "zebra-brakes",
+      at: { lng: 18.4712, lat: -33.9347 },
+      offering: "Zebra brake bleed",
+    });
+
+    expect(await services("zebra")).toEqual({
+      services: [{ name: "Zebra brake bleed", category: "workshop" }],
+      providers: [{ name: "zebra brakes", slug: "zebra-brakes", locality: "Testville" }],
+    });
+    // LIKE wildcards are matched literally.
+    expect(await services("%%")).toEqual({ services: [], providers: [] });
+
+    // Places where providers are (with the country name), then the map adapter's places.
+    const testville = await places("testv");
+    expect(testville.places[0]).toMatchObject({
+      label: "Testville, South Africa",
+      countryCode: "ZA",
+    });
+    // The stub geocoder needs no credit; Photon would add "© OpenStreetMap contributors".
+    expect(testville.attribution).toBeNull();
+    expect((await places("cape")).places[0]).toMatchObject({ label: "Cape Town, South Africa" });
+
+    await t.db.db
+      .update(organizations)
+      .set({ status: "suspended" })
+      .where(eq(organizations.id, orgId));
+    expect(await services("zebra")).toEqual({ services: [], providers: [] });
+    await t.db.db
+      .update(organizations)
+      .set({ status: "active" })
+      .where(eq(organizations.id, orgId));
+
+    await request(t.server).get("/v1/search/suggest/places?q=x").expect(400);
+    await request(t.server).get("/v1/search/suggest/services?q=ab&limit=99").expect(400);
   });
 });

@@ -19,6 +19,38 @@ test.afterAll(async () => {
   await expectNoContractErrors();
 });
 
+test("the home search suggests services, providers and places while typing", async ({ page }) => {
+  await page.goto("/");
+
+  // A place, picked with the keyboard, carries its coordinates to the search.
+  const where = page.getByRole("combobox", { name: "Where?" });
+  await where.fill("wood");
+  const place = page.getByRole("option", { name: /Woodstock, South Africa/ });
+  await expect(place).toBeVisible();
+  await expect(page.getByText("© OpenStreetMap contributors")).toBeVisible();
+  await where.press("ArrowDown");
+  await expect(place).toHaveAttribute("aria-selected", "true");
+  await where.press("Enter");
+  await expect(where).toHaveValue("Woodstock, South Africa");
+  await expect(place).toBeHidden();
+
+  // A category is sent as a filter.
+  const what = page.getByRole("combobox", { name: "What do you need?" });
+  await what.fill("tow");
+  await page.getByRole("option", { name: /Towing/ }).click();
+  await expect(what).toHaveValue("Towing");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page).toHaveURL(/category=towing/);
+  await expect(page).toHaveURL(/lat=-33\.93/);
+  await expect(page.getByRole("radio", { name: "Towing" })).toBeChecked();
+
+  // A provider opens the profile directly.
+  await page.goto("/");
+  await page.getByRole("combobox", { name: "What do you need?" }).fill("acme");
+  await page.getByRole("option", { name: /Acme Garage/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Acme Garage" })).toBeVisible();
+});
+
 test("a visitor finds a provider, uses the map and sees what was verified", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("What do you need?").fill("brakes");

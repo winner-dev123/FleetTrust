@@ -50,6 +50,7 @@ describe("loadApiEnv", () => {
       WORKER_RUN_MS: 50_000,
       VERIFICATION_DOCUMENT_RETENTION_DAYS: 90,
       MAP_PROVIDER: "stub",
+      PHOTON_URL: "https://photon.komoot.io",
       ROUTING_PROVIDER: "none",
       ROUTING_TIMEOUT_MS: 4000,
       PUSH_PROVIDER: "log",

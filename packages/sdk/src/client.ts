@@ -332,6 +332,11 @@ import {
   type GeocodeResult,
   geocodeQuerySchema,
   geocodeResultSchema,
+  type PlaceSuggestions,
+  placeSuggestionsSchema,
+  type ServiceSuggestions,
+  serviceSuggestionsSchema,
+  suggestQuerySchema,
   type MapConfig,
   mapConfigSchema,
   type ProviderSearchPage,
@@ -619,6 +624,13 @@ export interface ApiClient {
   /** Place-name lookup through the map adapter (search near the result). */
   geocode(query: string, options?: { country?: string; limit?: number }): Promise<GeocodeResult[]>;
   mapConfig(): Promise<MapConfig>;
+  /** Type-ahead for "what": service names and providers from published catalogs. */
+  suggestServices(query: string, options?: { limit?: number }): Promise<ServiceSuggestions>;
+  /** Type-ahead for "where": places with providers (rounded) and map-adapter places. */
+  suggestPlaces(
+    query: string,
+    options?: { country?: string; limit?: number },
+  ): Promise<PlaceSuggestions>;
   /**
    * Providers along a route (signed in). Check `mode`: `waypoints` means routing was
    * unavailable and results are point searches around the stops. Always show `disclaimer`.
@@ -1874,6 +1886,27 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
         method: "GET",
         path: `/v1/geo/geocode?${params.toString()}`,
         schema: z.array(geocodeResultSchema),
+        authenticated: false,
+      });
+    },
+    suggestServices: async (q, options) => {
+      const parsed = suggestQuerySchema.parse({ q, ...options });
+      const params = new URLSearchParams({ q: parsed.q, limit: String(parsed.limit) });
+      return send({
+        method: "GET",
+        path: `/v1/search/suggest/services?${params.toString()}`,
+        schema: serviceSuggestionsSchema,
+        authenticated: false,
+      });
+    },
+    suggestPlaces: async (q, options) => {
+      const parsed = suggestQuerySchema.parse({ q, ...options });
+      const params = new URLSearchParams({ q: parsed.q, limit: String(parsed.limit) });
+      if (parsed.country) params.set("country", parsed.country);
+      return send({
+        method: "GET",
+        path: `/v1/search/suggest/places?${params.toString()}`,
+        schema: placeSuggestionsSchema,
         authenticated: false,
       });
     },

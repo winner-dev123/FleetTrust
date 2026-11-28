@@ -167,3 +167,37 @@ export const mapConfigSchema = z.object({
 export type MapConfig = z.infer<typeof mapConfigSchema>;
 
 export const searchErrorReasonSchema = z.enum(["invalid_cursor"]);
+
+/**
+ * Type-ahead suggestions for the search boxes. Services come from what published, active
+ * providers offer; places from where they have branches (rounded locations only) plus the
+ * map adapter's places. Public data only, so visitors can use it.
+ */
+export const suggestQuerySchema = z
+  .object({
+    q: z.string().trim().min(2).max(100),
+    country: z
+      .string()
+      .regex(/^[A-Z]{2}$/)
+      .optional(),
+    limit: z.coerce.number().int().min(1).max(8).default(6),
+  })
+  .strict();
+export type SuggestQuery = z.infer<typeof suggestQuerySchema>;
+
+export const serviceSuggestionsSchema = z.object({
+  /** Service names providers publish (for example "Brake pad replacement"). */
+  services: z.array(z.object({ name: z.string(), category: z.enum(PROVIDER_CATEGORIES) })),
+  /** Providers whose trading name matches; choosing one opens the profile. */
+  providers: z.array(
+    z.object({ name: z.string(), slug: z.string(), locality: z.string().nullable() }),
+  ),
+});
+export type ServiceSuggestions = z.infer<typeof serviceSuggestionsSchema>;
+
+export const placeSuggestionsSchema = z.object({
+  places: z.array(geocodeResultSchema),
+  /** Credit for the place data (for example "© OpenStreetMap contributors"), shown with them. */
+  attribution: z.string().nullable(),
+});
+export type PlaceSuggestions = z.infer<typeof placeSuggestionsSchema>;

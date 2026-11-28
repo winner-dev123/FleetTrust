@@ -4,12 +4,14 @@ SRS F-040..F-042, FR-06. Route-corridor search builds on this: [routes-and-lists
 
 ## API
 
-| Route                                    | Auth                  | Notes                                                           |
-| ---------------------------------------- | --------------------- | --------------------------------------------------------------- |
-| `GET /v1/search/providers`               | public, 60/min per IP | Visitor view: approximate locations and distances               |
-| `GET /v1/search/providers/full`          | signed in, 120/min    | Exact locations and distances                                   |
-| `GET /v1/geo/geocode?q=&country=&limit=` | public, 30/min per IP | Place name → `[{ label, location, countryCode }]` (map adapter) |
-| `GET /v1/geo/map-config`                 | public                | `{ provider, tileUrl, attribution }` for client maps            |
+| Route                                       | Auth                   | Notes                                                                                                    |
+| ------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------- |
+| `GET /v1/search/providers`                  | public, 60/min per IP  | Visitor view: approximate locations and distances                                                        |
+| `GET /v1/search/providers/full`             | signed in, 120/min     | Exact locations and distances                                                                            |
+| `GET /v1/geo/geocode?q=&country=&limit=`    | public, 30/min per IP  | Place name → `[{ label, location, countryCode }]` (map adapter)                                          |
+| `GET /v1/geo/map-config`                    | public                 | `{ provider, tileUrl, attribution }` for client maps                                                     |
+| `GET /v1/search/suggest/services?q=`        | public, 120/min per IP | Type-ahead: published service names and providers (`{ services, providers }`)                            |
+| `GET /v1/search/suggest/places?q=&country=` | public, 120/min per IP | Type-ahead: towns with providers (rounded locations) then map-adapter places (`{ places, attribution }`) |
 
 ### Search parameters
 
@@ -122,10 +124,15 @@ Limit
 
 ## Map adapter
 
-| Variable          | Default | Notes                                                                                       |
-| ----------------- | ------- | ------------------------------------------------------------------------------------------- |
-| `MAP_PROVIDER`    | `stub`  | Only `stub` until the vendor is chosen (OQ-13). It geocodes a small built-in list of cities |
-| `MAP_TILE_URL`    | none    | https XYZ template given to clients. **Required in production**                             |
-| `MAP_ATTRIBUTION` | none    | Attribution text the vendor requires                                                        |
+| Variable          | Default                    | Notes                                                                                                                                              |
+| ----------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MAP_PROVIDER`    | `stub`                     | `stub`: a small built-in list of cities (development, tests). `photon`: worldwide places from OpenStreetMap through Photon (deployed environments) |
+| `PHOTON_URL`      | `https://photon.komoot.io` | Photon server. The public one is free with fair use; self-host or switch vendor before heavy traffic                                               |
+| `MAP_TILE_URL`    | none                       | https XYZ template given to clients. **Required in production**                                                                                    |
+| `MAP_ATTRIBUTION` | none                       | Attribution text the vendor requires                                                                                                               |
 
 Example: `MAP_TILE_URL=https://tiles.example.com/{z}/{x}/{y}.png`, `MAP_ATTRIBUTION=© Example Maps`.
+
+### Photon (worldwide places)
+
+Only the API calls Photon, so visitors' IP addresses never reach it; it receives the typed text only. Requests ask for places (`osm_tag=place`, English names), time out after 3 s and return no places on failure. Answers are cached in memory for a day (500 entries) to stay within fair use; the clients wait for a pause in typing and the routes are rate limited per IP. The data is ODbL: place suggestions carry `attribution` ("© OpenStreetMap contributors"), which the web app shows under the list.

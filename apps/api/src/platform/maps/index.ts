@@ -1,1 +1,7 @@
-export { MAP_PROVIDER, type MapProvider, MapsModule, StubMapProvider } from "./maps.js";
+export {
+  MAP_PROVIDER,
+  type MapProvider,
+  MapsModule,
+  PhotonMapProvider,
+  StubMapProvider,
+} from "./maps.js";

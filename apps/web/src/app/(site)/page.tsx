@@ -10,6 +10,7 @@ import { PHOTOS } from "@/lib/photos";
 import heroImage from "../../../public/images/fleettrust-hero.webp";
 import mechanicImage from "../../../public/images/fleettrust-mechanic.webp";
 import roadsideImage from "../../../public/images/fleettrust-roadside.webp";
+import { HomeSearch } from "./home-search";
 import styles from "./home.module.css";
 
 const t = copy.web.home;
@@ -55,32 +56,7 @@ export default function HomePage() {
               {t.titleRest} <em>{t.titleEm}</em>
             </h1>
             <p className={cls("lead")}>{t.intro}</p>
-            <form className={cls("searchPanel")} action="/search" method="get" role="search">
-              <div className={cls("searchField")}>
-                <label htmlFor="home-q">{t.whatLabel}</label>
-                <div className={cls("inputWrap")}>
-                  <Icon name="search" size={21} />
-                  <input id="home-q" name="q" maxLength={100} placeholder={t.whatPlaceholder} />
-                </div>
-              </div>
-              <div className={cls("divider")} />
-              <div className={`${cls("searchField")} ${cls("location")}`}>
-                <label htmlFor="home-where">{t.whereLabel}</label>
-                <div className={cls("inputWrap")}>
-                  <Icon name="pin" size={21} />
-                  <input
-                    id="home-where"
-                    name="where"
-                    maxLength={100}
-                    autoComplete="address-level2"
-                    placeholder={t.wherePlaceholder}
-                  />
-                </div>
-              </div>
-              <button className={cls("searchButton")} type="submit">
-                {t.search} <Icon name="arrow" size={19} />
-              </button>
-            </form>
+            <HomeSearch />
             <div className={cls("trustRow")}>
               <span className={cls("badges")} aria-hidden="true">
                 <span>
