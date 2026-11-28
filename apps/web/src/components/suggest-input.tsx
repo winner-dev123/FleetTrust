@@ -24,6 +24,7 @@ export interface Suggestion {
 
 const MIN_CHARS = 2;
 const DEBOUNCE_MS = 200;
+const CLOSE_DELAY_MS = 200;
 
 /**
  * Text input with a suggestion list (WAI-ARIA combobox, list autocomplete). Suggestions load
@@ -60,7 +61,15 @@ export function SuggestInput({
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const request = useRef(0);
+  const closing = useRef<number | undefined>(undefined);
   const short = value.trim().length < MIN_CHARS;
+
+  useEffect(() => {
+    const timer = closing;
+    return () => {
+      window.clearTimeout(timer.current);
+    };
+  }, []);
 
   useEffect(() => {
     const query = value.trim();
@@ -131,11 +140,17 @@ export function SuggestInput({
           setActive(-1);
         }}
         onFocus={() => {
+          window.clearTimeout(closing.current);
           setOpen(true);
         }}
         onBlur={() => {
-          setOpen(false);
-          setActive(-1);
+          // Close a moment later: where the list sits in the page flow (narrow screens),
+          // closing at once would move the button being tapped and swallow the tap.
+          window.clearTimeout(closing.current);
+          closing.current = window.setTimeout(() => {
+            setOpen(false);
+            setActive(-1);
+          }, CLOSE_DELAY_MS);
         }}
         onKeyDown={onKeyDown}
       />
