@@ -42,7 +42,7 @@ const sizes = [
 
 /**
  * CSS custom properties generated from the shared design tokens. Light by default; dark follows
- * the device setting unless the visitor chose a theme (`data-theme` on <html>, ThemeToggle).
+ * the device setting unless the visitor chose a theme (`data-theme` on <html>, DisplaySettings).
  */
 export const themeCss = `:root { color-scheme: light dark; ${sizes} ${toCssVariables(colors.light)} }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ${toCssVariables(colors.dark)} } }

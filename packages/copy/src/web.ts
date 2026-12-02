@@ -34,7 +34,16 @@ export const web = {
     footerExplore: "Explore",
     footerSupport: "Support",
     footerLegal: "Legal",
-    darkMode: "Dark mode",
+    displaySettings: "Display settings",
+    closeSettings: "Close display settings",
+    theme: "Theme",
+    themeLight: "Light",
+    themeDark: "Dark",
+    themeSystem: "Match my device",
+    panelSide: "Panel position",
+    sideLeft: "Left",
+    sideRight: "Right",
+    settingsSaved: "Saved in this browser only.",
   },
 
   errors: {
