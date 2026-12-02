@@ -19,20 +19,31 @@ test.afterAll(async () => {
   await expectNoContractErrors();
 });
 
-test("visitors can switch to dark mode and the choice is remembered", async ({ page }) => {
+test("display settings switch the theme and the panel side, and are remembered", async ({
+  page,
+}) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/how-it-works");
-  const toggle = page.getByRole("button", { name: "Dark mode" }).first();
-  await expect(toggle).toHaveAttribute("aria-pressed", "false");
-  await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  const button = page.getByRole("button", { name: "Display settings" }).first();
+  await button.click();
+  const panel = page.getByRole("dialog", { name: "Display settings" });
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole("radio", { name: "Match my device" })).toBeChecked();
 
-  // Applied before the first paint on the next page, and switchable back.
+  await panel.getByText("Dark", { exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await panel.getByText("Left", { exact: true }).click();
+  await expect(page.locator("dialog.settings-drawer--left")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(button).toBeFocused();
+
+  // Applied before the first paint on the next page; "Match my device" clears the choice.
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.getByRole("button", { name: "Dark mode" }).first().click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Display settings" }).first().click();
+  await page.getByRole("dialog", { name: "Display settings" }).getByText("Match my device").click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme", /.+/);
 });
 
 test("the home search suggests services, providers and places while typing", async ({ page }) => {

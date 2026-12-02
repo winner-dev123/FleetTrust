@@ -41,6 +41,16 @@ export default function HomePage() {
   return (
     <div className={cls("home")}>
       <section className={cls("hero")} aria-labelledby="hero-heading">
+        {/* The photo is the whole banner background; a veil keeps the text side readable. */}
+        <Image
+          className={cls("heroImage")}
+          src={heroImage}
+          alt={t.heroImageAlt}
+          fill
+          priority
+          sizes="100vw"
+        />
+        <div className={cls("heroVeil")} aria-hidden="true" />
         <div className={cls("heroGlow")} />
         <div className={`${cls("container")} ${cls("heroGrid")}`}>
           <div className={cls("heroCopy")}>
@@ -76,14 +86,6 @@ export default function HomePage() {
             </div>
           </div>
           <div className={cls("heroVisual")}>
-            <div className={cls("heroShape")} />
-            <Image
-              className={cls("heroImage")}
-              src={heroImage}
-              alt={t.heroImageAlt}
-              priority
-              sizes="(max-width: 760px) 96vw, 50vw"
-            />
             <div className={`${cls("floatingCard")} ${cls("verifiedCard")}`}>
               <span className={cls("floatingIcon")}>
                 <Icon name="shield" size={22} />

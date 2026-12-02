@@ -4195,9 +4195,9 @@ h3,
   transform: scaleX(-1);
 }
 
-/* --- Light/dark switch (components/theme-toggle.tsx) ---------------------------------------- */
+/* --- Display settings (components/display-settings.tsx) ---------------------------------- */
 
-.theme-toggle {
+.settings-button {
   display: inline-grid;
   flex: none;
   place-items: center;
@@ -4215,15 +4215,240 @@ h3,
     transform 0.3s var(--ease-spring);
 }
 
-.theme-toggle:hover {
+.settings-button:hover,
+.settings-button[aria-expanded="true"] {
   border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
   box-shadow: 0 8px 20px -12px rgb(23 104 229 / 55%);
 }
 
-.theme-toggle:active {
-  transform: rotate(-20deg) scale(0.95);
+.settings-button:hover svg {
+  transform: rotate(-12deg);
 }
 
-.theme-toggle[aria-pressed="true"] {
-  color: #ffd27a;
+.settings-button svg {
+  transition: transform 0.3s var(--ease-spring);
+}
+
+/* A full-height panel that slides in from the chosen side. */
+.settings-drawer {
+  position: fixed;
+  inset: 0 auto 0 auto;
+  width: min(360px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  overflow: visible;
+}
+
+.settings-drawer--right {
+  right: 0;
+  left: auto;
+}
+
+.settings-drawer--left {
+  left: 0;
+  right: auto;
+}
+
+.settings-drawer::backdrop {
+  background: rgb(8 16 32 / 45%);
+}
+
+.settings-drawer[open] .settings-drawer__panel {
+  animation: settings-in-right 0.32s var(--ease-out);
+}
+
+.settings-drawer--left[open] .settings-drawer__panel {
+  animation-name: settings-in-left;
+}
+
+@keyframes settings-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes settings-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.settings-drawer__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  height: 100%;
+  overflow-y: auto;
+  padding: 22px 22px 28px;
+  background: var(--color-surface);
+  box-shadow: 0 0 60px rgb(8 16 32 / 30%);
+}
+
+.settings-drawer--right .settings-drawer__panel {
+  border-left: 1px solid var(--color-border);
+}
+
+.settings-drawer--left .settings-drawer__panel {
+  border-right: 1px solid var(--color-border);
+}
+
+.settings-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.settings-drawer__head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.settings-drawer__close {
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.settings-drawer__close:hover {
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+}
+
+.settings-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings-group legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.settings-options {
+  display: grid;
+  gap: 10px;
+}
+
+.settings-options--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.settings-options--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.settings-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 84px;
+  padding: 12px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.settings-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.settings-option:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-border));
+}
+
+.settings-option:has(input:checked) {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+.settings-option:has(input:focus-visible) {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.settings-option svg {
+  color: var(--color-primary);
+}
+
+/* A tiny page sketch showing which side the panel opens on. */
+.settings-side {
+  position: relative;
+  width: 44px;
+  height: 30px;
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
+  opacity: 0.75;
+}
+
+.settings-side::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 12px;
+  border-radius: 2px;
+  background: var(--color-primary);
+}
+
+.settings-side--left::after {
+  left: 3px;
+}
+
+.settings-side--right::after {
+  right: 3px;
+}
+
+.settings-drawer__note {
+  margin: auto 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+@media (forced-colors: active) {
+  .settings-option:has(input:checked) {
+    outline: 2px solid Highlight;
+  }
 }
