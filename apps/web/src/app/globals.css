@@ -4452,3 +4452,120 @@ h3,
     outline: 2px solid Highlight;
   }
 }
+
+/* --- Search page: one search bar, like the home page ------------------------------------- */
+
+.search-hero__form {
+  padding: 10px;
+  border-radius: 22px;
+}
+
+.search-hero__fields {
+  gap: 0;
+  align-items: stretch;
+}
+
+.search-hero__fields > .field {
+  position: relative;
+  gap: 2px;
+  padding: 10px 18px 8px;
+  border-radius: 14px;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.search-hero__fields > .field + .field::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 1px;
+  background: var(--color-border);
+}
+
+.search-hero__fields > .field:hover {
+  background: var(--color-surface-sunken);
+}
+
+/* The whole segment shows focus, so the input itself needs no box. */
+.search-hero__fields > .field:focus-within {
+  background: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface));
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.search-hero__fields > .field:has(.input[aria-invalid="true"]) {
+  box-shadow: inset 0 0 0 2px var(--color-danger);
+}
+
+.search-hero__fields > .field:focus-within::before,
+.search-hero__fields > .field:focus-within + .field::before {
+  opacity: 0;
+}
+
+.search-hero__fields .field__label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.search-hero__fields .field__hint {
+  font-size: 12px;
+}
+
+.search-hero__fields .field__label .small {
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.search-hero__fields .input,
+.search-hero__fields .input:hover,
+.search-hero__fields .input:focus-visible,
+.search-hero__fields .input[aria-invalid="true"] {
+  min-height: 36px;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.search-hero__fields > .btn {
+  align-self: center;
+  min-height: 56px;
+  margin-left: 8px;
+  padding-inline: 26px;
+  border-radius: 16px;
+}
+
+.search-hero__extra {
+  margin-top: 4px;
+  padding: 0 8px;
+}
+
+@media (max-width: 900px) {
+  .search-hero__fields > .field + .field::before {
+    left: 18px;
+    right: 18px;
+    top: 0;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+
+  .search-hero__fields > .btn {
+    margin: 8px 0 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .search-hero__fields > .field:focus-within {
+    outline: 2px solid CanvasText;
+  }
+}
