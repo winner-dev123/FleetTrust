@@ -247,6 +247,13 @@ export default function HomePage() {
         data-reveal
         aria-labelledby="providers-heading"
       >
+        <Image
+          className={cls("bannerPhoto")}
+          src={PHOTOS.workshopTeam}
+          alt=""
+          fill
+          sizes="(max-width: 760px) 100vw, 560px"
+        />
         <div>
           <span className={cls("kicker")}>{t.providersKicker}</span>
           <h2 id="providers-heading">{t.providersTitle}</h2>
@@ -259,7 +266,7 @@ export default function HomePage() {
 
       {webEnv.appEnv !== "production" ? (
         <p className={`${cls("container")} ${cls("envNote")}`}>
-          {fill(t.environment, { name: webEnv.appEnv })}
+          <span>{fill(t.environment, { name: webEnv.appEnv })}</span>
         </p>
       ) : null}
     </div>
