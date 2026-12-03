@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { type ReactNode, ViewTransition } from "react";
 
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { SiteNotice } from "@/components/site-notice";
@@ -10,7 +10,8 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <SiteHeader />
       <SiteNotice />
       <main id="main" tabIndex={-1} className="site-main">
-        {children}
+        {/* Crossfades the page content on navigation (native View Transitions, no library). */}
+        <ViewTransition>{children}</ViewTransition>
       </main>
       <SiteFooter />
     </>
