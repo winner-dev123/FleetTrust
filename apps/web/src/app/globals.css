@@ -5714,6 +5714,9 @@ a.btn.btn--ghost:is(:link, :visited) {
   .site-footer nav a::after,
   .lang-menu__chevron {
     transition: none;
+  }
+}
+
 /* --- Logo: the services wheel badge ---------------------------------------------------------- */
 
 .brand__badge {
