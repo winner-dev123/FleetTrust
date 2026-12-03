@@ -2,13 +2,17 @@ import type { ReactNode } from "react";
 
 /** Line icons from the FleetTrust Figma Make design (24 px grid, 1.8 px stroke). Decorative. */
 export type IconName =
+  | "alert"
   | "arrow"
+  | "bell"
+  | "building"
   | "car"
   | "check"
   | "chevron"
   | "clock"
   | "fuel"
   | "menu"
+  | "message"
   | "monitor"
   | "moon"
   | "pin"
@@ -24,6 +28,24 @@ export type IconName =
 
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, ReactNode> = {
+    alert: (
+      <>
+        <path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+        <path d="M12 9v4M12 17h.01" />
+      </>
+    ),
+    bell: (
+      <>
+        <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+        <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" />
+      </>
+    ),
+    building: (
+      <>
+        <path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" />
+        <path d="M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4" />
+      </>
+    ),
     arrow: (
       <>
         <path d="M5 12h14" />
@@ -56,6 +78,7 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
         <path d="M4 7h16M4 12h16M4 17h16" />
       </>
     ),
+    message: <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z" />,
     pin: (
       <>
         <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
