@@ -47,6 +47,15 @@ export const web = {
     language: "Language",
     languageNote: "The page reloads in the language you choose.",
     footerLanguage: "Language",
+    footerHelpTitle: "Stuck on the road?",
+    footerHelpBody:
+      "Alert people you trust and look for roadside help nearby. If anyone is in danger, call your local emergency number first.",
+    footerPointEvidence: "Evidence, not stars",
+    footerPointPrices: "Indicative prices, direct payment",
+    footerPointAlerts: "Alerts to people you trust",
+    footerCopyright: "© {year} FleetTrust",
+    backToTop: "Back to top",
+    languageCurrent: "Language: {language}",
   },
 
   errors: {

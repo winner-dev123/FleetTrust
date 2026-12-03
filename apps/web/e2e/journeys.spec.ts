@@ -272,13 +272,15 @@ test.describe("languages", () => {
     await page.goto("/how-it-works");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
-    await page.getByRole("combobox", { name: "Language" }).selectOption("de");
+    await page.getByRole("button", { name: "Language: English" }).click();
+    await page.getByRole("button", { name: "Deutsch", exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "de");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Was nun?");
 
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", "de");
-    await page.getByRole("combobox", { name: "Sprache" }).selectOption("en");
+    await page.getByRole("button", { name: "Sprache: Deutsch" }).click();
+    await page.getByRole("button", { name: "English", exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
 });

@@ -41,6 +41,15 @@ export const web: WebMessages = {
     language: "Sprache",
     languageNote: "Die Seite wird in der gewählten Sprache neu geladen.",
     footerLanguage: "Sprache",
+    footerHelpTitle: "Liegen geblieben?",
+    footerHelpBody:
+      "Benachrichtigen Sie Vertrauenspersonen und suchen Sie Pannenhilfe in der Nähe. Wenn jemand in Gefahr ist, rufen Sie zuerst Ihre örtliche Notrufnummer an.",
+    footerPointEvidence: "Nachweise statt Sterne",
+    footerPointPrices: "Richtpreise, direkte Bezahlung",
+    footerPointAlerts: "Alarme an Vertrauenspersonen",
+    footerCopyright: "© {year} FleetTrust",
+    backToTop: "Nach oben",
+    languageCurrent: "Sprache: {language}",
   },
 
   errors: {

@@ -4982,48 +4982,6 @@ a.btn.btn--ghost:is(:link, :visited) {
   letter-spacing: 0.06em;
 }
 
-/* Footer: a labelled select in the theme's colours. */
-.language-select {
-  display: grid;
-  gap: 6px;
-  margin-top: 22px;
-  max-width: 220px;
-}
-
-.language-select label {
-  color: var(--color-text-muted);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.language-select select {
-  min-height: 44px;
-  padding: 0 40px 0 14px;
-  border: 1px solid color-mix(in srgb, var(--color-border-strong) 70%, var(--color-border));
-  border-radius: 12px;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23778aa3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
-      right 14px center / 16px no-repeat,
-    var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-weight: 700;
-  box-shadow: 0 1px 2px rgb(11 23 38 / 6%);
-  appearance: none;
-  cursor: pointer;
-}
-
-.language-select select:hover {
-  border-color: color-mix(in srgb, var(--color-primary) 50%, var(--color-border-strong));
-}
-
-.language-select select:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
-  outline-offset: 2px;
-}
-
 /* Sign-in provider buttons: the logo sits before the label and doesn't slide on hover. */
 .btn.btn--social {
   gap: 12px;
@@ -5477,5 +5435,312 @@ a.btn.btn--ghost:is(:link, :visited) {
 
   .service-video:hover {
     transform: none;
+  }
+}
+
+/* --- Footer, premium pass ------------------------------------------------------------------- */
+
+.site-footer {
+  padding-top: 40px;
+}
+
+/* "Stuck on the road?" card across the top (red only because it leads to emergency help). */
+.site-footer__help {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto 56px;
+  padding: 20px 24px;
+  border: 1px solid color-mix(in srgb, var(--color-danger) 22%, var(--color-border));
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--color-danger) 7%, var(--color-surface)),
+    var(--color-surface) 60%
+  );
+  box-shadow: var(--rest-shadow);
+}
+
+.site-footer__help-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-danger) 12%, var(--color-surface));
+  color: var(--color-danger);
+}
+
+.site-footer__help-title {
+  margin: 0;
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.site-footer__help-body {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.site-footer__brand {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+
+.site-footer__points {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.site-footer__points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-footer__points span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-primary) 11%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.site-footer nav strong {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.site-footer nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  text-decoration: none;
+}
+
+.site-footer nav a::after {
+  content: "→";
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s var(--ease-out);
+}
+
+.site-footer nav a:hover::after,
+.site-footer nav a:focus-visible::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(1180px, calc(100% - 48px));
+  margin: 22px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--color-primary) 12%, var(--color-border));
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.site-footer__bottom p {
+  margin: 0;
+}
+
+.site-footer__top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--color-border) 90%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-footer__top-link span {
+  display: inline-grid;
+  transform: rotate(-90deg);
+}
+
+.site-footer__top-link:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-border));
+}
+
+/* Language menu (opens upward). */
+.lang-menu {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  width: min(100%, 240px);
+  margin-top: 22px;
+}
+
+.lang-menu__label {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lang-menu__button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 70%, var(--color-border));
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    var(--color-surface),
+    color-mix(in srgb, var(--color-surface-sunken) 50%, var(--color-surface))
+  );
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgb(11 23 38 / 6%);
+  transition: border-color 0.2s ease;
+}
+
+.lang-menu__button > svg {
+  color: var(--color-primary);
+}
+
+.lang-menu__button:hover,
+.lang-menu__button[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--color-primary) 50%, var(--color-border-strong));
+}
+
+.lang-menu__button:focus-visible,
+.lang-menu__option:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.lang-menu__chevron {
+  display: inline-grid;
+  margin-left: auto;
+  color: var(--color-text-muted);
+  transform: rotate(180deg);
+  transition: transform 0.2s ease;
+}
+
+.lang-menu__button[aria-expanded="true"] .lang-menu__chevron {
+  transform: rotate(0deg);
+}
+
+.lang-menu__list {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: 0 22px 44px -18px rgb(11 23 38 / 40%);
+}
+
+.lang-menu__list[hidden] {
+  display: none;
+}
+
+.lang-menu__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lang-menu__option:hover {
+  background: color-mix(in srgb, var(--color-primary) 7%, var(--color-surface));
+}
+
+.lang-menu__option[aria-current="true"] {
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
+  font-weight: 800;
+}
+
+.lang-menu__code {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.lang-menu__option[aria-current="true"] .lang-menu__code {
+  background: var(--fill-primary);
+  color: var(--on-fill-primary);
+}
+
+.lang-menu__check {
+  display: inline-grid;
+  margin-left: auto;
+}
+
+@media (max-width: 760px) {
+  .site-footer__help {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .site-footer__help .btn {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer nav a::after,
+  .lang-menu__chevron {
+    transition: none;
   }
 }

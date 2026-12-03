@@ -1,11 +1,12 @@
 "use client";
 
-import { copy } from "@fleettrust/copy";
+import { copy, fill } from "@fleettrust/copy";
 import { type Locale, LOCALE_NAMES, LOCALES } from "@fleettrust/types";
-import { useId } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import { saveLocaleChoice } from "@/lib/locale";
 
+import { Icon } from "./icon";
 import { useLocale } from "./locale-provider";
 
 function choose(locale: Locale) {
@@ -47,26 +48,88 @@ export function LanguageOptions() {
   );
 }
 
-/** A compact language menu for the footer. */
-export function LanguageSelect() {
+/**
+ * The footer language menu: a button showing the current language that opens a list above it
+ * (the footer sits at the bottom of the page). Escape or a click outside closes it and returns
+ * focus to the button; each language is named in itself, with its `lang`.
+ */
+export function LanguageMenu() {
   const active = useLocale();
-  const id = useId();
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const listId = useId();
+  const labelId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    // Focus the current language so arrow-free keyboard use (Tab) starts there.
+    root.current?.querySelector<HTMLButtonElement>('[aria-current="true"]')?.focus();
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
-    <div className="language-select">
-      <label htmlFor={id}>{copy.web.site.footerLanguage}</label>
-      <select
-        id={id}
-        value={active}
-        onChange={(event) => {
-          choose(event.target.value as Locale);
+    <div className="lang-menu" ref={root}>
+      <span id={labelId} className="lang-menu__label">
+        {copy.web.site.footerLanguage}
+      </span>
+      <button
+        ref={button}
+        type="button"
+        className="lang-menu__button"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-label={fill(copy.web.site.languageCurrent, { language: LOCALE_NAMES[active] })}
+        onClick={() => {
+          setOpen((value) => !value);
         }}
       >
+        <Icon name="globe" size={18} />
+        <span lang={active}>{LOCALE_NAMES[active]}</span>
+        <span className="lang-menu__chevron" aria-hidden="true">
+          <Icon name="chevron" size={16} />
+        </span>
+      </button>
+      <ul id={listId} className="lang-menu__list" aria-labelledby={labelId} hidden={!open}>
         {LOCALES.map((locale) => (
-          <option key={locale} value={locale} lang={locale}>
-            {LOCALE_NAMES[locale]}
-          </option>
+          <li key={locale}>
+            <button
+              type="button"
+              className="lang-menu__option"
+              lang={locale}
+              aria-current={locale === active ? "true" : undefined}
+              onClick={() => {
+                setOpen(false);
+                if (locale !== active) choose(locale);
+              }}
+            >
+              <span className="lang-menu__code" aria-hidden="true">
+                {locale.toUpperCase()}
+              </span>
+              <span>{LOCALE_NAMES[locale]}</span>
+              {locale === active ? (
+                <span className="lang-menu__check" aria-hidden="true">
+                  <Icon name="check" size={16} />
+                </span>
+              ) : null}
+            </button>
+          </li>
         ))}
-      </select>
+      </ul>
     </div>
   );
 }
