@@ -9,7 +9,7 @@ import { Button } from "@/components/button";
 import { Badge, ErrorNotice, Loading, Notice } from "@/components/feedback";
 import { Card, PageHeader } from "@/components/layout";
 import { errorMessage } from "@fleettrust/sdk";
-import { formatDateTime, formatDistance, titleCase } from "@fleettrust/types";
+import { formatDateTime, formatDistance, titleCase, localizeFixed } from "@fleettrust/types";
 import { useSession } from "@/lib/session";
 import { useLoad } from "@/lib/use-load";
 
@@ -97,16 +97,16 @@ export default function IncidentPage(props: PageProps<"/app/emergency/[id]">) {
           {data.status === "active" ? t.active : titleCase(data.status)}
         </Badge>
       </p>
-      <Notice tone="danger" title={data.guidance.label}>
+      <Notice tone="danger" title={localizeFixed(data.guidance.label)}>
         <p>
           {data.guidance.number ? (
             <>
               {t.call} <a href={`tel:${data.guidance.number}`}>{data.guidance.number}</a>.{" "}
             </>
           ) : null}
-          {data.guidance.text}
+          {localizeFixed(data.guidance.text)}
         </p>
-        <p className="small">{data.disclaimer}</p>
+        <p className="small">{localizeFixed(data.disclaimer)}</p>
       </Notice>
       {message ? (
         <Notice tone={message.ok ? "success" : "danger"} live="polite">

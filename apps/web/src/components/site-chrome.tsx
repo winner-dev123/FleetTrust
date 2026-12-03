@@ -9,6 +9,7 @@ import { useSession } from "@/lib/session";
 import { Icon } from "./icon";
 import { NavMenu } from "./nav-menu";
 import { DisplaySettings } from "./display-settings";
+import { LanguageSelect } from "./language-picker";
 
 export function SkipLink() {
   return (
@@ -80,6 +81,7 @@ export function SiteFooter() {
         <div>
           <Brand />
           <p className="site-footer__tagline">{copy.web.site.tagline}</p>
+          <LanguageSelect />
         </div>
         <nav aria-label={copy.web.site.footerExplore}>
           <strong>{copy.web.site.footerExplore}</strong>

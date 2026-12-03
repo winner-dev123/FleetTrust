@@ -6,6 +6,7 @@ import {
   type PublicProviderProfile,
   VEHICLE_TYPE_LABELS,
   verificationLabel,
+  localizeFixed,
 } from "@fleettrust/types";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -18,6 +19,7 @@ import { Icon } from "@/components/icon";
 import { CATEGORY_ICONS } from "@/lib/category-icons";
 import { formatDate } from "@fleettrust/types";
 import { publicApi } from "@/lib/public-api";
+import { serverLocale } from "@/lib/locale-server";
 
 import { ContactDetails } from "./contact-details";
 
@@ -38,6 +40,7 @@ const loadProfile = cache(async (slug: string): Promise<PublicProviderProfile> =
 });
 
 export async function generateMetadata(props: PageProps<"/providers/[slug]">): Promise<Metadata> {
+  await serverLocale();
   const { slug } = await props.params;
   const profile = await loadProfile(slug);
   return {
@@ -52,6 +55,7 @@ export async function generateMetadata(props: PageProps<"/providers/[slug]">): P
 
 /** Public provider profile: what they offer, where, when, and what FleetTrust verified. */
 export default async function ProviderPage(props: PageProps<"/providers/[slug]">) {
+  await serverLocale();
   const { slug } = await props.params;
   const profile = await loadProfile(slug);
   const logo = profile.media.find((m) => m.kind === "logo");
@@ -119,7 +123,7 @@ export default async function ProviderPage(props: PageProps<"/providers/[slug]">
           <section aria-labelledby="services-heading" className="profile-section stack">
             <h2 id="services-heading">{copy.web.provider.services}</h2>
             <Notice>
-              <p className="small">{profile.catalog.disclaimer}</p>
+              <p className="small">{localizeFixed(profile.catalog.disclaimer)}</p>
             </Notice>
             {profile.catalog.offerings.length === 0 ? (
               <p className="muted">{copy.web.provider.noServices}</p>

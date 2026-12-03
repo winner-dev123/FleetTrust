@@ -8,8 +8,9 @@ import { cache } from "react";
 
 import { Badge, Notice } from "@/components/feedback";
 import { ReportButton } from "@/components/report-button";
-import { formatDate, titleCase } from "@fleettrust/types";
+import { formatDate, titleCase, localizeFixed } from "@fleettrust/types";
 import { publicApi } from "@/lib/public-api";
+import { serverLocale } from "@/lib/locale-server";
 
 import { ApplyForm } from "./apply-form";
 
@@ -27,11 +28,13 @@ const loadJob = cache(async (id: string): Promise<PublicJob> => {
 });
 
 export async function generateMetadata(props: PageProps<"/jobs/[id]">): Promise<Metadata> {
+  await serverLocale();
   const job = await loadJob((await props.params).id);
   return { title: `${job.title} · ${job.employer.name}` };
 }
 
 export default async function JobPage(props: PageProps<"/jobs/[id]">) {
+  await serverLocale();
   const job = await loadJob((await props.params).id);
   return (
     <div className="container container--readable stack stack--lg detail-page">
@@ -53,7 +56,7 @@ export default async function JobPage(props: PageProps<"/jobs/[id]">) {
         </div>
       </header>
       <Notice tone="caution" title={copy.web.job.staySafe}>
-        <p>{job.scamWarning}</p>
+        <p>{localizeFixed(job.scamWarning)}</p>
         {job.employerNotice ? <p>{job.employerNotice}</p> : null}
       </Notice>
       <dl className="card stack" style={{ gap: 8 }}>

@@ -44,6 +44,9 @@ export const web = {
     sideLeft: "Left",
     sideRight: "Right",
     settingsSaved: "Saved in this browser only.",
+    language: "Language",
+    languageNote: "The page reloads in the language you choose.",
+    footerLanguage: "Language",
   },
 
   errors: {

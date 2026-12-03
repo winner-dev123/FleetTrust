@@ -26,10 +26,18 @@ export const EMPTY_PRICE: PriceDraft = {
 };
 
 export const PRICE_TYPE_LABELS: Record<IndicativePrice["type"], string> = {
-  fixed: copy.web.price.typeFixed,
-  from: copy.web.price.typeFrom,
-  range: copy.web.price.typeRange,
-  quote_required: copy.web.price.typeQuote,
+  get fixed() {
+    return copy.web.price.typeFixed;
+  },
+  get from() {
+    return copy.web.price.typeFrom;
+  },
+  get range() {
+    return copy.web.price.typeRange;
+  },
+  get quote_required() {
+    return copy.web.price.typeQuote;
+  },
 };
 
 export const isPriceUnit = (value: string): value is PriceUnit =>

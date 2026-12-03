@@ -3,15 +3,20 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { Loading } from "@/components/feedback";
+import { serverLocale } from "@/lib/locale-server";
 
 import { SearchView } from "./search-view";
 
-export const metadata: Metadata = {
-  title: copy.web.searchPage.title,
-  description: copy.web.searchPage.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await serverLocale();
+  return {
+    title: copy.web.searchPage.title,
+    description: copy.web.searchPage.description,
+  };
+}
 
-export default function SearchPage() {
+export default async function SearchPage() {
+  await serverLocale();
   return (
     <Suspense fallback={<Loading />}>
       <SearchView />

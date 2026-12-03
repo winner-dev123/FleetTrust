@@ -4951,3 +4951,75 @@ a.btn.btn--ghost:is(:link, :visited) {
     background: color-mix(in srgb, var(--color-primary) 9%, var(--color-surface));
   }
 }
+
+/* --- Language picker ----------------------------------------------------------------------- */
+
+/* Display settings panel: one row per language, the code in a small tile. */
+.settings-options--languages {
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.settings-option.settings-option--language {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 14px;
+  font-weight: 700;
+}
+
+.settings-option__code {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 26px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+/* Footer: a labelled select in the theme's colours. */
+.language-select {
+  display: grid;
+  gap: 6px;
+  margin-top: 22px;
+  max-width: 220px;
+}
+
+.language-select label {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.language-select select {
+  min-height: 44px;
+  padding: 0 40px 0 14px;
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 70%, var(--color-border));
+  border-radius: 12px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23778aa3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+      right 14px center / 16px no-repeat,
+    var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgb(11 23 38 / 6%);
+  appearance: none;
+  cursor: pointer;
+}
+
+.language-select select:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 50%, var(--color-border-strong));
+}
+
+.language-select select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
+  outline-offset: 2px;
+}

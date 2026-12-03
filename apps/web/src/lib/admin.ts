@@ -11,16 +11,76 @@ export interface AdminSection {
 }
 
 export const ADMIN_SECTIONS: readonly AdminSection[] = [
-  { href: "/app/admin", label: t.overview, roles: "any" },
-  { href: "/app/admin/verification", label: t.verification, roles: ["verification_reviewer"] },
-  { href: "/app/admin/billing", label: t.billing, roles: ["billing_operator"] },
-  { href: "/app/admin/moderation", label: t.moderation, roles: ["trust_safety_moderator"] },
-  { href: "/app/admin/support", label: t.support, roles: ["support_agent"] },
-  { href: "/app/admin/staff", label: t.staff, roles: ["super_admin"] },
-  { href: "/app/admin/features", label: t.features, roles: ["super_admin"] },
-  { href: "/app/admin/taxonomy", label: t.taxonomy, roles: ["super_admin"] },
-  { href: "/app/admin/audit", label: t.audit, roles: "any" },
-  { href: "/app/admin/security", label: t.security, roles: "any" },
+  {
+    href: "/app/admin",
+    get label() {
+      return t.overview;
+    },
+    roles: "any",
+  },
+  {
+    href: "/app/admin/verification",
+    get label() {
+      return t.verification;
+    },
+    roles: ["verification_reviewer"],
+  },
+  {
+    href: "/app/admin/billing",
+    get label() {
+      return t.billing;
+    },
+    roles: ["billing_operator"],
+  },
+  {
+    href: "/app/admin/moderation",
+    get label() {
+      return t.moderation;
+    },
+    roles: ["trust_safety_moderator"],
+  },
+  {
+    href: "/app/admin/support",
+    get label() {
+      return t.support;
+    },
+    roles: ["support_agent"],
+  },
+  {
+    href: "/app/admin/staff",
+    get label() {
+      return t.staff;
+    },
+    roles: ["super_admin"],
+  },
+  {
+    href: "/app/admin/features",
+    get label() {
+      return t.features;
+    },
+    roles: ["super_admin"],
+  },
+  {
+    href: "/app/admin/taxonomy",
+    get label() {
+      return t.taxonomy;
+    },
+    roles: ["super_admin"],
+  },
+  {
+    href: "/app/admin/audit",
+    get label() {
+      return t.audit;
+    },
+    roles: "any",
+  },
+  {
+    href: "/app/admin/security",
+    get label() {
+      return t.security;
+    },
+    roles: "any",
+  },
 ];
 
 export function canOpen(section: AdminSection, roles: readonly StaffRole[]): boolean {

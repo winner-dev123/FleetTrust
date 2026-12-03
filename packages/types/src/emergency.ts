@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { safeText } from "./articles.js";
+import { localized } from "./locale.js";
 
 /**
  * Emergency assistance and trusted circles (SRS J3, F-060..F-064, ADR-0010, ADR-0025).
@@ -13,6 +14,9 @@ export const EMERGENCY_DISCLAIMER =
 
 /** Used when no official number is configured for the country (OQ-03). */
 export const DEFAULT_EMERGENCY_GUIDANCE = "Call your local emergency number.";
+
+/** Title of the guidance when no country-specific guidance is configured. */
+export const DEFAULT_EMERGENCY_LABEL = "Local emergency services";
 
 /**
  * Wording that must never appear in emergency copy (SRS J3, ADR-0010): nothing may imply that
@@ -29,14 +33,15 @@ export const INCIDENT_CATEGORIES = [
   "stranded",
   "other",
 ] as const;
-export const INCIDENT_CATEGORY_LABELS: Record<(typeof INCIDENT_CATEGORIES)[number], string> = {
-  breakdown: "Vehicle breakdown",
-  accident: "Accident",
-  medical: "Medical",
-  security: "Personal safety",
-  stranded: "Stranded",
-  other: "Needs assistance",
-};
+export const INCIDENT_CATEGORY_LABELS: Record<(typeof INCIDENT_CATEGORIES)[number], string> =
+  localized(["copy", "labels", "incidentCategories"], {
+    breakdown: "Vehicle breakdown",
+    accident: "Accident",
+    medical: "Medical",
+    security: "Personal safety",
+    stranded: "Stranded",
+    other: "Needs assistance",
+  });
 
 export const MAX_TRUSTED_CONTACTS = 10;
 

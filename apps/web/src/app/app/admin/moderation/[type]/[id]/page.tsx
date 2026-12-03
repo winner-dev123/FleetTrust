@@ -21,11 +21,21 @@ const t = copy.web.admin.moderationCase;
 
 type Decision = "approve" | "reject" | "hide" | "restore" | "dismiss-reports";
 const DECISION_LABELS: Record<Decision, string> = {
-  approve: t.approve,
-  reject: t.reject,
-  hide: t.hide,
-  restore: t.restore,
-  "dismiss-reports": t.dismissReports,
+  get approve() {
+    return t.approve;
+  },
+  get reject() {
+    return t.reject;
+  },
+  get hide() {
+    return t.hide;
+  },
+  get restore() {
+    return t.restore;
+  },
+  get "dismiss-reports"() {
+    return t.dismissReports;
+  },
 };
 
 /** A member's standing: sanctions, appeals and decisions about their content. */

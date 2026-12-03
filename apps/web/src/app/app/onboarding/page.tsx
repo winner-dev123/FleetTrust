@@ -20,18 +20,30 @@ type Path = "personal" | OrganizationKind;
 const PATHS: { value: Path; title: string; text: string }[] = [
   {
     value: "personal",
-    title: t.personalTitle,
-    text: t.personalText,
+    get title() {
+      return t.personalTitle;
+    },
+    get text() {
+      return t.personalText;
+    },
   },
   {
     value: "provider",
-    title: t.providerTitle,
-    text: t.providerText,
+    get title() {
+      return t.providerTitle;
+    },
+    get text() {
+      return t.providerText;
+    },
   },
   {
     value: "fleet",
-    title: t.fleetTitle,
-    text: t.fleetText,
+    get title() {
+      return t.fleetTitle;
+    },
+    get text() {
+      return t.fleetText;
+    },
   },
 ];
 

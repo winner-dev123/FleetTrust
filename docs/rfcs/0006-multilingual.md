@@ -1,6 +1,6 @@
 # RFC-0006: Multilingual UI and content
 
-- **Status:** Draft (specification only, [ADR-0011](../adr/0011-future-modules-spec-only.md))
+- **Status:** Draft for emails, push and the mobile app. The website part is implemented: English, Spanish, Portuguese, German and Italian ([ADR-0038](../adr/0038-interface-languages.md)).
 - **Date:** 2026-11-25
 - **Excluded by:** SRS §9 ("Multilingual UI"; RFC only). SRS §7 asks for English at launch, UTF-8 throughout, locale-aware formatting, and strings kept outside code so translation can be added later.
 

@@ -16,9 +16,24 @@ const t = copy.web.admin.reviewCase;
 
 type Decision = "approve" | "reject" | "request_changes";
 const DECISIONS: readonly { value: Decision; label: string }[] = [
-  { value: "approve", label: t.approve },
-  { value: "request_changes", label: t.requestChanges },
-  { value: "reject", label: t.reject },
+  {
+    value: "approve",
+    get label() {
+      return t.approve;
+    },
+  },
+  {
+    value: "request_changes",
+    get label() {
+      return t.requestChanges;
+    },
+  },
+  {
+    value: "reject",
+    get label() {
+      return t.reject;
+    },
+  },
 ];
 
 /** One verification case: documents (opened through single-use, audited links) and the decision. */

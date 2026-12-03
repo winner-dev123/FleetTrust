@@ -7,7 +7,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/button";
 import { Badge, ErrorNotice, Loading, Notice } from "@/components/feedback";
 import { Card, PageHeader, Stat } from "@/components/layout";
-import { formatDate, titleCase } from "@fleettrust/types";
+import { formatDate, titleCase, localizeFixed } from "@fleettrust/types";
 import { useSession } from "@/lib/session";
 import { useLoad } from "@/lib/use-load";
 
@@ -113,7 +113,7 @@ export function FleetOverview({ membership }: { membership: MyOrganization }) {
 
           <Card title={t.spending}>
             <Notice tone="caution">
-              <p className="small">{dashboard.data.spending.disclaimer}</p>
+              <p className="small">{localizeFixed(dashboard.data.spending.disclaimer)}</p>
             </Notice>
             {dashboard.data.spending.lines.length === 0 ? (
               <p className="muted">{t.noSpending}</p>

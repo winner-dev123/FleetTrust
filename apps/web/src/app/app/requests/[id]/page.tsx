@@ -1,7 +1,7 @@
 "use client";
 
 import { copy, fill } from "@fleettrust/copy";
-import { CATEGORY_LABELS, VEHICLE_TYPE_LABELS } from "@fleettrust/types";
+import { CATEGORY_LABELS, VEHICLE_TYPE_LABELS, localizeFixed } from "@fleettrust/types";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type SubmitEvent, use, useState } from "react";
@@ -94,7 +94,7 @@ export default function RequestPage(props: PageProps<"/app/requests/[id]">) {
       {data.agreement ? (
         <Notice tone="success" title={t.quoteAccepted}>
           <p>{fill(t.agreedPrice, { price: data.agreement.priceLabel })}</p>
-          <p className="small">{data.agreement.disclaimer}</p>
+          <p className="small">{localizeFixed(data.agreement.disclaimer)}</p>
         </Notice>
       ) : null}
 
@@ -133,7 +133,7 @@ export default function RequestPage(props: PageProps<"/app/requests/[id]">) {
                       : ""}
                   </p>
                   <p className="small" style={{ margin: 0 }}>
-                    {quote.scamWarning}
+                    {localizeFixed(quote.scamWarning)}
                   </p>
                   {data.status === "open" && quote.status === "active" ? (
                     <div>

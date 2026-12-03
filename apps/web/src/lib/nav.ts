@@ -19,12 +19,44 @@ const can = (org: MyOrganization, permission: Permission) => org.permissions.inc
 
 /** Public site navigation. */
 export const PUBLIC_NAV: readonly NavItem[] = [
-  { href: "/emergency", label: copy.web.nav.emergencyHelp, emergency: true },
-  { href: "/search", label: copy.web.nav.findServices },
-  { href: "/how-it-works", label: copy.web.nav.howItWorks },
-  { href: "/articles", label: copy.web.nav.knowledgeHub },
-  { href: "/for-providers", label: copy.web.nav.forProviders },
-  { href: "/jobs", label: copy.web.nav.jobs, footerOnly: true },
+  {
+    href: "/emergency",
+    get label() {
+      return copy.web.nav.emergencyHelp;
+    },
+    emergency: true,
+  },
+  {
+    href: "/search",
+    get label() {
+      return copy.web.nav.findServices;
+    },
+  },
+  {
+    href: "/how-it-works",
+    get label() {
+      return copy.web.nav.howItWorks;
+    },
+  },
+  {
+    href: "/articles",
+    get label() {
+      return copy.web.nav.knowledgeHub;
+    },
+  },
+  {
+    href: "/for-providers",
+    get label() {
+      return copy.web.nav.forProviders;
+    },
+  },
+  {
+    href: "/jobs",
+    get label() {
+      return copy.web.nav.jobs;
+    },
+    footerOnly: true,
+  },
 ];
 
 /**

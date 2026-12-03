@@ -5,16 +5,21 @@ import Link from "next/link";
 
 import { ButtonLink } from "@/components/button";
 import { Icon } from "@/components/icon";
+import { serverLocale } from "@/lib/locale-server";
 
 import mechanicImage from "../../../../public/images/fleettrust-mechanic.webp";
 import roadsideImage from "../../../../public/images/fleettrust-roadside.webp";
 
 const t = copy.web.howItWorks;
 
-export const metadata: Metadata = { title: t.title, description: t.description };
+export async function generateMetadata(): Promise<Metadata> {
+  await serverLocale();
+  return { title: t.title, description: t.description };
+}
 
 /** How FleetTrust works (Figma Make "How it works" page). Static: no API calls. */
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  await serverLocale();
   const steps = [
     [t.step1Title, t.step1Body],
     [t.step2Title, t.step2Body],

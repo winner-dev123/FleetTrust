@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { formatIndicativePrice, type IndicativePrice, indicativePriceSchema } from "./catalog.js";
 import { boundedText, vehicleTypeSchema } from "./providers.js";
+import { localized } from "./locale.js";
 
 /**
  * Parts listings and availability inquiries (SRS F-140, F-141, ADR-0028). FleetTrust shows what
@@ -63,12 +64,12 @@ export function stockFreshness(confirmedAt: Date, now: Date): StockFreshness {
   return "expired";
 }
 
-const STATUS_TEXT: Record<StockStatus, string> = {
+const STATUS_TEXT: Record<StockStatus, string> = localized(["copy", "labels", "stockStatus"], {
   in_stock: "In stock",
   low_stock: "Low stock",
   out_of_stock: "Out of stock",
   on_order: "On order",
-};
+});
 
 function ago(days: number): string {
   if (days < 1) return "today";
