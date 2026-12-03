@@ -50,24 +50,26 @@ function AccountLink() {
 /** Header for public pages. Emergency help stays visible on every screen size. */
 export function SiteHeader() {
   return (
-    <header className="site-header">
-      <div className="site-header__inner">
-        <Brand />
-        <div className="site-header__nav">
-          <NavMenu
-            label={copy.web.site.mainNav}
-            items={PUBLIC_NAV.filter((item) => !item.emergency && !item.footerOnly)}
-          />
+    <>
+      <header className="site-header">
+        <div className="site-header__inner">
+          <Brand />
+          <div className="site-header__nav">
+            <NavMenu
+              label={copy.web.site.mainNav}
+              items={PUBLIC_NAV.filter((item) => !item.emergency && !item.footerOnly)}
+            />
+          </div>
+          <div className="site-header__account">
+            <Link className="site-header__emergency" href="/emergency">
+              {copy.web.site.emergencyHelp}
+            </Link>
+            <AccountLink />
+          </div>
         </div>
-        <div className="site-header__account">
-          <DisplaySettings />
-          <Link className="site-header__emergency" href="/emergency">
-            {copy.web.site.emergencyHelp}
-          </Link>
-          <AccountLink />
-        </div>
-      </div>
-    </header>
+      </header>
+      <DisplaySettings />
+    </>
   );
 }
 

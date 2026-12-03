@@ -55,7 +55,8 @@ function applyTheme(choice: ThemeChoice) {
 const t = copy.web.site;
 
 /**
- * Display settings: a button in the header opens a side panel (a modal <dialog>, so focus stays
+ * Display settings: a tab tucked against the edge of the screen (on the side the panel opens
+ * from) slides out on hover or keyboard focus and opens a side panel (a modal <dialog>, so focus stays
  * inside, Escape closes it and focus returns to the button). The panel offers the theme (light,
  * dark or the device setting) and which side it opens on. Choices stay in this browser only.
  */
@@ -81,7 +82,7 @@ export function DisplaySettings() {
     <>
       <button
         type="button"
-        className="settings-button"
+        className={`settings-tab settings-tab--${side}`}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={panelId}
@@ -96,6 +97,7 @@ export function DisplaySettings() {
           }
         }}
       >
+        <span className="settings-tab__grip" aria-hidden="true" />
         <Icon name="sliders" size={18} />
       </button>
       <dialog
