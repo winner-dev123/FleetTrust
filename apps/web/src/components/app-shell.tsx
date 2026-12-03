@@ -25,22 +25,24 @@ const SUSPENDED_ALLOWED = "/app/appeals";
 function TopBar() {
   const { signOut, status } = useSession();
   return (
-    <header className="site-header">
-      <div className="site-header__inner">
-        <Brand />
-        <div className="cluster">
-          <DisplaySettings />
-          <Link className="nav__link" href="/search">
-            {copy.web.shell.findServices}
-          </Link>
-          {status === "signed-in" ? (
-            <button type="button" className="btn btn--ghost" onClick={() => void signOut()}>
-              {copy.web.shell.signOut}
-            </button>
-          ) : null}
+    <>
+      <header className="site-header">
+        <div className="site-header__inner">
+          <Brand />
+          <div className="cluster">
+            <Link className="nav__link" href="/search">
+              {copy.web.shell.findServices}
+            </Link>
+            {status === "signed-in" ? (
+              <button type="button" className="btn btn--ghost" onClick={() => void signOut()}>
+                {copy.web.shell.signOut}
+              </button>
+            ) : null}
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+      <DisplaySettings />
+    </>
   );
 }
 

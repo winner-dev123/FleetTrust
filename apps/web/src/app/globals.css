@@ -4185,36 +4185,98 @@ h3,
 
 /* --- Display settings (components/display-settings.tsx) ---------------------------------- */
 
-.settings-button {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: var(--touch);
-  height: var(--touch);
-  padding: 0;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  background: var(--color-surface);
-  color: var(--color-text);
+/*
+ * The display settings tab: tucked against the edge of the screen, halfway down, on the side the
+ * panel opens from. Only a grip shows (still a 26 x 56 px target) until hover or keyboard focus
+ * slides it out to reveal the icon. Printing leaves it out.
+ */
+.settings-tab {
+  --tab-tuck: 22px;
+  position: fixed;
+  top: 50%;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 48px;
+  height: 56px;
+  padding: 0 12px 0 9px;
+  border: 1px solid color-mix(in srgb, var(--color-border) 90%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  color: var(--color-text-muted);
+  box-shadow: 0 10px 28px -14px rgb(16 33 61 / 38%);
   cursor: pointer;
   transition:
+    transform 0.35s var(--ease-spring),
+    color 0.2s ease,
     border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.3s var(--ease-spring);
+    box-shadow 0.2s ease;
 }
 
-.settings-button:hover,
-.settings-button[aria-expanded="true"] {
-  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
-  box-shadow: 0 8px 20px -12px rgb(23 104 229 / 55%);
+.settings-tab--right {
+  right: 0;
+  border-right: 0;
+  border-radius: 14px 0 0 14px;
+  transform: translate(var(--tab-tuck), -50%);
 }
 
-.settings-button:hover svg {
+.settings-tab--left {
+  left: 0;
+  flex-direction: row-reverse;
+  padding: 0 9px 0 12px;
+  border-left: 0;
+  border-radius: 0 14px 14px 0;
+  transform: translate(calc(-1 * var(--tab-tuck)), -50%);
+}
+
+.settings-tab__grip {
+  flex: none;
+  width: 4px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--color-primary);
+}
+
+.settings-tab svg {
+  flex: none;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    transform 0.35s var(--ease-spring);
+}
+
+.settings-tab:hover,
+.settings-tab:focus-visible,
+.settings-tab[aria-expanded="true"] {
+  transform: translate(0, -50%);
+  color: var(--color-primary);
+  border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-border));
+  box-shadow: 0 12px 30px -12px rgb(23 104 229 / 45%);
+}
+
+.settings-tab:hover svg,
+.settings-tab:focus-visible svg,
+.settings-tab[aria-expanded="true"] svg {
+  opacity: 1;
   transform: rotate(-12deg);
 }
 
-.settings-button svg {
-  transition: transform 0.3s var(--ease-spring);
+@media (prefers-reduced-motion: reduce) {
+  .settings-tab,
+  .settings-tab svg {
+    transition: none;
+  }
+
+  .settings-tab:hover svg,
+  .settings-tab:focus-visible svg {
+    transform: none;
+  }
+}
+
+@media print {
+  .settings-tab {
+    display: none;
+  }
 }
 
 /* A full-height panel that slides in from the chosen side. */
