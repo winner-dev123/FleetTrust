@@ -6,6 +6,8 @@ export default defineConfig({
     globalSetup: ["test/global-setup.ts"],
     // Booting PGlite + PostGIS (WebAssembly) takes several seconds per database.
     testTimeout: 30_000,
-    hookTimeout: 60_000,
+    // Starting PGlite with PostGIS and running every migration can take over a minute on shared
+    // CI runners; 60 s made the suite fail at random (twice on 2026-12-03).
+    hookTimeout: 180_000,
   },
 });
