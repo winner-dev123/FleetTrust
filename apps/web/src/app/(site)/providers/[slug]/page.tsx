@@ -14,7 +14,7 @@ import Link from "next/link";
 import { cache } from "react";
 
 import { ButtonLink } from "@/components/button";
-import { Badge, Notice } from "@/components/feedback";
+import { Notice } from "@/components/feedback";
 import { Icon } from "@/components/icon";
 import { CATEGORY_ICONS } from "@/lib/category-icons";
 import { formatDate } from "@fleettrust/types";
@@ -58,19 +58,30 @@ export default async function ProviderPage(props: PageProps<"/providers/[slug]">
   await serverLocale();
   const { slug } = await props.params;
   const profile = await loadProfile(slug);
+  const t = copy.web.provider;
   const logo = profile.media.find((m) => m.kind === "logo");
   const firstCategory = profile.categories[0];
   // Hours in the side panel only when there is one branch; otherwise see each branch card.
   const onlyBranch = profile.branches.length === 1 ? profile.branches[0] : undefined;
+  const statusBranch = profile.branches.find((b) => b.hours.status.known);
   const verifiedCount = profile.verification.filter((b) => b.status === "verified").length;
   const serviceArea = [...new Set(profile.branches.map((b) => b.locality).filter(Boolean))].join(
     ", ",
+  );
+  const allSections: ({ id: string; label: string } | null)[] = [
+    profile.description ? { id: "overview", label: t.tabOverview } : null,
+    { id: "services", label: t.tabServices },
+    { id: "hours", label: t.tabHours },
+    { id: "verification", label: t.verification },
+  ];
+  const sections = allSections.filter(
+    (section): section is { id: string; label: string } => section !== null,
   );
 
   return (
     <div className="container profile-page">
       <Link className="back-link" href="/search">
-        <span aria-hidden="true">←</span> {copy.web.provider.backToSearch}
+        <span aria-hidden="true">←</span> {t.backToSearch}
       </Link>
       <header className="profile-header">
         {logo ? (
@@ -88,31 +99,65 @@ export default async function ProviderPage(props: PageProps<"/providers/[slug]">
             <Icon name={firstCategory ? CATEGORY_ICONS[firstCategory] : "car"} size={38} />
           </span>
         )}
-        <div>
+        <div className="profile-header__body">
           {verifiedCount > 0 ? (
             <span className="verified-label">
-              <Icon name="shield" size={14} /> {copy.web.provider.evidenceChecked}
+              <Icon name="shield" size={14} /> {t.evidenceChecked}
             </span>
           ) : null}
           <h1>{profile.tradingName}</h1>
-          <p className="profile-header__meta">
-            {profile.categories.map((c) => CATEGORY_LABELS[c]).join(" · ")}
-          </p>
+          <ul className="profile-chips">
+            {profile.categories.map((category) => (
+              <li key={category}>
+                <Icon name={CATEGORY_ICONS[category]} size={15} />
+                {CATEGORY_LABELS[category]}
+              </li>
+            ))}
+            {serviceArea ? (
+              <li>
+                <Icon name="pin" size={15} />
+                {serviceArea}
+              </li>
+            ) : null}
+            {statusBranch ? (
+              <li
+                className="profile-chips__status"
+                data-open={statusBranch.hours.status.isOpen ? "true" : undefined}
+              >
+                {openingStatusLabel(statusBranch.hours.status)}
+              </li>
+            ) : null}
+          </ul>
         </div>
-        <ButtonLink large href={`/app/requests/new?provider=${encodeURIComponent(profile.slug)}`}>
-          {copy.web.provider.requestQuote} <Icon name="arrow" size={18} />
-        </ButtonLink>
+        <div className="profile-header__actions">
+          <ButtonLink large href={`/app/requests/new?provider=${encodeURIComponent(profile.slug)}`}>
+            {t.requestQuote} <Icon name="arrow" size={18} />
+          </ButtonLink>
+          <ButtonLink variant="secondary" href="#contact-heading">
+            {t.contactButton}
+          </ButtonLink>
+        </div>
       </header>
+
+      <nav className="profile-tabs" aria-label={t.onThisPage}>
+        <ul>
+          {sections.map((section) => (
+            <li key={section.id}>
+              <a href={`#${section.id}`}>{section.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <div className="profile-grid">
         <div className="stack stack--lg">
           {profile.description ? (
-            <section aria-labelledby="about-heading" className="profile-section">
-              <h2 id="about-heading">{copy.web.provider.about}</h2>
+            <section id="overview" aria-labelledby="about-heading" className="profile-section">
+              <h2 id="about-heading">{t.about}</h2>
               <p style={{ whiteSpace: "pre-line" }}>{profile.description}</p>
               {profile.vehicleTypes.length > 0 ? (
                 <p className="small">
-                  {fill(copy.web.provider.vehicles, {
+                  {fill(t.vehicles, {
                     types: profile.vehicleTypes.map((v) => VEHICLE_TYPE_LABELS[v]).join(", "),
                   })}
                 </p>
@@ -120,26 +165,27 @@ export default async function ProviderPage(props: PageProps<"/providers/[slug]">
             </section>
           ) : null}
 
-          <section aria-labelledby="services-heading" className="profile-section stack">
-            <h2 id="services-heading">{copy.web.provider.services}</h2>
+          <section
+            id="services"
+            aria-labelledby="services-heading"
+            className="profile-section stack"
+          >
+            <h2 id="services-heading">{t.services}</h2>
             <Notice>
               <p className="small">{localizeFixed(profile.catalog.disclaimer)}</p>
             </Notice>
             {profile.catalog.offerings.length === 0 ? (
-              <p className="muted">{copy.web.provider.noServices}</p>
+              <p className="muted">{t.noServices}</p>
             ) : (
-              <div
-                className="table-wrap"
-                tabIndex={0}
-                role="region"
-                aria-label={copy.web.provider.services}
-              >
-                <table className="table">
-                  <caption className="visually-hidden">{copy.web.provider.services}</caption>
+              <div className="table-wrap" tabIndex={0} role="region" aria-label={t.services}>
+                <table className="table price-table">
+                  <caption className="visually-hidden">{t.services}</caption>
                   <thead>
                     <tr>
-                      <th scope="col">{copy.web.provider.service}</th>
-                      <th scope="col">{copy.web.provider.indicativePrice}</th>
+                      <th scope="col">{t.service}</th>
+                      <th scope="col" className="price-table__price">
+                        {t.indicativePrice}
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -153,7 +199,7 @@ export default async function ProviderPage(props: PageProps<"/providers/[slug]">
                             </span>
                           ) : null}
                         </td>
-                        <td>{offering.price.label}</td>
+                        <td className="price-table__price">{offering.price.label}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -162,72 +208,113 @@ export default async function ProviderPage(props: PageProps<"/providers/[slug]">
             )}
           </section>
 
-          <section aria-labelledby="branches-heading" className="profile-section stack">
-            <h2 id="branches-heading">{copy.web.provider.branches}</h2>
+          <section id="hours" aria-labelledby="branches-heading" className="profile-section stack">
+            <h2 id="branches-heading">{t.branches}</h2>
             <div className="grid">
-              {profile.branches.map((branch) => (
-                <article key={branch.id} className="card stack" style={{ gap: 8 }}>
-                  <h3 className="card__title">{branch.name}</h3>
-                  <p className="profile-fact">
-                    <Icon name="pin" size={18} />
-                    <span>
-                      {[branch.addressLine1, branch.locality, branch.region, branch.countryCode]
-                        .filter(Boolean)
-                        .join(", ")}
-                      {branch.location.approximate ? (
-                        <small>{copy.web.provider.addressAfterSignIn}</small>
-                      ) : null}
-                    </span>
-                  </p>
-                  <p className="profile-fact">
-                    <Icon name="clock" size={18} />
-                    <span>
-                      <strong>{openingStatusLabel(branch.hours.status)}</strong>
-                      {branch.serviceRadiusKm ? (
-                        <small>
-                          {fill(copy.web.provider.travelsUpTo, { km: branch.serviceRadiusKm })}
-                        </small>
-                      ) : null}
-                    </span>
-                  </p>
-                  {branch.hours.weekly ? (
-                    <details>
-                      <summary>{copy.web.provider.weeklyHours}</summary>
-                      <dl className="small">
-                        {DAYS.map((day) => {
-                          const intervals = branch.hours.weekly?.[day] ?? [];
-                          return (
-                            <div key={day} className="cluster cluster--between">
-                              <dt>{DAY_NAMES[day]}</dt>
-                              <dd style={{ margin: 0 }}>
-                                {intervals.length === 0
-                                  ? copy.web.provider.closed
-                                  : intervals.map((i) => `${i.opens}–${i.closes}`).join(", ")}
-                              </dd>
-                            </div>
-                          );
-                        })}
-                      </dl>
-                      <p className="small muted">
-                        {fill(copy.web.provider.localTimes, { timeZone: branch.timeZone })}
-                      </p>
-                    </details>
-                  ) : null}
-                </article>
-              ))}
+              {profile.branches.map((branch) => {
+                const today = weekday(branch.hours.status.localTime);
+                return (
+                  <article key={branch.id} className="card stack branch-card" style={{ gap: 10 }}>
+                    <h3 className="card__title">{branch.name}</h3>
+                    <p className="profile-fact">
+                      <Icon name="pin" size={18} />
+                      <span>
+                        {[branch.addressLine1, branch.locality, branch.region, branch.countryCode]
+                          .filter(Boolean)
+                          .join(", ")}
+                        {branch.location.approximate ? <small>{t.addressAfterSignIn}</small> : null}
+                      </span>
+                    </p>
+                    <p className="profile-fact">
+                      <Icon name="clock" size={18} />
+                      <span>
+                        <strong
+                          className="open-status"
+                          data-open={branch.hours.status.isOpen ? "true" : undefined}
+                        >
+                          {openingStatusLabel(branch.hours.status)}
+                        </strong>
+                        {branch.serviceRadiusKm ? (
+                          <small>{fill(t.travelsUpTo, { km: branch.serviceRadiusKm })}</small>
+                        ) : null}
+                      </span>
+                    </p>
+                    {branch.hours.weekly ? (
+                      <>
+                        <table className="hours-table">
+                          <caption className="visually-hidden">{t.weeklyHours}</caption>
+                          <tbody>
+                            {DAYS.map((day) => {
+                              const intervals = branch.hours.weekly?.[day] ?? [];
+                              const isToday = day === today;
+                              return (
+                                <tr key={day} data-today={isToday ? "true" : undefined}>
+                                  <th scope="row">
+                                    {DAY_NAMES[day]}
+                                    {isToday ? (
+                                      <span className="hours-table__today">{t.today}</span>
+                                    ) : null}
+                                  </th>
+                                  <td>
+                                    {intervals.length === 0
+                                      ? t.closed
+                                      : intervals.map((i) => `${i.opens}–${i.closes}`).join(", ")}
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                        <p className="small muted" style={{ margin: 0 }}>
+                          {fill(t.localTimes, { timeZone: branch.timeZone })}
+                        </p>
+                      </>
+                    ) : null}
+                  </article>
+                );
+              })}
             </div>
+          </section>
+
+          <section
+            id="verification"
+            aria-labelledby="verification-heading"
+            className="profile-section stack"
+          >
+            <h2 id="verification-heading">{t.verifiedTitle}</h2>
+            <ul className="evidence-list">
+              {profile.verification.map((badge) => (
+                <li
+                  key={badge.badgeType}
+                  data-verified={badge.status === "verified" ? "true" : undefined}
+                >
+                  <span className="evidence-list__mark" aria-hidden="true">
+                    <Icon name={badge.status === "verified" ? "check" : "clock"} size={16} />
+                  </span>
+                  <span>
+                    <strong>{verificationLabel(badge.badgeType, badge.status)}</strong>{" "}
+                    {badge.status === "verified" && badge.expiresAt ? (
+                      <small>{fill(t.badgeUntil, { date: formatDate(badge.expiresAt) })}</small>
+                    ) : null}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="small muted" style={{ margin: 0 }}>
+              {t.verificationNote}
+            </p>
           </section>
         </div>
 
         <aside className="profile-aside stack" aria-labelledby="details-heading">
           <h2 id="details-heading" className="card__title">
-            {copy.web.provider.details}
+            {t.details}
           </h2>
           {serviceArea ? (
             <p className="profile-fact">
               <Icon name="pin" size={18} />
               <span>
-                <strong>{copy.web.provider.serviceArea}</strong>
+                <strong>{t.serviceArea}</strong>
                 {serviceArea}
               </span>
             </p>
@@ -236,36 +323,25 @@ export default async function ProviderPage(props: PageProps<"/providers/[slug]">
             <p className="profile-fact">
               <Icon name="clock" size={18} />
               <span>
-                <strong>{copy.web.provider.openingHours}</strong>
+                <strong>{t.openingHours}</strong>
                 {openingStatusLabel(onlyBranch.hours.status)}
               </span>
             </p>
           ) : null}
-          <section aria-labelledby="verification-heading" className="evidence-box">
-            <h3 id="verification-heading">
-              <Icon name="shield" size={20} /> {copy.web.provider.verification}
-            </h3>
-            <ul className="list-plain stack" style={{ gap: 8 }}>
-              {profile.verification.map((badge) => (
-                <li key={badge.badgeType} style={{ marginTop: 0 }}>
-                  <Badge tone={badge.status === "verified" ? "verified" : "caution"}>
-                    {verificationLabel(badge.badgeType, badge.status)}
-                    {badge.status === "verified" && badge.expiresAt
-                      ? ` ${fill(copy.web.provider.badgeUntil, { date: formatDate(badge.expiresAt) })}`
-                      : ""}
-                  </Badge>
-                </li>
-              ))}
-            </ul>
-            <p className="small">{copy.web.provider.verificationNote}</p>
-          </section>
           <ContactDetails slug={profile.slug} />
         </aside>
       </div>
 
       <p className="small muted profile-page__published">
-        {fill(copy.web.provider.published, { date: formatDate(profile.publishedAt) })}
+        {fill(t.published, { date: formatDate(profile.publishedAt) })}
       </p>
     </div>
   );
+}
+
+/** The weekday key of a local `YYYY-MM-DDTHH:MM` time ("mon" … "sun"). */
+function weekday(localTime: string): (typeof DAYS)[number] | null {
+  const date = new Date(`${localTime.slice(0, 10)}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return null;
+  return DAYS[(date.getUTCDay() + 6) % 7] ?? null;
 }

@@ -501,6 +501,13 @@ export const web = {
     openingHours: "Opening hours",
     details: "Provider details",
     evidenceChecked: "Evidence checked",
+    onThisPage: "On this page",
+    tabOverview: "Overview",
+    tabServices: "Services and prices",
+    tabHours: "Branches and hours",
+    verifiedTitle: "What FleetTrust verified",
+    contactButton: "Contact details",
+    today: "Today",
     days: {
       mon: "Monday",
       tue: "Tuesday",
