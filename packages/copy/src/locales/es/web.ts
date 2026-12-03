@@ -272,7 +272,7 @@ export const web: WebMessages = {
     alertsCardLabel: "Avisos de emergencia",
     alertsCardValue: "Nunca limitados por tu plan",
     heroImageAlt:
-      "Una conductora mira su teléfono junto a su coche en una carretera de la costa cerca de Ciudad del Cabo",
+      "Una conductora sonríe mirando su móvil junto a su coche en una carretera de costa al atardecer",
     servicesKicker: "Explora servicios",
     servicesTitle: "Lo que necesite tu coche",
     viewAllServices: "Ver todos los servicios",

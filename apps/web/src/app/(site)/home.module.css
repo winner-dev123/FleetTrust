@@ -1302,7 +1302,8 @@
 .heroImage {
   z-index: -2;
   object-fit: cover;
-  object-position: 72% 40%;
+  /* Keep the driver's face (upper right of the photo) in frame when wide screens crop it. */
+  object-position: 68% 28%;
   border-radius: 0;
   box-shadow: none;
   animation: heroIn 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
@@ -1340,7 +1341,7 @@
 
 @media (max-width: 1000px) {
   .heroImage {
-    object-position: 70% center;
+    object-position: 70% 24%;
   }
 
   .heroVeil {
@@ -1683,4 +1684,72 @@
 
 :global(:root[data-theme="dark"]) .bannerPhoto {
   opacity: 0.8;
+}
+
+/* New hero photo (close-up on the right): keep the cards off the driver's face and phone. */
+@media (min-width: 1001px) {
+  .alertsCard {
+    top: -24px;
+    right: -96px;
+  }
+
+  .verifiedCard {
+    left: auto;
+    right: -72px;
+    bottom: 36px;
+  }
+}
+
+/*
+ * Phones and tablets: the photo is a visible band at the top (the driver's face and phone in
+ * view), fading into the page, and the headline and search start below it.
+ */
+@media (max-width: 1000px) {
+  .hero {
+    --hero-photo-h: clamp(260px, 64vw, 420px);
+    padding-top: calc(var(--hero-photo-h) - 56px);
+  }
+
+  .heroImage {
+    bottom: auto !important;
+    height: var(--hero-photo-h) !important;
+    object-position: 70% 22%;
+  }
+
+  .heroVeil {
+    background: linear-gradient(
+      180deg,
+      transparent 0,
+      transparent calc(var(--hero-photo-h) - 150px),
+      color-mix(in srgb, var(--color-background) 85%, transparent) calc(var(--hero-photo-h) - 40px),
+      var(--color-background) var(--hero-photo-h),
+      var(--color-background) 100%
+    );
+  }
+}
+
+/* With the photo as a band on top, the two cards sit in a row under the search. */
+@media (max-width: 1000px) {
+  .heroGrid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    gap: 24px;
+  }
+
+  .heroVisual {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    height: auto;
+    min-height: 0;
+  }
+
+  .heroVisual .floatingCard {
+    position: static;
+    display: flex;
+    flex: 1 1 220px;
+  }
 }
