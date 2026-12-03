@@ -508,6 +508,13 @@ export const web: WebMessages = {
     openingHours: "Orari di apertura",
     details: "Dettagli del fornitore",
     evidenceChecked: "Prove controllate",
+    onThisPage: "In questa pagina",
+    tabOverview: "Panoramica",
+    tabServices: "Servizi e prezzi",
+    tabHours: "Sedi e orari",
+    verifiedTitle: "Cosa ha verificato FleetTrust",
+    contactButton: "Contatti",
+    today: "Oggi",
     days: {
       mon: "Lunedì",
       tue: "Martedì",

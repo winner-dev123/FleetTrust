@@ -5053,3 +5053,242 @@ a.btn.btn--ghost:is(:link, :visited) {
   height: 1px;
   background: var(--color-border);
 }
+
+/* --- Provider profile, premium pass (brief 3) ---------------------------------------------- */
+
+.profile-header__body {
+  min-width: 0;
+}
+
+.profile-header__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-chips li svg {
+  color: var(--color-primary);
+}
+
+.profile-chips__status::before,
+.open-status::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-text) 35%, var(--color-surface));
+  vertical-align: 1px;
+}
+
+.profile-chips__status[data-open]::before,
+.open-status[data-open]::before {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+/* Sticky in-page tabs under the header. */
+.profile-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  margin: 18px 0 8px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--color-border) 85%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: 0 8px 22px -16px rgb(11 23 38 / 35%);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.profile-tabs ul {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.profile-tabs a:hover,
+.profile-tabs a:focus-visible {
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
+}
+
+.profile-page .profile-section {
+  scroll-margin-top: 80px;
+}
+
+/* Price table: prices right-aligned in tabular figures. */
+.price-table .price-table__price {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Weekly hours, today highlighted. */
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.hours-table th,
+.hours-table td {
+  padding: 6px 8px;
+  text-align: left;
+  font-weight: 500;
+}
+
+.hours-table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.hours-table tr + tr th,
+.hours-table tr + tr td {
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+}
+
+.hours-table tr[data-today] th,
+.hours-table tr[data-today] td {
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.hours-table tr[data-today] th {
+  border-radius: 8px 0 0 8px;
+}
+
+.hours-table tr[data-today] td {
+  border-radius: 0 8px 8px 0;
+}
+
+.hours-table__today {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--fill-primary);
+  color: var(--on-fill-primary);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* What FleetTrust verified. */
+.evidence-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evidence-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--color-border) 85%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.evidence-list li span:last-child {
+  display: grid;
+  gap: 2px;
+}
+
+.evidence-list small {
+  color: var(--color-text-muted);
+}
+
+.evidence-list__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-caution) 16%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-caution) 85%, var(--color-text));
+}
+
+.evidence-list li[data-verified] {
+  border-color: color-mix(in srgb, var(--color-verified) 30%, var(--color-border));
+  background: color-mix(in srgb, var(--color-verified) 5%, var(--color-surface));
+}
+
+.evidence-list li[data-verified] .evidence-list__mark {
+  background: var(--color-verified);
+  color: var(--color-surface);
+}
+
+@media (max-width: 760px) {
+  .profile-header__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .profile-header__actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* From 1024 px the site header is sticky (83 px), so the tabs stop just below it. */
+@media (min-width: 1024px) {
+  .profile-tabs {
+    top: 92px;
+  }
+
+  /* The details panel sticks below the tabs instead of sliding under them. */
+  .profile-aside {
+    top: 160px;
+  }
+
+  .profile-page .profile-section {
+    scroll-margin-top: 160px;
+  }
+}
