@@ -274,7 +274,7 @@ export const web: WebMessages = {
     alertsCardLabel: "Notfallalarme",
     alertsCardValue: "Nie durch Ihren Tarif eingeschränkt",
     heroImageAlt:
-      "Eine Fahrerin schaut neben ihrem Auto auf einer Küstenstraße bei Kapstadt auf ihr Telefon",
+      "Eine Fahrerin lächelt bei Sonnenuntergang an einer Küstenstraße neben ihrem Auto auf ihr Smartphone",
     servicesKicker: "Services entdecken",
     servicesTitle: "Was Ihr Auto auch braucht",
     viewAllServices: "Alle Services ansehen",

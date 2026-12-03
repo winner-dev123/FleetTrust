@@ -275,7 +275,7 @@ export const web = {
     verifiedBody: "Evidence checked by FleetTrust",
     alertsCardLabel: "Emergency alerts",
     alertsCardValue: "Never limited by your plan",
-    heroImageAlt: "A driver checking her phone beside her car on a coastal road near Cape Town",
+    heroImageAlt: "A driver smiling at her phone beside her car on a coastal road at sunset",
     servicesKicker: "Browse services",
     servicesTitle: "Whatever your car needs",
     viewAllServices: "View all services",
