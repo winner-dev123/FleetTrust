@@ -27,6 +27,14 @@ export const webOrg: WebOrgMessages = {
   },
 
   fleet: {
+    kicker: "Flota",
+    health: "Estado del mantenimiento",
+    healthOk: "Al día",
+    healthUnknown: "Sin fecha",
+    healthEmpty: "Aún no hay planes de mantenimiento.",
+    byKind: "Incidentes en este periodo",
+    byKindEmpty: "No hay incidentes en este periodo.",
+    shortcuts: "Accesos rápidos",
     description: "Panel de la flota",
     vehiclesAction: "Vehículos",
     window: "Últimos {days} días (del {from} al {to})",
@@ -64,6 +72,10 @@ export const webOrg: WebOrgMessages = {
   },
 
   provider: {
+    kicker: "Proveedor de servicios",
+    progress: "{done} de {total} pasos hechos",
+    readyToPublish: "Ya tienes todo lo necesario para publicar.",
+    shortcuts: "Accesos rápidos",
     description: "Proveedor de servicios · configura tu perfil público",
     stepBasics: "Nombre y descripción del negocio",
     stepCategories: "Categorías de servicio",
@@ -74,7 +86,6 @@ export const webOrg: WebOrgMessages = {
     stepHours: "Horario",
     stepMedia: "Logotipo y fotos",
     published: "Tu perfil está publicado y aparece en la búsqueda.",
-    publicProfile: "Perfil público",
     publishedOn: "publicado el {date}",
     unpublishedChanges: "tienes cambios sin publicar",
     viewPublic: "Ver tu perfil público",

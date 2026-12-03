@@ -29,6 +29,14 @@ export const webOrg = {
   },
 
   fleet: {
+    kicker: "Fleet",
+    health: "Maintenance health",
+    healthOk: "Up to date",
+    healthUnknown: "No date yet",
+    healthEmpty: "No maintenance schedules yet.",
+    byKind: "Incidents in this period",
+    byKindEmpty: "No incidents in this period.",
+    shortcuts: "Shortcuts",
     description: "Fleet dashboard",
     vehiclesAction: "Vehicles",
     window: "Last {days} days ({from} to {to})",
@@ -66,6 +74,10 @@ export const webOrg = {
   },
 
   provider: {
+    kicker: "Service provider",
+    progress: "{done} of {total} steps done",
+    readyToPublish: "Everything needed to publish is in place.",
+    shortcuts: "Shortcuts",
     description: "Service provider · set up your public profile",
     stepBasics: "Business name and description",
     stepCategories: "Service categories",
@@ -76,7 +88,6 @@ export const webOrg = {
     stepHours: "Opening hours",
     stepMedia: "Logo and photos",
     published: "Your profile is published and appears in search.",
-    publicProfile: "Public profile",
     publishedOn: "published {date}",
     unpublishedChanges: "you have unpublished changes",
     viewPublic: "View your public profile",

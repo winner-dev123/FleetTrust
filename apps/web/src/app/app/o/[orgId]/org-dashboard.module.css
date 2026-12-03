@@ -1,0 +1,633 @@
+/* Organization dashboards: provider workspace and fleet command centre (premium brief 7 and 8). */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 14%, var(--color-border));
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(
+      120% 140% at 100% 0%,
+      color-mix(in srgb, var(--color-primary) 13%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(90% 120% at 0% 100%, rgb(var(--deco-warm) / 14%), transparent 60%),
+    var(--color-surface);
+  box-shadow: var(--rest-shadow);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -90px;
+  right: -60px;
+  width: 240px;
+  height: 240px;
+  border: 28px solid color-mix(in srgb, var(--color-primary) 8%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 40px);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 12px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.meta a {
+  font-weight: 700;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-sm);
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+/* --- Panels -------------------------------------------------------------------------------- */
+
+.columns {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .columns {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+
+.panel {
+  padding: var(--space-lg);
+  border: 1px solid color-mix(in srgb, var(--color-border) 85%, transparent);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--rest-shadow);
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.panelHead h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.panelIcon,
+.kpiIcon,
+.shortcutIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.panelLink {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.panelIntro {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-md);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+}
+
+.rows li + li {
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+}
+
+/* --- Provider: progress ring and checklist -------------------------------------------------- */
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
+}
+
+.ring {
+  flex: none;
+}
+
+.ringTrack,
+.ringValue {
+  fill: none;
+  stroke-width: 8;
+}
+
+.ringTrack {
+  stroke: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
+}
+
+.ringValue {
+  stroke: var(--color-primary);
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.8s var(--ease-out);
+}
+
+.ringText {
+  fill: var(--color-text);
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.progressNote {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.checklist {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  border-radius: var(--radius-md);
+}
+
+.checklist li[data-done] {
+  background: color-mix(in srgb, var(--color-verified) 5%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--color-verified) 18%, var(--color-border));
+}
+
+.checkMark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.checklist li[data-done] .checkMark {
+  border-color: var(--color-verified);
+  background: var(--color-verified);
+  color: var(--color-surface);
+}
+
+.checkText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fixLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-primary) 9%, var(--color-surface));
+  /* Darker than the primary blue so it keeps 4.5:1 on the tinted pill. */
+  color: color-mix(in srgb, var(--color-primary) 72%, var(--color-text));
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.fixLink:hover {
+  background: color-mix(in srgb, var(--color-primary) 15%, var(--color-surface));
+}
+
+/* --- Fleet: key numbers --------------------------------------------------------------------- */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 124px), 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kpi {
+  display: grid;
+  gap: 8px;
+  height: 100%;
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  border: 1px solid color-mix(in srgb, var(--color-border) 85%, transparent);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  box-shadow: var(--rest-shadow);
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+a.kpi:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
+  box-shadow: var(--lift-shadow);
+}
+
+.kpiHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.kpiValue {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiLabel {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}
+
+.kpiNote {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.kpi[data-tone="attention"] {
+  border-color: color-mix(in srgb, var(--color-caution) 45%, var(--color-border));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-caution) 9%, var(--color-surface)),
+    var(--color-surface) 70%
+  );
+}
+
+.kpi[data-tone="attention"] .kpiIcon {
+  background: color-mix(in srgb, var(--color-caution) 18%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-caution) 80%, var(--color-text));
+}
+
+/* Red only for open high-severity incidents (brief: red is for emergencies). */
+.kpi[data-tone="urgent"] {
+  border-color: color-mix(in srgb, var(--color-danger) 40%, var(--color-border));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-danger) 8%, var(--color-surface)),
+    var(--color-surface) 70%
+  );
+}
+
+.kpi[data-tone="urgent"] .kpiIcon {
+  background: color-mix(in srgb, var(--color-danger) 14%, var(--color-surface));
+  color: var(--color-danger);
+}
+
+/* --- Fleet: maintenance health and bars ------------------------------------------------------ */
+
+.health {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+  margin-bottom: var(--space-md);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.healthSegment {
+  min-width: 6px;
+  flex-basis: 0;
+}
+
+.healthSegment[data-status="overdue"],
+.swatch[data-status="overdue"] {
+  background: #d4621a;
+}
+
+.healthSegment[data-status="dueSoon"],
+.swatch[data-status="dueSoon"] {
+  background: #e3a312;
+}
+
+.healthSegment[data-status="ok"],
+.swatch[data-status="ok"] {
+  background: #2e9a63;
+}
+
+.healthSegment[data-status="unknown"],
+.swatch[data-status="unknown"] {
+  background: color-mix(in srgb, var(--color-text) 22%, var(--color-surface));
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend strong {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.bars {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bars li {
+  display: grid;
+  gap: 6px;
+}
+
+.barLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.barTrack {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: 4px;
+  background: var(--color-primary);
+}
+
+.spendLines {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+}
+
+.spendTotal {
+  margin: 0 0 var(--space-sm);
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.table tbody tr:hover {
+  background: color-mix(in srgb, var(--color-primary) 4%, var(--color-surface));
+}
+
+/* --- Shortcuts ------------------------------------------------------------------------------ */
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shortcut {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--color-border) 85%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    transform 0.25s var(--ease-out);
+}
+
+.shortcut:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+  transform: translateY(-2px);
+}
+
+.arrow {
+  display: inline-grid;
+  margin-left: auto;
+  color: var(--color-text-muted);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.shortcut:hover .arrow {
+  transform: translateX(3px);
+  color: var(--color-primary);
+}
+
+/* --- Dark mode ------------------------------------------------------------------------------ */
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .hero {
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgb(42 104 221 / 30%), transparent 55%),
+      radial-gradient(90% 120% at 0% 100%, rgb(var(--deco-warm) / 14%), transparent 60%),
+      linear-gradient(160deg, #101a2e, var(--color-surface));
+    border-color: rgb(110 168 255 / 16%);
+  }
+
+  :global(:root:not([data-theme="light"])) .healthSegment[data-status="overdue"],
+  :global(:root:not([data-theme="light"])) .swatch[data-status="overdue"] {
+    background: #f08a4b;
+  }
+
+  :global(:root:not([data-theme="light"])) .healthSegment[data-status="dueSoon"],
+  :global(:root:not([data-theme="light"])) .swatch[data-status="dueSoon"] {
+    background: #f2c14e;
+  }
+
+  :global(:root:not([data-theme="light"])) .healthSegment[data-status="ok"],
+  :global(:root:not([data-theme="light"])) .swatch[data-status="ok"] {
+    background: #5cc98f;
+  }
+}
+
+:global(:root[data-theme="dark"]) .hero {
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgb(42 104 221 / 30%), transparent 55%),
+    radial-gradient(90% 120% at 0% 100%, rgb(var(--deco-warm) / 14%), transparent 60%),
+    linear-gradient(160deg, #101a2e, var(--color-surface));
+  border-color: rgb(110 168 255 / 16%);
+}
+
+:global(:root[data-theme="dark"]) .healthSegment[data-status="overdue"],
+:global(:root[data-theme="dark"]) .swatch[data-status="overdue"] {
+  background: #f08a4b;
+}
+
+:global(:root[data-theme="dark"]) .healthSegment[data-status="dueSoon"],
+:global(:root[data-theme="dark"]) .swatch[data-status="dueSoon"] {
+  background: #f2c14e;
+}
+
+:global(:root[data-theme="dark"]) .healthSegment[data-status="ok"],
+:global(:root[data-theme="dark"]) .swatch[data-status="ok"] {
+  background: #5cc98f;
+}
+
+@media (max-width: 560px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+  }
+
+  .kpi {
+    padding: var(--space-md);
+  }
+
+  .kpiValue {
+    font-size: 28px;
+  }
+
+  .heroActions {
+    width: 100%;
+  }
+
+  .heroActions :global(.btn) {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kpi,
+  .shortcut,
+  .arrow,
+  .ringValue {
+    transition: none;
+  }
+
+  a.kpi:hover,
+  .shortcut:hover {
+    transform: none;
+  }
+}
