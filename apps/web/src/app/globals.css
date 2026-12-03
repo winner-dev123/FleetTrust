@@ -3124,6 +3124,9 @@ body {
 
 .empty-state > :last-child {
   margin-bottom: 0;
+}
+
+.empty-state > :last-child:not(.btn) {
   color: var(--color-text-muted);
 }
 
@@ -4684,4 +4687,267 @@ h3,
 .auth-page__visual img,
 .article-card img {
   filter: var(--photo-dim);
+}
+
+/* ==== Premium buttons, readable labels, phone header and light-mode pattern ================ */
+
+/*
+ * Buttons (premium brief): radius 12, 48 px tall (52 px on phones), a soft top-lit fill, a hairline
+ * edge, a coloured glow and a press to 98 %. Labels never wrap; the colour rules use a
+ * higher specificity so page styles (e.g. "muted last child") can't recolour a button's label.
+ */
+.btn {
+  min-height: 48px;
+  padding-inline: 22px;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.btn.btn--primary,
+a.btn.btn--primary:is(:link, :visited, :hover) {
+  color: var(--on-fill-primary);
+  border-color: color-mix(in srgb, var(--fill-primary-end) 70%, #000);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 16%), rgb(255 255 255 / 0%) 55%),
+    linear-gradient(135deg, var(--fill-primary), var(--fill-primary-end));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 28%),
+    inset 0 -2px 0 rgb(0 0 0 / 12%),
+    0 1px 2px rgb(11 23 38 / 14%),
+    0 10px 24px -12px color-mix(in srgb, var(--fill-primary) 80%, transparent);
+}
+
+.btn.btn--primary:hover:not(:disabled) {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 55%),
+    linear-gradient(135deg, var(--fill-primary-hover), var(--fill-primary-hover-end));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 32%),
+    inset 0 -2px 0 rgb(0 0 0 / 12%),
+    0 2px 4px rgb(11 23 38 / 12%),
+    0 18px 32px -14px color-mix(in srgb, var(--fill-primary) 85%, transparent);
+}
+
+.btn.btn--danger,
+a.btn.btn--danger:is(:link, :visited, :hover) {
+  color: var(--on-fill-danger);
+  border-color: color-mix(in srgb, var(--fill-danger-end) 70%, #000);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 14%), rgb(255 255 255 / 0%) 55%),
+    linear-gradient(135deg, var(--fill-danger), var(--fill-danger-end));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 24%),
+    inset 0 -2px 0 rgb(0 0 0 / 12%),
+    0 1px 2px rgb(11 23 38 / 14%),
+    0 10px 24px -12px color-mix(in srgb, var(--fill-danger) 80%, transparent);
+}
+
+.btn.btn--secondary,
+a.btn.btn--secondary:is(:link, :visited, :hover) {
+  color: var(--color-text);
+  border-color: color-mix(in srgb, var(--color-border-strong) 75%, var(--color-border));
+  background: linear-gradient(
+    180deg,
+    var(--color-surface),
+    color-mix(in srgb, var(--color-surface-sunken) 55%, var(--color-surface))
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    0 1px 2px rgb(11 23 38 / 8%);
+}
+
+.btn.btn--secondary:hover:not(:disabled) {
+  color: color-mix(in srgb, var(--color-primary) 78%, var(--color-text));
+  border-color: color-mix(in srgb, var(--color-primary) 50%, var(--color-border-strong));
+  background: var(--color-surface);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    0 12px 24px -16px rgb(16 33 61 / 40%);
+}
+
+.btn.btn--ghost,
+a.btn.btn--ghost:is(:link, :visited) {
+  color: color-mix(in srgb, var(--color-primary) 82%, var(--color-text));
+}
+
+.btn.btn--ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+  transition-duration: 0.12s;
+}
+
+.btn--lg {
+  min-height: 56px;
+  padding-inline: 28px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn.btn--secondary {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 5%),
+      0 1px 2px rgb(0 0 0 / 30%);
+  }
+}
+
+:root[data-theme="dark"] .btn.btn--secondary {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 5%),
+    0 1px 2px rgb(0 0 0 / 30%);
+}
+
+/* Header account pill gets the same finish. */
+.pill-link {
+  white-space: nowrap;
+  background: linear-gradient(
+    180deg,
+    var(--color-surface),
+    color-mix(in srgb, var(--color-surface-sunken) 50%, var(--color-surface))
+  );
+  box-shadow: 0 1px 2px rgb(11 23 38 / 6%);
+}
+
+.site-header__emergency {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .btn {
+    min-height: 52px;
+    padding-inline: 18px;
+  }
+
+  .btn--lg {
+    min-height: 56px;
+    padding-inline: 20px;
+    font-size: 17px;
+  }
+}
+
+/*
+ * Phones: a two-row header. Row 1 is the logo and the Menu button (the menu opens as a card
+ * under the header); row 2 is Emergency help and the account link.
+ */
+@media (max-width: 767px) {
+  .site-header__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand nav"
+      "account account";
+    align-items: center;
+    row-gap: 6px;
+    min-height: 0;
+    padding-block: 10px;
+  }
+
+  .site-header__inner > .brand {
+    grid-area: brand;
+  }
+
+  .site-header__nav {
+    grid-area: nav;
+    width: auto;
+  }
+
+  .site-header__account {
+    grid-area: account;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-top: 8px;
+    border-top: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+  }
+
+  .site-header .btn.nav__toggle {
+    min-height: var(--touch);
+    padding-inline: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 15px;
+  }
+
+  .site-header .nav__toggle::before {
+    content: "";
+    width: 16px;
+    height: 12px;
+    background:
+      linear-gradient(currentColor 0 0) top / 100% 2px no-repeat,
+      linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+      linear-gradient(currentColor 0 0) bottom / 100% 2px no-repeat;
+    border-radius: 1px;
+  }
+
+  .site-header__nav .nav__list[data-open="true"] {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: var(--space-md);
+    right: var(--space-md);
+    z-index: 60;
+    gap: 2px;
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: 0 18px 40px -18px rgb(11 23 38 / 35%);
+  }
+}
+
+/*
+ * Light mode: a faint pattern of automotive line icons (car, wrench, tyre, fuel, tow truck, pin,
+ * shield) behind the page, so plain areas don't feel empty. Decorative only; text sits on
+ * surfaces or on areas where the icons are under 8 % opacity.
+ */
+:root {
+  --pattern-auto: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27280%27 height=%27280%27 fill=%27none%27 stroke=%27%231768e5%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 opacity=%270.075%27%3E%3Cg transform=%27translate(22 26) rotate(-8 12 12) scale(1.5)%27%3E%3Cpath d=%27m5 11 1.7-4.2A2 2 0 0 1 8.6 5h6.8a2 2 0 0 1 1.9 1.4L19 11%27/%3E%3Cpath d=%27M3 14a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4H3Z%27/%3E%3Cpath d=%27M5 18v2M19 18v2M7 15h.01M17 15h.01%27/%3E%3C/g%3E%3Cg transform=%27translate(150 18) rotate(12 12 12) scale(1.25)%27%3E%3Cpath d=%27M14.7 6.3a4 4 0 0 0-5-5l2.5 2.5-2.8 2.8-2.5-2.5a4 4 0 0 0 5 5l7 7a2.1 2.1 0 1 1-3 3l-7-7%27/%3E%3C/g%3E%3Cg transform=%27translate(228 92) rotate(0 12 12) scale(1.2)%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%274%27/%3E%3Cpath d=%27M12 3v5M12 16v5M3 12h5M16 12h5%27/%3E%3C/g%3E%3Cg transform=%27translate(88 112) rotate(-6 12 12) scale(1.2)%27%3E%3Cpath d=%27M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16%27/%3E%3Cpath d=%27M3 21h14M5 9h10M17 7l2 2v8a2 2 0 0 0 2 2V8l-2-2%27/%3E%3C/g%3E%3Cg transform=%27translate(176 176) rotate(6 12 12) scale(1.45)%27%3E%3Cpath d=%27M4 17h12V8H4Z%27/%3E%3Cpath d=%27m16 10 4 3v4h-4M7 8V5h5v3%27/%3E%3Ccircle cx=%277%27 cy=%2719%27 r=%272%27/%3E%3Ccircle cx=%2717%27 cy=%2719%27 r=%272%27/%3E%3C/g%3E%3Cg transform=%27translate(30 200) rotate(10 12 12) scale(1.2)%27%3E%3Cpath d=%27M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z%27/%3E%3Ccircle cx=%2712%27 cy=%2710%27 r=%272.5%27/%3E%3C/g%3E%3Cg transform=%27translate(242 236) rotate(-10 12 12) scale(1.1)%27%3E%3Cpath d=%27M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z%27/%3E%3Cpath d=%27m9 12 2 2 4-4%27/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) body {
+    background:
+      radial-gradient(
+        1100px 520px at 92% -8%,
+        color-mix(in srgb, var(--color-primary) 6%, transparent),
+        transparent 70%
+      ),
+      var(--pattern-auto) 0 0 / 280px 280px repeat,
+      var(--color-background);
+  }
+}
+
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(
+      1100px 520px at 92% -8%,
+      color-mix(in srgb, var(--color-primary) 6%, transparent),
+      transparent 70%
+    ),
+    var(--pattern-auto) 0 0 / 280px 280px repeat,
+    var(--color-background);
+}
+
+@media (max-width: 767px) {
+  .site-header__nav .nav__list[data-open="true"] .nav__link {
+    font-size: 16px;
+    color: var(--color-text);
+  }
+
+  .site-header__nav .nav__list[data-open="true"] .nav__link::after {
+    display: none;
+  }
+
+  .site-header__nav .nav__list[data-open="true"] .nav__link[aria-current="page"] {
+    color: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
+    background: color-mix(in srgb, var(--color-primary) 9%, var(--color-surface));
+  }
 }
