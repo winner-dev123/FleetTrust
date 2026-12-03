@@ -553,6 +553,7 @@ export const web = {
     emailLabel: "Email address",
     sending: "Sending…",
     sendLink: "Email me a sign-in link",
+    or: "or",
     google: "Continue with Google",
     apple: "Continue with Apple",
     responsible:
