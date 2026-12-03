@@ -11,6 +11,11 @@ import { serverLocale } from "@/lib/locale-server";
 import heroImage from "../../../public/images/fleettrust-hero.webp";
 import mechanicImage from "../../../public/images/fleettrust-mechanic.webp";
 import roadsideImage from "../../../public/images/fleettrust-roadside.webp";
+import serviceFuelPhoto from "../../../public/images/service-fuel.webp";
+import serviceMobilePhoto from "../../../public/images/service-mobile.webp";
+import serviceTowingPhoto from "../../../public/images/service-towing.webp";
+import serviceTyresPhoto from "../../../public/images/service-tyres.webp";
+import serviceWorkshopPhoto from "../../../public/images/service-workshop.webp";
 import { HomeSearch } from "./home-search";
 import styles from "./home.module.css";
 
@@ -20,13 +25,19 @@ const t = copy.web.home;
 const cls = (name: string): string => styles[name] ?? "";
 
 /** Service shortcuts (Figma Make design), each opening a real category search. */
-const SERVICES: readonly { note: string; icon: IconName; category: ProviderCategory }[] = [
+const SERVICES: readonly {
+  note: string;
+  icon: IconName;
+  category: ProviderCategory;
+  photo: StaticImageData;
+}[] = [
   {
     get note() {
       return t.serviceWorkshop;
     },
     icon: "tools",
     category: "workshop",
+    photo: serviceWorkshopPhoto,
   },
   {
     get note() {
@@ -34,6 +45,7 @@ const SERVICES: readonly { note: string; icon: IconName; category: ProviderCateg
     },
     icon: "tow",
     category: "towing",
+    photo: serviceTowingPhoto,
   },
   {
     get note() {
@@ -41,6 +53,7 @@ const SERVICES: readonly { note: string; icon: IconName; category: ProviderCateg
     },
     icon: "tyre",
     category: "tyres",
+    photo: serviceTyresPhoto,
   },
   {
     get note() {
@@ -48,6 +61,7 @@ const SERVICES: readonly { note: string; icon: IconName; category: ProviderCateg
     },
     icon: "fuel",
     category: "fuel_station",
+    photo: serviceFuelPhoto,
   },
   {
     get note() {
@@ -55,6 +69,7 @@ const SERVICES: readonly { note: string; icon: IconName; category: ProviderCateg
     },
     icon: "wrench",
     category: "mobile_mechanic",
+    photo: serviceMobilePhoto,
   },
 ];
 
@@ -173,6 +188,9 @@ export default async function HomePage() {
           {SERVICES.map((item) => (
             <li key={item.category} data-reveal>
               <Link className={cls("serviceCard")} href={`/search?category=${item.category}`}>
+                <span className={cls("servicePhoto")}>
+                  <Image src={item.photo} alt="" fill sizes="(max-width: 760px) 100vw, 240px" />
+                </span>
                 <span className={cls("serviceIcon")}>
                   <Icon name={item.icon} size={26} />
                 </span>

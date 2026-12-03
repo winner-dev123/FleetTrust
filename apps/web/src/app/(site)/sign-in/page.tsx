@@ -106,13 +106,7 @@ export default function SignInPage() {
   return (
     <div className="auth-page">
       <div className="auth-page__visual">
-        <Image
-          src={PHOTOS.sunsetDriver}
-          alt=""
-          fill
-          sizes="(max-width: 760px) 100vw, 50vw"
-          priority
-        />
+        <Image src={PHOTOS.signupBackground} alt="" fill sizes="100vw" priority />
         <div>
           <p className="auth-page__kicker">{copy.web.signIn.visualKicker}</p>
           <p className="auth-page__headline">{copy.web.signIn.visualTitle}</p>
