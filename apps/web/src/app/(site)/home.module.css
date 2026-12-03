@@ -20,7 +20,7 @@
   position: relative;
   background: linear-gradient(
     115deg,
-    color-mix(in srgb, #ffd58a 14%, var(--color-background)) 0%,
+    color-mix(in srgb, rgb(var(--deco-warm)) 14%, var(--color-background)) 0%,
     var(--color-background) 47%,
     color-mix(in srgb, var(--color-primary) 12%, var(--color-background)) 100%
   );
@@ -34,7 +34,7 @@
   left: -180px;
   bottom: -240px;
   border-radius: 50%;
-  background: #ffdf9c;
+  background: rgb(var(--deco-warm));
   filter: blur(80px);
   opacity: 0.24;
   pointer-events: none;
@@ -241,8 +241,8 @@
 }
 
 .searchButton {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--fill-primary);
+  color: var(--on-fill-primary);
   padding: 17px 20px;
 }
 
@@ -253,7 +253,7 @@
 }
 
 .searchButton:hover {
-  background: color-mix(in srgb, var(--color-primary) 85%, #000);
+  background: var(--fill-primary-hover);
 }
 
 .trustRow {
@@ -523,7 +523,7 @@
   height: 230px;
   right: -80px;
   top: -70px;
-  border: 34px solid rgb(240 165 74 / 18%);
+  border: 34px solid rgb(var(--deco-warm) / 18%);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -675,8 +675,8 @@
 }
 
 .helpButton {
-  background: var(--color-danger);
-  color: var(--color-on-danger);
+  background: var(--fill-danger);
+  color: var(--on-fill-danger);
   padding: 15px 19px;
 }
 
@@ -1245,7 +1245,7 @@
   width: 420px;
   height: 420px;
   border-radius: 50%;
-  background: rgb(255 204 126 / 20%);
+  background: rgb(var(--deco-warm) / 20%);
   filter: blur(8px);
 }
 
@@ -1591,4 +1591,96 @@
 :global(:root[data-theme="dark"]) .roadsideCopy > small {
   color: #cdb7a8;
   border-top-color: rgb(242 169 102 / 22%);
+}
+
+/* --- Dark mode, round two ----------------------------------------------------------------- */
+
+.mechanicPhoto,
+.roadsideImage,
+.storyPhoto {
+  filter: var(--photo-dim);
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    height: 140px;
+    background: linear-gradient(180deg, transparent, var(--color-background));
+    pointer-events: none;
+  }
+
+  :global(:root:not([data-theme="light"])) .badges span {
+    background: color-mix(in srgb, #6ea8ff 22%, var(--color-surface));
+    color: #9cc4ff;
+  }
+
+  :global(:root:not([data-theme="light"])) .badges span:first-child {
+    background: color-mix(in srgb, #f2a966 22%, var(--color-surface));
+    color: #f6bf8a;
+  }
+
+  :global(:root:not([data-theme="light"])) .badges span:last-child {
+    background: color-mix(in srgb, #86d095 22%, var(--color-surface));
+    color: #a6dfb1;
+  }
+
+  :global(:root:not([data-theme="light"])) .steps li > span {
+    background: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 30%, transparent);
+  }
+
+  :global(:root:not([data-theme="light"])) .providerBanner {
+    background: linear-gradient(115deg, #0a1f47 0%, #10347a 60%, #17489f 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(110 168 255 / 18%),
+      0 30px 60px -34px rgb(0 0 0 / 80%);
+  }
+
+  :global(:root:not([data-theme="light"])) .bannerPhoto {
+    opacity: 0.8;
+  }
+}
+
+:global(:root[data-theme="dark"]) .hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 140px;
+  background: linear-gradient(180deg, transparent, var(--color-background));
+  pointer-events: none;
+}
+
+:global(:root[data-theme="dark"]) .badges span {
+  background: color-mix(in srgb, #6ea8ff 22%, var(--color-surface));
+  color: #9cc4ff;
+}
+
+:global(:root[data-theme="dark"]) .badges span:first-child {
+  background: color-mix(in srgb, #f2a966 22%, var(--color-surface));
+  color: #f6bf8a;
+}
+
+:global(:root[data-theme="dark"]) .badges span:last-child {
+  background: color-mix(in srgb, #86d095 22%, var(--color-surface));
+  color: #a6dfb1;
+}
+
+:global(:root[data-theme="dark"]) .steps li > span {
+  background: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+
+:global(:root[data-theme="dark"]) .providerBanner {
+  background: linear-gradient(115deg, #0a1f47 0%, #10347a 60%, #17489f 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(110 168 255 / 18%),
+    0 30px 60px -34px rgb(0 0 0 / 80%);
+}
+
+:global(:root[data-theme="dark"]) .bannerPhoto {
+  opacity: 0.8;
 }

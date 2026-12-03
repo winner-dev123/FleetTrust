@@ -370,8 +370,8 @@ a {
 }
 
 .btn--primary {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--fill-primary);
+  color: var(--on-fill-primary);
   box-shadow: var(--shadow-e1);
 }
 
@@ -389,13 +389,13 @@ a {
 
 /* Emergency actions only (tokens: danger is never used for marketing or upsell). */
 .btn--danger {
-  background: var(--color-danger);
-  color: var(--color-on-danger);
+  background: var(--fill-danger);
+  color: var(--on-fill-danger);
   box-shadow: var(--shadow-e1);
 }
 
 .btn--primary:hover {
-  background: color-mix(in srgb, var(--color-primary) 85%, var(--color-text));
+  background: var(--fill-primary-hover);
 }
 
 .btn--secondary:hover,
@@ -404,7 +404,7 @@ a {
 }
 
 .btn--danger:hover {
-  background: color-mix(in srgb, var(--color-danger) 88%, var(--color-text));
+  background: var(--fill-danger-hover);
 }
 
 .btn--block {
@@ -1080,7 +1080,7 @@ fieldset.field {
   padding: 72px 0 56px;
   background: linear-gradient(
     120deg,
-    color-mix(in srgb, #ffd58a 18%, var(--color-background)),
+    color-mix(in srgb, rgb(var(--deco-warm)) 18%, var(--color-background)),
     color-mix(in srgb, var(--color-primary) 10%, var(--color-background))
   );
 }
@@ -1305,8 +1305,8 @@ fieldset.field {
   margin-top: var(--space-sm);
   padding: 10px 14px;
   border-radius: 10px;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--fill-primary);
+  color: var(--on-fill-primary);
   font-size: 13px;
   font-weight: 800;
   text-decoration: none;
@@ -1367,7 +1367,7 @@ fieldset.field {
 .feature-hero--warm {
   background: linear-gradient(
     110deg,
-    color-mix(in srgb, #ffd58a 18%, var(--color-background)),
+    color-mix(in srgb, rgb(var(--deco-warm)) 18%, var(--color-background)),
     color-mix(in srgb, var(--color-primary) 6%, var(--color-background)) 65%
   );
 }
@@ -1376,7 +1376,7 @@ fieldset.field {
   background: linear-gradient(
     120deg,
     color-mix(in srgb, var(--color-primary) 9%, var(--color-background)),
-    color-mix(in srgb, #ffd58a 16%, var(--color-background))
+    color-mix(in srgb, rgb(var(--deco-warm)) 16%, var(--color-background))
   );
 }
 
@@ -2145,22 +2145,14 @@ body {
  * (dark theme), so the label keeps at least the contrast of the flat colour.
  */
 .btn--primary {
-  background: linear-gradient(
-    135deg,
-    var(--color-primary),
-    color-mix(in srgb, var(--color-primary) 80%, var(--color-text))
-  );
+  background: linear-gradient(135deg, var(--fill-primary), var(--fill-primary-end));
   box-shadow:
     0 10px 22px -12px color-mix(in srgb, var(--color-primary) 85%, transparent),
     inset 0 1px 0 rgb(255 255 255 / 18%);
 }
 
 .btn--danger {
-  background: linear-gradient(
-    135deg,
-    var(--color-danger),
-    color-mix(in srgb, var(--color-danger) 82%, var(--color-text))
-  );
+  background: linear-gradient(135deg, var(--fill-danger), var(--fill-danger-end));
   box-shadow:
     0 10px 22px -12px color-mix(in srgb, var(--color-danger) 85%, transparent),
     inset 0 1px 0 rgb(255 255 255 / 16%);
@@ -2181,11 +2173,7 @@ body {
 }
 
 .btn--primary:hover {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--color-primary) 92%, var(--color-text)),
-    color-mix(in srgb, var(--color-primary) 72%, var(--color-text))
-  );
+  background: linear-gradient(135deg, var(--fill-primary-hover), var(--fill-primary-hover-end));
 }
 
 /* A light sweeps across filled buttons on hover. */
@@ -3227,7 +3215,7 @@ body {
   height: clamp(250px, 28vw, 370px);
   object-fit: cover;
   object-position: center 35%;
-  border: 5px solid color-mix(in srgb, #fff3dc 60%, var(--color-surface));
+  border: 5px solid var(--photo-frame-warm);
   border-radius: 28px;
   box-shadow: 0 20px 50px -12px rgb(58 46 32 / 28%);
   animation: ft-zoom 1.2s var(--ease-out) backwards;
@@ -3264,7 +3252,7 @@ body {
       110deg,
       color-mix(in srgb, var(--color-primary) 8%, var(--color-background)),
       color-mix(in srgb, var(--color-primary) 4%, var(--color-background)) 60%,
-      color-mix(in srgb, #ffd58a 16%, var(--color-background))
+      color-mix(in srgb, rgb(var(--deco-warm)) 16%, var(--color-background))
     );
   color: var(--color-text);
 }
@@ -3355,7 +3343,7 @@ h3,
 .site-main {
   overflow-x: clip;
   background:
-    radial-gradient(circle at 8% 35%, rgb(255 211 141 / 20%), transparent 21rem),
+    radial-gradient(circle at 8% 35%, rgb(var(--deco-warm) / 20%), transparent 21rem),
     radial-gradient(
       circle at 93% 72%,
       color-mix(in srgb, var(--color-primary) 18%, transparent),
@@ -3473,7 +3461,7 @@ h3,
   z-index: -1;
   width: 280px;
   height: 280px;
-  border: 44px solid rgb(255 188 87 / 16%);
+  border: 44px solid rgb(var(--deco-warm) / 16%);
   border-radius: 50%;
 }
 
@@ -3499,7 +3487,7 @@ h3,
 /* --- How it works ------------------------------------------------------------------------ */
 
 .feature-hero__image {
-  border: 9px solid rgb(255 255 255 / 78%);
+  border: 9px solid var(--photo-frame);
   outline: 1px solid rgb(61 105 151 / 15%);
 }
 
@@ -3519,7 +3507,7 @@ h3,
       color-mix(in srgb, var(--color-primary) 12%, transparent),
       transparent 19rem
     ),
-    radial-gradient(circle at 10% 70%, rgb(240 165 74 / 14%), transparent 18rem);
+    radial-gradient(circle at 10% 70%, rgb(var(--deco-warm) / 14%), transparent 18rem);
 }
 
 .feature-grid--tinted .feature-card:nth-child(1) {
@@ -3581,7 +3569,7 @@ h3,
   width: 250px;
   height: 160px;
   border-radius: 50%;
-  background: rgb(240 165 74 / 16%);
+  background: rgb(var(--deco-warm) / 16%);
   transform: rotate(-18deg);
 }
 
@@ -3753,7 +3741,7 @@ h3,
   right: -60px;
   width: 180px;
   height: 180px;
-  border: 28px solid rgb(255 182 76 / 18%);
+  border: 28px solid rgb(var(--deco-warm) / 18%);
   border-radius: 50%;
 }
 
@@ -4568,4 +4556,70 @@ h3,
   .search-hero__fields > .field:focus-within {
     outline: 2px solid CanvasText;
   }
+}
+
+/* --- Theme-aware fills and decorations ----------------------------------------------------- */
+
+/*
+ * Filled buttons, warm decorations and photo frames read these, so dark mode can swap them in
+ * one place: deep blue and red fills with white labels (instead of pale pastels with dark text),
+ * blue glows instead of muddy brown ones, and faint photo edges instead of white frames.
+ * Every fill keeps at least 4.5:1 with its label (WCAG 1.4.3).
+ */
+:root {
+  --fill-primary: var(--color-primary);
+  --fill-primary-end: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
+  --fill-primary-hover: color-mix(in srgb, var(--color-primary) 88%, var(--color-text));
+  --fill-primary-hover-end: color-mix(in srgb, var(--color-primary) 72%, var(--color-text));
+  --on-fill-primary: var(--color-on-primary);
+  --fill-danger: var(--color-danger);
+  --fill-danger-end: color-mix(in srgb, var(--color-danger) 82%, var(--color-text));
+  --fill-danger-hover: color-mix(in srgb, var(--color-danger) 88%, var(--color-text));
+  --on-fill-danger: var(--color-on-danger);
+  --deco-warm: 250 190 100;
+  --photo-frame: rgb(255 255 255 / 78%);
+  --photo-frame-warm: color-mix(in srgb, #fff3dc 60%, var(--color-surface));
+  --photo-dim: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fill-primary: #2a68dd;
+    --fill-primary-end: #1d4fb8;
+    --fill-primary-hover: #2f6fe4;
+    --fill-primary-hover-end: #1a47a8;
+    --on-fill-primary: #fff;
+    --fill-danger: #c8433b;
+    --fill-danger-end: #a3302a;
+    --fill-danger-hover: #b83a33;
+    --on-fill-danger: #fff;
+    --deco-warm: 84 128 224;
+    --photo-frame: rgb(255 255 255 / 9%);
+    --photo-frame-warm: rgb(255 255 255 / 9%);
+    --photo-dim: brightness(0.9) saturate(0.95);
+  }
+}
+
+:root[data-theme="dark"] {
+  --fill-primary: #2a68dd;
+  --fill-primary-end: #1d4fb8;
+  --fill-primary-hover: #2f6fe4;
+  --fill-primary-hover-end: #1a47a8;
+  --on-fill-primary: #fff;
+  --fill-danger: #c8433b;
+  --fill-danger-end: #a3302a;
+  --fill-danger-hover: #b83a33;
+  --on-fill-danger: #fff;
+  --deco-warm: 84 128 224;
+  --photo-frame: rgb(255 255 255 / 9%);
+  --photo-frame-warm: rgb(255 255 255 / 9%);
+  --photo-dim: brightness(0.9) saturate(0.95);
+}
+
+/* Large editorial photos are dimmed a little in dark mode so they don't glare. */
+.feature-hero__image,
+.provider-visual__portrait,
+.auth-page__visual img,
+.article-card img {
+  filter: var(--photo-dim);
 }
