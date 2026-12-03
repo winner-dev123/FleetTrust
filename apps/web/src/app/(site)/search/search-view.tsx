@@ -32,6 +32,8 @@ import { useSession } from "@/lib/session";
 import { Icon } from "@/components/icon";
 import { CATEGORY_ICONS } from "@/lib/category-icons";
 
+import { ServiceVideos } from "./service-videos";
+
 type Results =
   | { status: "idle" }
   | { status: "loading" }
@@ -138,6 +140,7 @@ export function SearchView() {
   const state = parseSearchState(new URLSearchParams(params.toString()));
 
   const [draft, setDraft] = useState<SearchState>(state);
+  const [chooseHint, setChooseHint] = useState(false);
   const [places, setPlaces] = useState<GeocodeResult[]>([]);
   const [formError, setFormError] = useState<string | null>(null);
   const [results, setResults] = useState<Results>(() =>
@@ -320,6 +323,7 @@ export function SearchView() {
                 }}
               />
               <TextField
+                id="search-where"
                 label={copy.web.search.whereLabel}
                 hint={copy.web.search.whereHint}
                 required
@@ -335,6 +339,9 @@ export function SearchView() {
                 {copy.web.search.search} <Icon name="arrow" size={18} />
               </Button>
             </div>
+            <p className="search-hero__hint" role="status">
+              {chooseHint && draft.category && !draft.where ? copy.web.search.chooseWhere : ""}
+            </p>
             <div className="search-hero__extra">
               <Button variant="ghost" onClick={useMyLocation} busy={locating}>
                 <Icon name="pin" size={18} />{" "}
@@ -477,9 +484,24 @@ export function SearchView() {
             ) : null}
             {results.status === "idle" &&
             (state.lat === null ? !state.where || formError : false) ? (
-              <EmptyState title={copy.web.search.whereTitle}>
-                <p>{copy.web.search.whereBody}</p>
-              </EmptyState>
+              <>
+                <EmptyState title={copy.web.search.whereTitle}>
+                  <p>{copy.web.search.whereBody}</p>
+                </EmptyState>
+                <ServiceVideos
+                  selected={draft.category}
+                  onChoose={(category) => {
+                    applyFilter({ ...draft, category });
+                    if (state.lat === null) {
+                      // No place yet: take the person to "Where?" to finish the search.
+                      const where = document.getElementById("search-where");
+                      where?.scrollIntoView({ behavior: "smooth", block: "center" });
+                      where?.focus({ preventScroll: true });
+                      setChooseHint(true);
+                    }
+                  }}
+                />
+              </>
             ) : null}
             {results.status === "loading" ? <Loading label={copy.web.search.searching} /> : null}
             {results.status === "error" ? <ErrorNotice error={results.error} /> : null}
