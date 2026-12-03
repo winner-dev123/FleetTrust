@@ -3,11 +3,15 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Product text in one place (SRS §7: strings kept outside code). English only; a multilingual UI is RFC-0006, specification only (ADR-0011).",
+  "description": "Product text in one place (SRS §7: strings kept outside code), in English and the interface languages of RFC-0006.",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./locales": {
+      "types": "./dist/locales/index.d.ts",
+      "default": "./dist/locales/index.js"
     }
   },
   "files": [

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { localized } from "./locale.js";
 
 /**
  * Privacy (Prompt 27, ADR-0034): consent records, data export and account deletion.
@@ -22,12 +23,15 @@ export const CURRENT_CONSENT_VERSIONS: Readonly<Record<ConsentPurpose, string>> 
   marketing_email: "2026-11-24",
 };
 
-export const CONSENT_LABELS: Readonly<Record<ConsentPurpose, string>> = {
-  terms: "Terms of service",
-  privacy: "Privacy notice",
-  analytics: "Anonymous usage statistics",
-  marketing_email: "Product news by email",
-};
+export const CONSENT_LABELS: Readonly<Record<ConsentPurpose, string>> = localized(
+  ["copy", "labels", "consents"],
+  {
+    terms: "Terms of service",
+    privacy: "Privacy notice",
+    analytics: "Anonymous usage statistics",
+    marketing_email: "Product news by email",
+  },
+);
 
 export const consentStateSchema = z.object({
   purpose: z.enum(CONSENT_PURPOSES),

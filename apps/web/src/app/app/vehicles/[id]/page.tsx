@@ -1,7 +1,7 @@
 "use client";
 
 import { copy, fill } from "@fleettrust/copy";
-import { VEHICLE_TYPE_LABELS } from "@fleettrust/types";
+import { VEHICLE_TYPE_LABELS, localizeFixed } from "@fleettrust/types";
 import { use } from "react";
 
 import { Badge, EmptyState, ErrorNotice, Loading, Notice } from "@/components/feedback";
@@ -20,10 +20,18 @@ const STATUS_TONE = {
   unknown: "neutral",
 } as const;
 const STATUS_TEXT = {
-  ok: t.statusOk,
-  due_soon: t.statusDueSoon,
-  overdue: t.statusOverdue,
-  unknown: t.statusUnknown,
+  get ok() {
+    return t.statusOk;
+  },
+  get due_soon() {
+    return t.statusDueSoon;
+  },
+  get overdue() {
+    return t.statusOverdue;
+  },
+  get unknown() {
+    return t.statusUnknown;
+  },
 } as const;
 
 /** A vehicle: details, maintenance schedule and service history. */
@@ -115,7 +123,7 @@ export default function VehiclePage(props: PageProps<"/app/vehicles/[id]">) {
 
       <Card title={t.history}>
         <Notice>
-          <p className="small">{history.notice}</p>
+          <p className="small">{localizeFixed(history.notice)}</p>
         </Notice>
         {history.items.length === 0 ? (
           <p className="muted">{t.noHistory}</p>

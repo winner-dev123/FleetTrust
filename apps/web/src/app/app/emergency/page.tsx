@@ -6,6 +6,7 @@ import {
   INCIDENT_CATEGORY_LABELS,
   type PersonDto,
   type TrustedContactDto,
+  localizeFixed,
 } from "@fleettrust/types";
 import { useRouter } from "next/navigation";
 import { type SubmitEvent, useState } from "react";
@@ -365,7 +366,7 @@ export default function EmergencyPage() {
       ) : null}
       {data.status === "ready" ? (
         <>
-          <Notice tone="danger" title={data.data.guidance.label}>
+          <Notice tone="danger" title={localizeFixed(data.data.guidance.label)}>
             <p>
               {data.data.guidance.number ? (
                 <>
@@ -373,9 +374,9 @@ export default function EmergencyPage() {
                   <a href={`tel:${data.data.guidance.number}`}>{data.data.guidance.number}</a>.{" "}
                 </>
               ) : null}
-              {data.data.guidance.text}
+              {localizeFixed(data.data.guidance.text)}
             </p>
-            <p className="small">{data.data.guidance.disclaimer}</p>
+            <p className="small">{localizeFixed(data.data.guidance.disclaimer)}</p>
           </Notice>
           {data.data.incidents
             .filter((incident) => incident.status === "active")

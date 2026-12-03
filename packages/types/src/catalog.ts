@@ -7,6 +7,7 @@ import {
   VEHICLE_TYPES,
   vehicleTypeSchema,
 } from "./providers.js";
+import { fillTemplate, intlLocale, localized } from "./locale.js";
 
 /**
  * Service catalogs and indicative prices (SRS F-033, F-034, FR-07). Prices are guidance
@@ -128,7 +129,7 @@ export const publicOfferingSchema = offeringSchema
   });
 export type PublicOffering = z.infer<typeof publicOfferingSchema>;
 
-const UNIT_LABELS: Record<PriceUnit, string> = {
+const UNIT_LABELS: Record<PriceUnit, string> = localized(["copy", "labels", "priceUnits"], {
   job: "per job",
   hour: "per hour",
   day: "per day",
@@ -139,14 +140,19 @@ const UNIT_LABELS: Record<PriceUnit, string> = {
   item: "each",
   tyre: "per tyre",
   vehicle: "per vehicle",
-};
+});
 
 /**
- * Display text for an indicative price, e.g. "From ZAR 450.00 per hour" (locale `en` by default; clients pass theirs). The text always states
+ * Display text for an indicative price, e.g. "From ZAR 450.00 per hour" (in the active interface language unless a locale is passed). The text always states
  * the price type; it never says "buy", "pay" or "checkout". Shared by web and mobile.
  */
-export function formatIndicativePrice(price: IndicativePrice, locale = "en"): string {
-  if (price.type === "quote_required") return "Price on request (quote required)";
+const PRICE_PHRASES = localized(["copy", "labels", "price"], {
+  quoteRequired: "Price on request (quote required)",
+  from: "From {price} {unit}",
+});
+
+export function formatIndicativePrice(price: IndicativePrice, locale = intlLocale()): string {
+  if (price.type === "quote_required") return PRICE_PHRASES.quoteRequired;
   const money = (amount: string) =>
     new Intl.NumberFormat(locale, { style: "currency", currency: price.currency }).format(
       Number(amount),
@@ -156,7 +162,7 @@ export function formatIndicativePrice(price: IndicativePrice, locale = "en"): st
     case "fixed":
       return `${money(price.amount)} ${unit}`;
     case "from":
-      return `From ${money(price.amount)} ${unit}`;
+      return fillTemplate(PRICE_PHRASES.from, { price: money(price.amount), unit });
     case "range":
       return `${money(price.min)}–${money(price.max)} ${unit}`;
   }

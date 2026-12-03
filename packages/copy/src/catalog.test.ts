@@ -38,7 +38,8 @@ describe("catalog text", () => {
   });
 
   it("gives every plural both forms with {count}", () => {
-    const plurals = all.filter(([key]) => /\.(one|other)$/.test(key));
+    // Domain label maps have an "other" category ("Needs assistance"), which isn't a plural.
+    const plurals = all.filter(([key]) => /\.(one|other)$/.test(key) && !key.startsWith("labels."));
     expect(plurals.length).toBeGreaterThan(0);
     expect(plurals.filter(([, text]) => !text.includes("{count}"))).toEqual([]);
   });

@@ -23,14 +23,30 @@ type State =
   | { kind: "failed"; message: string };
 
 const MESSAGES: Record<string, string> = {
-  invitation_expired: copy.web.invitation.expired,
-  invitation_revoked: copy.web.invitation.revoked,
-  invitation_used: copy.web.invitation.used,
-  invitation_not_found: copy.web.invitation.notFound,
-  invitation_email_mismatch: copy.web.invitation.emailMismatch,
-  email_not_verified: copy.web.invitation.emailNotVerified,
-  already_member: copy.web.invitation.alreadyMember,
-  organization_suspended: copy.web.invitation.organizationSuspended,
+  get invitation_expired() {
+    return copy.web.invitation.expired;
+  },
+  get invitation_revoked() {
+    return copy.web.invitation.revoked;
+  },
+  get invitation_used() {
+    return copy.web.invitation.used;
+  },
+  get invitation_not_found() {
+    return copy.web.invitation.notFound;
+  },
+  get invitation_email_mismatch() {
+    return copy.web.invitation.emailMismatch;
+  },
+  get email_not_verified() {
+    return copy.web.invitation.emailNotVerified;
+  },
+  get already_member() {
+    return copy.web.invitation.alreadyMember;
+  },
+  get organization_suspended() {
+    return copy.web.invitation.organizationSuspended;
+  },
 };
 
 /** Opened from an invitation link: `/invitations/accept#token=…`. */

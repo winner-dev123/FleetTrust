@@ -7,21 +7,26 @@ import { Badge, EmptyState, Notice } from "@/components/feedback";
 import { formatDate, titleCase } from "@fleettrust/types";
 import { publicApi } from "@/lib/public-api";
 import { PageHero } from "@/components/page-hero";
+import { serverLocale } from "@/lib/locale-server";
 
 export const dynamic = "force-dynamic";
 // Room for an API cold start (25 s client timeout, ADR-0037).
 export const maxDuration = 60;
 
-export const metadata: Metadata = {
-  title: copy.web.jobs.title,
-  description: copy.web.jobs.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await serverLocale();
+  return {
+    title: copy.web.jobs.title,
+    description: copy.web.jobs.description,
+  };
+}
 
 const pick = <T extends string>(values: readonly T[], value: unknown): T | undefined =>
   values.find((candidate) => candidate === value);
 
 /** Public job board. The filter form is a plain GET form, so it works without JavaScript. */
 export default async function JobsPage(props: PageProps<"/jobs">) {
+  await serverLocale();
   const params = await props.searchParams;
   const q = typeof params["q"] === "string" ? params["q"].trim().slice(0, 100) : "";
   const role = pick(JOB_ROLES, params["role"]);

@@ -1,5 +1,5 @@
 import { copy, plural } from "@fleettrust/copy";
-import { ARTICLE_CATEGORIES, type ArticleCategory } from "@fleettrust/types";
+import { ARTICLE_CATEGORIES, type ArticleCategory, localizeFixed } from "@fleettrust/types";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,21 +9,26 @@ import { formatDate, titleCase } from "@fleettrust/types";
 import { publicApi } from "@/lib/public-api";
 import { Icon } from "@/components/icon";
 import { ARTICLE_COVERS, PHOTOS } from "@/lib/photos";
+import { serverLocale } from "@/lib/locale-server";
 
 export const dynamic = "force-dynamic";
 // Room for an API cold start (25 s client timeout, ADR-0037).
 export const maxDuration = 60;
 
-export const metadata: Metadata = {
-  title: copy.web.articles.title,
-  description: copy.web.articles.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await serverLocale();
+  return {
+    title: copy.web.articles.title,
+    description: copy.web.articles.description,
+  };
+}
 
 const isCategory = (value: unknown): value is ArticleCategory =>
   typeof value === "string" && (ARTICLE_CATEGORIES as readonly string[]).includes(value);
 
 /** Community articles. The search form is a plain GET form, so it works without JavaScript. */
 export default async function ArticlesPage(props: PageProps<"/articles">) {
+  await serverLocale();
   const params = await props.searchParams;
   const q = typeof params["q"] === "string" ? params["q"].trim().slice(0, 200) : "";
   const category = isCategory(params["category"]) ? params["category"] : undefined;
@@ -83,7 +88,7 @@ export default async function ArticlesPage(props: PageProps<"/articles">) {
         </nav>
         <Notice tone="caution">
           <p>
-            <strong>{page.label}.</strong> {copy.web.articles.disclaimer}
+            <strong>{localizeFixed(page.label)}.</strong> {copy.web.articles.disclaimer}
           </p>
         </Notice>
         <form className="card cluster" role="search" action="/articles" method="get">

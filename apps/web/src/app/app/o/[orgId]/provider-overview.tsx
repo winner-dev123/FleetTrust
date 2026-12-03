@@ -16,14 +16,54 @@ import { useLoad } from "@/lib/use-load";
 const t = copy.web.org.provider;
 
 const STEP_LINKS: Record<string, { label: string; path: string }> = {
-  basics: { label: t.stepBasics, path: "profile" },
-  categories: { label: t.stepCategories, path: "profile" },
-  vehicles: { label: t.stepVehicles, path: "profile" },
-  contact: { label: t.stepContact, path: "profile" },
-  branches: { label: t.stepBranches, path: "branches" },
-  catalog: { label: t.stepCatalog, path: "services" },
-  hours: { label: t.stepHours, path: "branches" },
-  media: { label: t.stepMedia, path: "profile" },
+  basics: {
+    get label() {
+      return t.stepBasics;
+    },
+    path: "profile",
+  },
+  categories: {
+    get label() {
+      return t.stepCategories;
+    },
+    path: "profile",
+  },
+  vehicles: {
+    get label() {
+      return t.stepVehicles;
+    },
+    path: "profile",
+  },
+  contact: {
+    get label() {
+      return t.stepContact;
+    },
+    path: "profile",
+  },
+  branches: {
+    get label() {
+      return t.stepBranches;
+    },
+    path: "branches",
+  },
+  catalog: {
+    get label() {
+      return t.stepCatalog;
+    },
+    path: "services",
+  },
+  hours: {
+    get label() {
+      return t.stepHours;
+    },
+    path: "branches",
+  },
+  media: {
+    get label() {
+      return t.stepMedia;
+    },
+    path: "profile",
+  },
 };
 
 /** Provider onboarding: a checklist of what's needed to publish, then publishing itself. */

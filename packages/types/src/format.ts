@@ -1,13 +1,22 @@
-/** Display helpers. Locale-aware where the browser knows the locale; deterministic on the server. */
+/** Display helpers in the active interface language (RFC-0006); English by default. */
+
+import { fillTemplate, intlLocale, localized } from "./locale.js";
+import { enumWord } from "./words.js";
+
+const PHRASES = localized(["copy", "labels", "format"], {
+  priceOnRequest: "Price on request",
+  usedNoLimit: "{used} used (no limit)",
+  usedOfLimit: "{used} of {limit} used",
+});
 
 export function formatDate(iso: string | null | undefined): string {
   if (!iso) return "—";
-  return new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(iso));
+  return new Intl.DateTimeFormat(intlLocale(), { dateStyle: "medium" }).format(new Date(iso));
 }
 
 export function formatDateTime(iso: string | null | undefined): string {
   if (!iso) return "—";
-  return new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" }).format(
+  return new Intl.DateTimeFormat(intlLocale(), { dateStyle: "medium", timeStyle: "short" }).format(
     new Date(iso),
   );
 }
@@ -24,7 +33,7 @@ export function formatPriceRange(
   min: string | null | undefined,
   max: string | null | undefined,
 ): string {
-  if (!currency || (!min && !max)) return "Price on request";
+  if (!currency || (!min && !max)) return PHRASES.priceOnRequest;
   const clean = (value: string) => value.replace(/\.00$/, "");
   if (min && max && min !== max) return `${currency} ${clean(min)}–${clean(max)}`;
   return `${currency} ${clean(min ?? max ?? "")}`;
@@ -33,11 +42,14 @@ export function formatPriceRange(
 /** "3 of 10 used", "5 used (no limit)". */
 export function usageLabel(used: number, limit: number | null): string {
   return limit === null
-    ? `${String(used)} used (no limit)`
-    : `${String(used)} of ${String(limit)} used`;
+    ? fillTemplate(PHRASES.usedNoLimit, { used })
+    : fillTemplate(PHRASES.usedOfLimit, { used, limit });
 }
 
+/** An enum value as words ("due_soon" → "Due soon"), in the active language when known. */
 export function titleCase(value: string): string {
+  const word = enumWord(value);
+  if (word !== undefined) return word;
   const spaced = value.replaceAll("_", " ");
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }

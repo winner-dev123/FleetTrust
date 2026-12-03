@@ -1,23 +1,28 @@
 import { copy } from "@fleettrust/copy";
-import { DEFAULT_EMERGENCY_GUIDANCE, EMERGENCY_DISCLAIMER } from "@fleettrust/types";
+import { DEFAULT_EMERGENCY_GUIDANCE, EMERGENCY_DISCLAIMER, localizeFixed } from "@fleettrust/types";
 import type { Metadata } from "next";
 import Image from "next/image";
 
 import { ButtonLink } from "@/components/button";
 import { Icon } from "@/components/icon";
 import { PHOTOS } from "@/lib/photos";
+import { serverLocale } from "@/lib/locale-server";
 
-export const metadata: Metadata = {
-  title: copy.web.emergency.title,
-  description: copy.web.emergency.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await serverLocale();
+  return {
+    title: copy.web.emergency.title,
+    description: copy.web.emergency.description,
+  };
+}
 
 /**
  * Public emergency page (Figma Make layout: warm band, guidance left, alert card right). Static
  * on purpose: it must load even when the API is down. Wording never implies that help is
  * certain (SRS J3, ADR-0010; checked by a test). The danger guidance comes first.
  */
-export default function EmergencyPage() {
+export default async function EmergencyPage() {
+  await serverLocale();
   return (
     <div className="emergency-page">
       <div className="emergency-page__grid">
@@ -31,7 +36,7 @@ export default function EmergencyPage() {
             <p>
               <strong>{DEFAULT_EMERGENCY_GUIDANCE}</strong> {copy.web.emergency.doThisFirst}
             </p>
-            <p>{EMERGENCY_DISCLAIMER}</p>
+            <p>{localizeFixed(EMERGENCY_DISCLAIMER)}</p>
           </section>
           <Image
             className="emergency-page__photo"

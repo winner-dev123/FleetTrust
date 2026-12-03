@@ -8,7 +8,7 @@ import { TextArea } from "@/components/field";
 import { ErrorNotice, Loading, Notice } from "@/components/feedback";
 import { PageHeader } from "@/components/layout";
 import { errorMessage } from "@fleettrust/sdk";
-import { formatDateTime } from "@fleettrust/types";
+import { formatDateTime, localizeFixed } from "@fleettrust/types";
 import { useSession } from "@/lib/session";
 import { useLoad } from "@/lib/use-load";
 
@@ -73,7 +73,7 @@ export default function ConversationPage(props: PageProps<"/app/messages/[id]">)
       <PageHeader title={conversation.title} />
       {conversation.warning ? (
         <Notice tone="caution">
-          <p>{conversation.warning}</p>
+          <p>{localizeFixed(conversation.warning)}</p>
         </Notice>
       ) : null}
       <ol className="message-list" aria-label={t.messages} aria-live="polite">

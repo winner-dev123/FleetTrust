@@ -9,6 +9,7 @@ import {
   PROVIDER_CATEGORIES,
   type ProviderSearchResult,
   verificationLabel,
+  localizeFixed,
 } from "@fleettrust/types";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -485,7 +486,7 @@ export function SearchView() {
             {results.status === "ready" ? (
               <>
                 <Notice>
-                  <p className="small">{results.disclaimer}</p>
+                  <p className="small">{localizeFixed(results.disclaimer)}</p>
                   {!signedIn ? (
                     <p className="small">
                       {copy.web.search.approximateBefore}{" "}

@@ -25,6 +25,7 @@ import {
 import {
   type createIncidentSchema,
   DEFAULT_EMERGENCY_GUIDANCE,
+  DEFAULT_EMERGENCY_LABEL,
   EMERGENCY_DISCLAIMER,
   type EmergencyGuidance,
   hasPermission,
@@ -118,7 +119,7 @@ export class IncidentsService {
     return {
       countryCode,
       number: null,
-      label: "Local emergency services",
+      label: DEFAULT_EMERGENCY_LABEL,
       text: DEFAULT_EMERGENCY_GUIDANCE,
       disclaimer: EMERGENCY_DISCLAIMER,
     };

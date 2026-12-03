@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { boundedText } from "./providers.js";
 import { RECIPIENT_STATUSES } from "./requests.js";
+import { localized } from "./locale.js";
 
 /**
  * Provider-to-provider referrals (SRS F-142, AB-17, ADR-0028). A provider that received a
@@ -15,13 +16,14 @@ export const REFERRAL_RELATIONSHIPS = ["none", "partner", "same_owner", "referra
 export type ReferralRelationship = (typeof REFERRAL_RELATIONSHIPS)[number];
 
 /** What the customer reads about the relationship. */
-export const REFERRAL_RELATIONSHIP_LABELS: Readonly<Record<ReferralRelationship, string>> = {
-  none: "No business relationship declared",
-  partner: "Business partners",
-  same_owner: "Same owner or group",
-  referral_fee:
-    "The referring provider receives a referral fee (arranged between the providers, not through FleetTrust)",
-};
+export const REFERRAL_RELATIONSHIP_LABELS: Readonly<Record<ReferralRelationship, string>> =
+  localized(["copy", "labels", "referralRelationships"], {
+    none: "No business relationship declared",
+    partner: "Business partners",
+    same_owner: "Same owner or group",
+    referral_fee:
+      "The referring provider receives a referral fee (arranged between the providers, not through FleetTrust)",
+  });
 
 export const REFERRAL_STATUSES = [
   "pending_consent",

@@ -5,17 +5,22 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/button";
 import { Icon, type IconName } from "@/components/icon";
 import { PHOTOS } from "@/lib/photos";
+import { serverLocale } from "@/lib/locale-server";
 
 const t = copy.web.forProviders;
 
-export const metadata: Metadata = { title: t.title, description: t.description };
+export async function generateMetadata(): Promise<Metadata> {
+  await serverLocale();
+  return { title: t.title, description: t.description };
+}
 
 /**
  * For providers (Figma Make page). The Make mock-up showed sample numbers and a sign-up form;
  * here the card lists what the workspace really contains and sign-up goes through sign-in and
  * onboarding, where the business is created.
  */
-export default function ForProvidersPage() {
+export default async function ForProvidersPage() {
+  await serverLocale();
   const workspace: readonly [IconName, string, string][] = [
     ["search", t.workspaceRequests, t.workspaceRequestsBody],
     ["tools", t.workspaceServices, t.workspaceServicesBody],

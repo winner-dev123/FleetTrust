@@ -253,6 +253,13 @@ function extendsPath(node: ts.Node): boolean {
   );
 }
 
+/**
+ * Sections that mirror text read through `localized()` in @fleettrust/types (domain labels) and
+ * the SDK (error messages) rather than by screens. A test keeps them equal to that code
+ * (apps/web/src/locale-sync.test.ts), so they can't drift.
+ */
+const MIRRORED = ["labels.", "errors."];
+
 /** Catalog messages that no screen reads. */
 export function checkCopyUsage(
   catalogFiles: readonly SourceFile[],
@@ -273,7 +280,7 @@ export function checkCopyUsage(
     return false;
   };
   return catalogKeys(catalogFiles)
-    .filter(({ key }) => !covers(key))
+    .filter(({ key }) => !MIRRORED.some((prefix) => key.startsWith(prefix)) && !covers(key))
     .map(({ key, path, line }) => ({
       path,
       line,

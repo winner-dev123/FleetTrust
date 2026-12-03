@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Icon, type IconName } from "@/components/icon";
 import { webEnv } from "@/env";
 import { PHOTOS } from "@/lib/photos";
+import { serverLocale } from "@/lib/locale-server";
 
 import heroImage from "../../../public/images/fleettrust-hero.webp";
 import mechanicImage from "../../../public/images/fleettrust-mechanic.webp";
@@ -20,24 +21,73 @@ const cls = (name: string): string => styles[name] ?? "";
 
 /** Service shortcuts (Figma Make design), each opening a real category search. */
 const SERVICES: readonly { note: string; icon: IconName; category: ProviderCategory }[] = [
-  { note: t.serviceWorkshop, icon: "tools", category: "workshop" },
-  { note: t.serviceTowing, icon: "tow", category: "towing" },
-  { note: t.serviceTyres, icon: "tyre", category: "tyres" },
-  { note: t.serviceFuel, icon: "fuel", category: "fuel_station" },
-  { note: t.serviceMobile, icon: "wrench", category: "mobile_mechanic" },
+  {
+    get note() {
+      return t.serviceWorkshop;
+    },
+    icon: "tools",
+    category: "workshop",
+  },
+  {
+    get note() {
+      return t.serviceTowing;
+    },
+    icon: "tow",
+    category: "towing",
+  },
+  {
+    get note() {
+      return t.serviceTyres;
+    },
+    icon: "tyre",
+    category: "tyres",
+  },
+  {
+    get note() {
+      return t.serviceFuel;
+    },
+    icon: "fuel",
+    category: "fuel_station",
+  },
+  {
+    get note() {
+      return t.serviceMobile;
+    },
+    icon: "wrench",
+    category: "mobile_mechanic",
+  },
 ];
 
 const READS: readonly { title: string; photo: StaticImageData; query: string }[] = [
-  { title: t.readTyres, photo: PHOTOS.tyrePressure, query: "tyre" },
-  { title: t.readKit, photo: PHOTOS.roadsideKit, query: "kit" },
-  { title: t.readQuotes, photo: PHOTOS.serviceEstimate, query: "quote" },
+  {
+    get title() {
+      return t.readTyres;
+    },
+    photo: PHOTOS.tyrePressure,
+    query: "tyre",
+  },
+  {
+    get title() {
+      return t.readKit;
+    },
+    photo: PHOTOS.roadsideKit,
+    query: "kit",
+  },
+  {
+    get title() {
+      return t.readQuotes;
+    },
+    photo: PHOTOS.serviceEstimate,
+    query: "quote",
+  },
 ];
 
 /**
  * Home page, built from the FleetTrust Figma Make design: search first, emergency one tap away,
  * and what FleetTrust does (and doesn't). Claims are limited to what the product really does.
  */
-export default function HomePage() {
+export default async function HomePage() {
+  await serverLocale();
   return (
     <div className={cls("home")}>
       <section className={cls("hero")} aria-labelledby="hero-heading">

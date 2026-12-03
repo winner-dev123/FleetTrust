@@ -10,9 +10,10 @@ import { cache } from "react";
 import { Notice } from "@/components/feedback";
 import { Icon } from "@/components/icon";
 import { ReportButton } from "@/components/report-button";
-import { formatDate, formatDateTime, titleCase } from "@fleettrust/types";
+import { formatDate, formatDateTime, titleCase, localizeFixed } from "@fleettrust/types";
 import { ARTICLE_COVERS } from "@/lib/photos";
 import { publicApi } from "@/lib/public-api";
+import { serverLocale } from "@/lib/locale-server";
 
 import { CommentForm } from "./comment-form";
 
@@ -30,11 +31,13 @@ const loadArticle = cache(async (slug: string): Promise<PublicArticle> => {
 });
 
 export async function generateMetadata(props: PageProps<"/articles/[slug]">): Promise<Metadata> {
+  await serverLocale();
   const article = await loadArticle((await props.params).slug);
   return { title: article.title, description: article.summary ?? article.excerpt.slice(0, 160) };
 }
 
 export default async function ArticlePage(props: PageProps<"/articles/[slug]">) {
+  await serverLocale();
   const { slug } = await props.params;
   const article = await loadArticle(slug);
   const comments = await publicApi().articleComments(slug);
@@ -85,7 +88,7 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
         />
         <Notice tone="caution">
           <p className="small">
-            <strong>{article.label}.</strong> {copy.web.article.disclaimer}
+            <strong>{localizeFixed(article.label)}.</strong> {copy.web.article.disclaimer}
           </p>
         </Notice>
 

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { localDateSchema, weeklyHoursSchema } from "./opening-hours.js";
 import { boundedText, providerCategorySchema, vehicleTypeSchema } from "./providers.js";
 import { REQUEST_URGENCIES } from "./requests.js";
+import { localized } from "./locale.js";
 
 /**
  * Provider CRM and appointments (SRS F-130..F-132, ADR-0027): the inquiry pipeline, internal
@@ -380,13 +381,14 @@ export const RESPONSE_LEVELS = [
   "not_enough_data",
 ] as const;
 
-export const RESPONSE_LEVEL_LABELS: Readonly<Record<(typeof RESPONSE_LEVELS)[number], string>> = {
-  within_hour: "Usually responds within an hour",
-  within_hours: "Usually responds within a few hours",
-  within_day: "Usually responds within a day",
-  slower: "Usually takes more than a day to respond",
-  not_enough_data: "Not enough inquiries yet to show a response time",
-};
+export const RESPONSE_LEVEL_LABELS: Readonly<Record<(typeof RESPONSE_LEVELS)[number], string>> =
+  localized(["copy", "labels", "responseLevels"], {
+    within_hour: "Usually responds within an hour",
+    within_hours: "Usually responds within a few hours",
+    within_day: "Usually responds within a day",
+    slower: "Usually takes more than a day to respond",
+    not_enough_data: "Not enough inquiries yet to show a response time",
+  });
 
 /** Bucket a median first-response time (minutes) into a public level. */
 export function responseLevel(

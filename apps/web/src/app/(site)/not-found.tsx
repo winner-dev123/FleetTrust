@@ -2,9 +2,11 @@ import { copy } from "@fleettrust/copy";
 
 import { ButtonLink } from "@/components/button";
 import { Icon } from "@/components/icon";
+import { serverLocale } from "@/lib/locale-server";
 
 /** Public 404 (Figma Make "wrong turn" page). */
-export default function NotFound() {
+export default async function NotFound() {
+  await serverLocale();
   const t = copy.web.errors;
   return (
     <section className="not-found" aria-labelledby="not-found-title">

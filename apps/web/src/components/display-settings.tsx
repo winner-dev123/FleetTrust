@@ -6,6 +6,7 @@ import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { PANEL_SIDE_STORAGE_KEY, THEME_STORAGE_KEY } from "@/lib/theme-boot";
 
 import { Icon, type IconName } from "./icon";
+import { LanguageOptions } from "./language-picker";
 
 type ThemeChoice = "light" | "dark" | "system";
 type Side = "left" | "right";
@@ -58,7 +59,8 @@ const t = copy.web.site;
  * Display settings: a tab tucked against the edge of the screen (on the side the panel opens
  * from) slides out on hover or keyboard focus and opens a side panel (a modal <dialog>, so focus stays
  * inside, Escape closes it and focus returns to the button). The panel offers the theme (light,
- * dark or the device setting) and which side it opens on. Choices stay in this browser only.
+ * dark or the device setting), the interface language and which side it opens on. Choices stay
+ * in this browser only.
  */
 export function DisplaySettings() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -146,6 +148,8 @@ export function DisplaySettings() {
               ))}
             </div>
           </fieldset>
+
+          <LanguageOptions />
 
           <fieldset className="settings-group">
             <legend>{t.panelSide}</legend>

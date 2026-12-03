@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { safeText } from "./articles.js";
+import { localized } from "./locale.js";
 
 /**
  * Job board (SRS F-153, F-154, AB-14, ADR-0029). Fleets post jobs; people apply. A listing goes
@@ -210,13 +211,16 @@ export const jobErrorReasonSchema = z.enum([
 ]);
 export type JobErrorReason = z.infer<typeof jobErrorReasonSchema>;
 
-const PERIOD_TEXT: Record<(typeof SALARY_PERIODS)[number], string> = {
-  hour: "per hour",
-  day: "per day",
-  week: "per week",
-  month: "per month",
-  year: "per year",
-};
+const PERIOD_TEXT: Record<(typeof SALARY_PERIODS)[number], string> = localized(
+  ["copy", "labels", "salaryPeriods"],
+  {
+    hour: "per hour",
+    day: "per day",
+    week: "per week",
+    month: "per month",
+    year: "per year",
+  },
+);
 
 /** "ZAR 18000–22000 per month (advertised)". */
 export function salaryLabel(s: {

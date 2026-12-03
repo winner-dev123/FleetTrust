@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { safeText } from "./articles.js";
 import { PROFILE_IMAGE_TYPES, vehicleTypeSchema } from "./providers.js";
+import { localized } from "./locale.js";
 
 /**
  * Vehicles, drivers, service history, maintenance and the document vault (SRS J5, F-070..F-074,
@@ -15,13 +16,16 @@ export const SERVICE_RECORD_NOTICE =
 /** Where a service record came from; set by the API, never by the client. */
 export const SERVICE_RECORD_SOURCES = ["owner", "fleet", "driver", "provider", "document"] as const;
 export type ServiceRecordSource = (typeof SERVICE_RECORD_SOURCES)[number];
-export const SERVICE_RECORD_SOURCE_LABELS: Record<ServiceRecordSource, string> = {
-  owner: "Entered by owner",
-  fleet: "Entered by fleet",
-  driver: "Entered by driver",
-  provider: "Entered by provider",
-  document: "From document",
-};
+export const SERVICE_RECORD_SOURCE_LABELS: Record<ServiceRecordSource, string> = localized(
+  ["copy", "labels", "serviceRecordSources"],
+  {
+    owner: "Entered by owner",
+    fleet: "Entered by fleet",
+    driver: "Entered by driver",
+    provider: "Entered by provider",
+    document: "From document",
+  },
+);
 
 export const SERVICE_RECORD_CATEGORIES = [
   "service",

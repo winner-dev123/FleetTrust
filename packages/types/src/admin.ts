@@ -3,6 +3,7 @@ import { z } from "zod";
 import { AUTO_FLAG_REPORTS, safeText } from "./articles.js";
 import { CATEGORY_LABELS } from "./labels.js";
 import { PROVIDER_CATEGORIES, type ProviderCategory } from "./providers.js";
+import { localized } from "./locale.js";
 
 // ---------------------------------------------------------------------------------------------
 // Staff roles (SRS §2.3). Least privilege: each role sees only its own console sections.
@@ -19,13 +20,16 @@ export const STAFF_ROLES = [
 export type StaffRole = (typeof STAFF_ROLES)[number];
 export const staffRoleSchema = z.enum(STAFF_ROLES);
 
-export const STAFF_ROLE_LABELS: Readonly<Record<StaffRole, string>> = {
-  super_admin: "Super admin",
-  verification_reviewer: "Verification reviewer",
-  billing_operator: "Billing operator",
-  trust_safety_moderator: "Trust and safety moderator",
-  support_agent: "Support agent",
-};
+export const STAFF_ROLE_LABELS: Readonly<Record<StaffRole, string>> = localized(
+  ["copy", "labels", "staffRoles"],
+  {
+    super_admin: "Super admin",
+    verification_reviewer: "Verification reviewer",
+    billing_operator: "Billing operator",
+    trust_safety_moderator: "Trust and safety moderator",
+    support_agent: "Support agent",
+  },
+);
 
 /** What each role may do, in words (shown in the console and the docs). */
 export const STAFF_ROLE_SCOPES: Readonly<Record<StaffRole, string>> = {

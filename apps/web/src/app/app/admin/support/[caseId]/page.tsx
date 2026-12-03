@@ -16,10 +16,18 @@ import { useLoad } from "@/lib/use-load";
 const t = copy.web.admin.supportCase;
 
 const ACTION_LABELS: Record<string, string> = {
-  "support.case_opened": t.caseOpened,
-  "support.sessions_revoked": t.sessionsRevoked,
-  "support.sign_in_link_sent": t.linkSent,
-  "support.case_closed": t.caseClosed,
+  get "support.case_opened"() {
+    return t.caseOpened;
+  },
+  get "support.sessions_revoked"() {
+    return t.sessionsRevoked;
+  },
+  get "support.sign_in_link_sent"() {
+    return t.linkSent;
+  },
+  get "support.case_closed"() {
+    return t.caseClosed;
+  },
 };
 
 /** One support case: account actions are only possible while it's open. */
