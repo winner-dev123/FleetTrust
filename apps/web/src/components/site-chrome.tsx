@@ -7,7 +7,7 @@ import Link from "next/link";
 import { PUBLIC_NAV } from "@/lib/nav";
 import { useSession } from "@/lib/session";
 
-import badge from "../../public/images/brand/fleettrust-badge.png";
+import logo from "../../public/images/brand/fleettrust-logo.png";
 
 import { Icon, type IconName } from "./icon";
 import { NavMenu } from "./nav-menu";
@@ -22,11 +22,11 @@ export function SkipLink() {
   );
 }
 
-/** The FleetTrust logo: the services wheel badge and the two-tone wordmark. */
+/** The FleetTrust logo: the verified-car swoosh tile and the two-tone wordmark. */
 export function Brand({ href = "/" }: { href?: string }) {
   return (
     <Link className="brand" href={href} aria-label={copy.web.site.homeLink}>
-      <Image className="brand__badge" src={badge} alt="" width={44} height={44} priority />
+      <Image className="brand__logo" src={logo} alt="" width={42} height={42} priority />
       <span aria-hidden="true">
         {copy.web.site.brandFirst}
         <span className="brand__accent">{copy.web.site.brandSecond}</span>
