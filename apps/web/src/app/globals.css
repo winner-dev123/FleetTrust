@@ -5717,23 +5717,23 @@ a.btn.btn--ghost:is(:link, :visited) {
   }
 }
 
-/* --- Logo: the services wheel badge ---------------------------------------------------------- */
+/* --- Logo: the verified-car swoosh tile ------------------------------------------------------- */
 
-.brand__badge {
+.brand__logo {
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  filter: drop-shadow(0 2px 4px rgb(16 33 61 / 18%));
-  transition: transform 0.4s var(--ease-out);
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  box-shadow: 0 6px 14px -8px rgb(11 90 224 / 55%);
+  transition: transform 0.3s var(--ease-out);
 }
 
-.brand:hover .brand__badge {
-  transform: rotate(-12deg);
+.brand:hover .brand__logo {
+  transform: rotate(-4deg) scale(1.04);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand:hover .brand__badge {
+  .brand:hover .brand__logo {
     transform: none;
   }
 }
