@@ -4,7 +4,7 @@ import { copy } from "@fleettrust/copy";
 import { ApiError } from "@fleettrust/sdk";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode, useEffect, ViewTransition } from "react";
 
 import { useAccountState } from "@/lib/account";
 import { appNavigation } from "@/lib/nav";
@@ -106,7 +106,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="app-layout">
         {nav}
         <main id="main" tabIndex={-1} className="container stack stack--lg">
-          {body}
+          <ViewTransition>{body}</ViewTransition>
         </main>
       </div>
     </>

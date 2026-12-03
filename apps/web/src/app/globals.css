@@ -2028,15 +2028,16 @@ body {
 
 /* --- Scroll reveal (components/motion.tsx) --------------------------------------------- */
 
+/* A long, soft ease ("expo out") with a slight scale reads as calm and premium. */
 .reveal {
   transition:
-    opacity 0.75s var(--ease-out) var(--reveal-delay, 0ms),
-    transform 0.75s var(--ease-out) var(--reveal-delay, 0ms);
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
 }
 
 .reveal:not(.is-in) {
   opacity: 0;
-  transform: translateY(26px);
+  transform: translateY(28px) scale(0.985);
 }
 
 /* --- Header ---------------------------------------------------------------------------- */
@@ -5790,5 +5791,65 @@ a.btn.btn--ghost:is(:link, :visited) {
   /* Keep the person (left side of the photo) in the stacked photo card. */
   .auth-page__visual img {
     object-position: 22% 20%;
+  }
+}
+
+/* --- Premium motion (site-wide, transform and opacity only) -------------------------------- */
+
+/*
+ * Reading progress: a thin bar under the top edge that fills as the page scrolls. Driven by the
+ * browser's scroll timeline (no JavaScript); browsers without it simply don't show the bar.
+ */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      pointer-events: none;
+      animation: ft-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes ft-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Page-to-page: a quick crossfade with a small lift (React <ViewTransition>, native API). */
+::view-transition-old(root) {
+  animation: 0.18s cubic-bezier(0.4, 0, 1, 1) both ft-vt-out;
+}
+
+::view-transition-new(root) {
+  animation: 0.32s cubic-bezier(0.16, 1, 0.3, 1) both ft-vt-in;
+}
+
+@keyframes ft-vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ft-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
