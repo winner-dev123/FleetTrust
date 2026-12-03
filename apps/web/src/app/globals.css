@@ -5737,3 +5737,58 @@ a.btn.btn--ghost:is(:link, :visited) {
     transform: none;
   }
 }
+
+/*
+ * Sign in (from 761 px): the photo is the background of the whole section (the person on the
+ * left, open sky on the right) and the sign-in card floats over the right side.
+ */
+@media (min-width: 761px) {
+  .auth-page {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .auth-page__visual {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    min-height: 0;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .auth-page__visual img {
+    object-position: 30% 24%;
+    filter: var(--photo-dim);
+  }
+
+  /* Dark at the lower left for the headline, a light veil on the right behind the card. */
+  .auth-page__visual::after {
+    background:
+      linear-gradient(0deg, rgb(9 28 53 / 78%), transparent 48%),
+      linear-gradient(90deg, transparent 45%, rgb(9 28 53 / 22%));
+  }
+
+  .auth-page__visual > div {
+    left: max(32px, calc((100vw - 1180px) / 2));
+    right: 52%;
+    bottom: 56px;
+  }
+
+  .auth-page__panel {
+    grid-column: 2;
+  }
+
+  .auth-page__panel::before {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Keep the person (left side of the photo) in the stacked photo card. */
+  .auth-page__visual img {
+    object-position: 22% 20%;
+  }
+}

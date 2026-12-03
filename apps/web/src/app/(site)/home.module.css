@@ -481,7 +481,7 @@
   color: #6a48a8;
 }
 
-.serviceCard > span:nth-child(2) {
+.serviceCard > span:nth-child(3) {
   display: flex;
   flex-direction: column;
 }
@@ -1751,5 +1751,53 @@
     position: static;
     display: flex;
     flex: 1 1 220px;
+  }
+}
+
+/* Service cards: a photo strip on top, the icon overlapping its lower edge. */
+.servicePhoto {
+  position: relative;
+  display: block;
+  height: 118px;
+  margin: -23px -18px 0;
+  overflow: hidden;
+  border-radius: 17px 17px 0 0;
+}
+
+.servicePhoto img {
+  object-fit: cover;
+  filter: var(--photo-dim);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.servicePhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgb(8 18 34 / 28%));
+  pointer-events: none;
+}
+
+.serviceCard:hover .servicePhoto img {
+  transform: scale(1.06);
+}
+
+.serviceCard .serviceIcon {
+  position: relative;
+  z-index: 1;
+  margin-top: -25px;
+  margin-bottom: 14px;
+  box-shadow:
+    0 0 0 4px var(--color-surface),
+    0 8px 18px -10px rgb(11 23 38 / 45%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .servicePhoto img {
+    transition: none;
+  }
+
+  .serviceCard:hover .servicePhoto img {
+    transform: none;
   }
 }
