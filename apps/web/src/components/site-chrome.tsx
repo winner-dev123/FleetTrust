@@ -1,15 +1,15 @@
 "use client";
 
-import { copy } from "@fleettrust/copy";
+import { copy, fill } from "@fleettrust/copy";
 import Link from "next/link";
 
 import { PUBLIC_NAV } from "@/lib/nav";
 import { useSession } from "@/lib/session";
 
-import { Icon } from "./icon";
+import { Icon, type IconName } from "./icon";
 import { NavMenu } from "./nav-menu";
 import { DisplaySettings } from "./display-settings";
-import { LanguageSelect } from "./language-picker";
+import { LanguageMenu } from "./language-picker";
 
 export function SkipLink() {
   return (
@@ -75,13 +75,40 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const points: [IconName, string][] = [
+    ["shield", copy.web.site.footerPointEvidence],
+    ["check", copy.web.site.footerPointPrices],
+    ["bell", copy.web.site.footerPointAlerts],
+  ];
   return (
     <footer className="site-footer">
-      <div className="site-footer__grid">
+      <div className="site-footer__help">
+        <span className="site-footer__help-icon" aria-hidden="true">
+          <Icon name="alert" size={22} />
+        </span>
         <div>
+          <p className="site-footer__help-title">{copy.web.site.footerHelpTitle}</p>
+          <p className="site-footer__help-body">{copy.web.site.footerHelpBody}</p>
+        </div>
+        <Link className="btn btn--danger" href="/emergency">
+          {copy.web.site.emergencyHelp}
+        </Link>
+      </div>
+      <div className="site-footer__grid">
+        <div className="site-footer__brand">
           <Brand />
           <p className="site-footer__tagline">{copy.web.site.tagline}</p>
-          <LanguageSelect />
+          <ul className="site-footer__points">
+            {points.map(([icon, text]) => (
+              <li key={text}>
+                <span aria-hidden="true">
+                  <Icon name={icon} size={15} />
+                </span>
+                {text}
+              </li>
+            ))}
+          </ul>
+          <LanguageMenu />
         </div>
         <nav aria-label={copy.web.site.footerExplore}>
           <strong>{copy.web.site.footerExplore}</strong>
@@ -105,6 +132,15 @@ export function SiteFooter() {
       <div className="site-footer__legal">
         <p>{copy.web.site.footerAbout}</p>
         <p>{copy.web.site.footerTrust}</p>
+      </div>
+      <div className="site-footer__bottom">
+        <p>{fill(copy.web.site.footerCopyright, { year: new Date().getFullYear() })}</p>
+        <a className="site-footer__top-link" href="#main">
+          {copy.web.site.backToTop}
+          <span aria-hidden="true">
+            <Icon name="arrow" size={16} />
+          </span>
+        </a>
       </div>
     </footer>
   );

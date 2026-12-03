@@ -41,6 +41,15 @@ export const web: WebMessages = {
     language: "Idioma",
     languageNote: "A página volta a carregar no idioma que escolher.",
     footerLanguage: "Idioma",
+    footerHelpTitle: "Ficou parado na estrada?",
+    footerHelpBody:
+      "Avise as pessoas de confiança e procure assistência na estrada por perto. Se alguém estiver em perigo, ligue primeiro para o número de emergência local.",
+    footerPointEvidence: "Provas, não estrelas",
+    footerPointPrices: "Preços indicativos, pagamento direto",
+    footerPointAlerts: "Alertas para pessoas de confiança",
+    footerCopyright: "© {year} FleetTrust",
+    backToTop: "Voltar ao topo",
+    languageCurrent: "Idioma: {language}",
   },
 
   errors: {

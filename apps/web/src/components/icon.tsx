@@ -11,6 +11,7 @@ export type IconName =
   | "chevron"
   | "clock"
   | "fuel"
+  | "globe"
   | "menu"
   | "message"
   | "monitor"
@@ -71,6 +72,12 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
       <>
         <path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16" />
         <path d="M3 21h14M5 9h10M17 7l2 2v8a2 2 0 0 0 2 2V8l-2-2" />
+      </>
+    ),
+    globe: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
       </>
     ),
     menu: (
