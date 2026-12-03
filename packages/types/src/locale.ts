@@ -25,27 +25,6 @@ export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
 }
 
-/**
- * Best supported match for an Accept-Language header ("de-CH,de;q=0.9,en;q=0.8" → "de"), or
- * the default when nothing matches.
- */
-export function matchLocale(acceptLanguage: string | null | undefined): Locale {
-  if (!acceptLanguage) return DEFAULT_LOCALE;
-  const ranked = acceptLanguage
-    .split(",")
-    .map((part) => {
-      const [tag = "", ...params] = part.trim().split(";");
-      const q = params.find((p) => p.trim().startsWith("q="));
-      return {
-        base: tag.trim().toLowerCase().split("-")[0] ?? "",
-        q: q ? Number(q.split("=")[1]) : 1,
-      };
-    })
-    .filter((entry) => entry.base && Number.isFinite(entry.q) && entry.q > 0)
-    .sort((a, b) => b.q - a.q);
-  return ranked.map((entry) => entry.base).find(isLocale) ?? DEFAULT_LOCALE;
-}
-
 let resolver: () => Locale = () => DEFAULT_LOCALE;
 
 /** Sets how the active locale is read (once per runtime: server, server rendering, browser). */
