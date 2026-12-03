@@ -560,6 +560,7 @@ export const web: WebMessages = {
     emailLabel: "Endereço de email",
     sending: "A enviar…",
     sendLink: "Enviar ligação por email",
+    or: "ou",
     google: "Continuar com Google",
     apple: "Continuar com Apple",
     responsible:

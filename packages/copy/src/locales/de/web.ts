@@ -570,6 +570,7 @@ export const web: WebMessages = {
     emailLabel: "E-Mail-Adresse",
     sending: "Wird gesendet…",
     sendLink: "Anmeldelink per E-Mail",
+    or: "oder",
     google: "Weiter mit Google",
     apple: "Weiter mit Apple",
     responsible:

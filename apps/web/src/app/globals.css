@@ -5023,3 +5023,33 @@ a.btn.btn--ghost:is(:link, :visited) {
   outline: 3px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
   outline-offset: 2px;
 }
+
+/* Sign-in provider buttons: the logo sits before the label and doesn't slide on hover. */
+.btn.btn--social {
+  gap: 12px;
+}
+
+.btn.btn--social svg,
+.btn.btn--social:hover svg {
+  flex: none;
+  transform: none;
+}
+
+/* "or" between the email form and the provider buttons. */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 12px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}

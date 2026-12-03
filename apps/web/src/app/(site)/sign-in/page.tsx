@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { type SubmitEvent, useState } from "react";
 
+import { AppleLogo, GoogleLogo } from "@/components/brand-logos";
 import { Button } from "@/components/button";
 import { TextField } from "@/components/field";
 import { Notice } from "@/components/feedback";
@@ -152,15 +153,26 @@ export default function SignInPage() {
             </form>
           )}
 
-          <div className="stack" style={{ marginTop: 16 }}>
+          <p className="auth-divider">
+            <span>{copy.web.signIn.or}</span>
+          </p>
+          <div className="stack">
             <Button
               variant="secondary"
               block
+              className="btn--social"
               onClick={() => void signInWith(new GoogleAuthProvider())}
             >
+              <GoogleLogo />
               {copy.web.signIn.google}
             </Button>
-            <Button variant="secondary" block onClick={() => void signInWith(apple)}>
+            <Button
+              variant="secondary"
+              block
+              className="btn--social"
+              onClick={() => void signInWith(apple)}
+            >
+              <AppleLogo />
               {copy.web.signIn.apple}
             </Button>
           </div>
