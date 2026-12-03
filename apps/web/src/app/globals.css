@@ -892,22 +892,6 @@ fieldset.field {
   letter-spacing: -0.04em;
 }
 
-.brand__mark {
-  width: 39px;
-  height: 39px;
-  display: grid;
-  place-items: center;
-  flex: none;
-  color: #fff;
-  background: #1768e5;
-  border-radius: 12px 12px 16px 12px;
-  transform: rotate(-3deg);
-}
-
-.brand__mark svg {
-  transform: rotate(3deg);
-}
-
 .brand__accent {
   color: var(--color-primary);
 }
@@ -2073,18 +2057,6 @@ body {
 .site-header.is-scrolled {
   border-bottom-color: transparent;
   box-shadow: 0 10px 30px -18px rgb(16 33 61 / 35%);
-}
-
-.brand__mark {
-  background: linear-gradient(145deg, #2f7cf0, #1768e5 55%, #0f56c4);
-  box-shadow:
-    0 6px 14px -6px rgb(23 104 229 / 70%),
-    inset 0 1px 0 rgb(255 255 255 / 25%);
-  transition: transform 0.4s var(--ease-spring);
-}
-
-.brand:hover .brand__mark {
-  transform: rotate(-9deg) scale(1.06);
 }
 
 .site-header .nav__link {
@@ -5742,5 +5714,23 @@ a.btn.btn--ghost:is(:link, :visited) {
   .site-footer nav a::after,
   .lang-menu__chevron {
     transition: none;
+/* --- Logo: the services wheel badge ---------------------------------------------------------- */
+
+.brand__badge {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  filter: drop-shadow(0 2px 4px rgb(16 33 61 / 18%));
+  transition: transform 0.4s var(--ease-out);
+}
+
+.brand:hover .brand__badge {
+  transform: rotate(-12deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand:hover .brand__badge {
+    transform: none;
   }
 }
