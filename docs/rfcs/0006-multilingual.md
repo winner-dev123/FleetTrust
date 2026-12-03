@@ -37,7 +37,7 @@ SRS §7's "strings kept outside code" is therefore **met for the mobile app and 
 
 ## Principles and constraints
 
-1. **Locale is a preference, not an inference.** Use the account setting first, then the device or browser `Accept-Language`, then English. Never infer it from location.
+1. **Locale is a preference, not an inference.** Use the person's explicit choice, otherwise English. The website doesn't follow the browser's `Accept-Language` (owner's decision, ADR-0038), and it never infers the language from location.
 2. **Safety texts are never machine-translated.** The emergency guidance, `EMERGENCY_DISCLAIMER`, legal texts and verification label meanings (SRS §8.1) need reviewed translations. If one is missing, show the English text, not a guess.
 3. **One message catalog per language, keyed by stable IDs**, kept in the repository and reviewed like code. ICU MessageFormat for plurals and gender.
 4. **No language-dependent behaviour.** Search, matching and ranking work the same in every language (the full-text search configuration may add stemming per language later).

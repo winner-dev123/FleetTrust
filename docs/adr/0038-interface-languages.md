@@ -13,7 +13,7 @@ RFC-0006 principle 2 asked for professional, legally reviewed translations of sa
 ## Decision
 
 - **Languages:** `en` (default), `es`, `pt`, `de`, `it` (`LOCALES` in `@fleettrust/types`).
-- **Choice:** a "Language" section in the display settings panel and a language menu in the footer. The choice is a cookie (`fleettrust-locale`, one year). Without it, the browser's `Accept-Language` decides, then English. Location is never used.
+- **Choice:** a "Language" section in the display settings panel and a language menu in the footer. The choice is a cookie (`fleettrust-locale`, one year). Without it, the site is in English: the browser's language and the location are not used, so English stays the default until someone picks another language (owner's decision, 2026-12-03).
 - **Rendering:** the server reads the cookie, so pages arrive in the chosen language with no flash and no hydration mismatch. `<html lang>` follows it. Changing language reloads the page.
 - **Catalogs:** one file set per language in `packages/copy/src/locales/<lang>/`, typed against the English catalog. Tests check that each has the same keys and placeholders, no blank strings, and is actually translated.
 - **Reading text:** `copy` (and the domain labels in `@fleettrust/types` and the SDK error messages) are wrapped by `localized()`. Every string resolves to the active language when it is read, and falls back to English one string at a time.

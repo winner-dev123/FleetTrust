@@ -264,6 +264,25 @@ test.describe("admin console", () => {
   });
 });
 
+test.describe("languages", () => {
+  // A German browser: the site still starts in English until someone picks a language.
+  test.use({ locale: "de-DE" });
+
+  test("English is the default, and a chosen language is remembered", async ({ page }) => {
+    await page.goto("/how-it-works");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+    await page.getByRole("combobox", { name: "Language" }).selectOption("de");
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Was nun?");
+
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await page.getByRole("combobox", { name: "Sprache" }).selectOption("en");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  });
+});
+
 test.describe("privacy", () => {
   test("a new member accepts the terms once, downloads their data and deletes the account", async ({
     page,
