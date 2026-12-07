@@ -18,7 +18,6 @@ import serviceTyresPhoto from "../../../public/images/service-tyres.webp";
 import serviceWorkshopPhoto from "../../../public/images/service-workshop.webp";
 import { HomeSearch } from "./home-search";
 import styles from "./home.module.css";
-import { StoryChapter } from "./story-strip";
 
 const t = copy.web.home;
 
@@ -172,8 +171,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <StoryChapter part={1} />
-
       <section
         className={`${cls("services")} ${cls("container")}`}
         aria-labelledby="services-heading"
@@ -209,8 +206,6 @@ export default async function HomePage() {
           ))}
         </ul>
       </section>
-
-      <StoryChapter part={2} />
 
       <section className={cls("howSection")} id="how" aria-labelledby="how-heading">
         <div className={`${cls("container")} ${cls("howGrid")}`}>
@@ -254,8 +249,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <StoryChapter part={3} />
-
       <section
         className={`${cls("roadside")} ${cls("container")}`}
         aria-labelledby="roadside-heading"
@@ -284,8 +277,6 @@ export default async function HomePage() {
           </small>
         </div>
       </section>
-
-      <StoryChapter part={4} />
 
       <section className={`${cls("stories")} ${cls("container")}`} aria-labelledby="reads-heading">
         <div className={cls("sectionHeading")}>
@@ -317,8 +308,6 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
-
-      <StoryChapter part={5} />
 
       <section
         className={`${cls("providerBanner")} ${cls("container")}`}
