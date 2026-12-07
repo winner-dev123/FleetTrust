@@ -446,6 +446,11 @@ export const web = {
     search: "Search",
     emptyTitle: "No articles found",
     emptyBody: "Try other words or another topic.",
+    startKicker: "Just getting started",
+    startTitle: "Be the first to share what you’ve learned",
+    startBody:
+      "Tips on tyres, breakdowns, routes and running a fleet help other drivers. Articles are written by the community and labelled as personal experience.",
+    startCta: "Write an article",
     comments: { one: "{count} comment", other: "{count} comments" },
     more: "More articles",
   },

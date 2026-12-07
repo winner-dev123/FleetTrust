@@ -39,6 +39,9 @@ export default async function ArticlesPage(props: PageProps<"/articles">) {
     ...(cursor ? { cursor } : {}),
   });
 
+  // Nothing published yet (not just nothing matching): invite the first article instead.
+  const hubEmpty = page.items.length === 0 && !q && !category && !cursor;
+
   const next = new URLSearchParams();
   if (q) next.set("q", q);
   if (category) next.set("category", category);
@@ -91,20 +94,41 @@ export default async function ArticlesPage(props: PageProps<"/articles">) {
             <strong>{localizeFixed(page.label)}.</strong> {copy.web.articles.disclaimer}
           </p>
         </Notice>
-        <form className="card cluster" role="search" action="/articles" method="get">
-          <div className="field" style={{ flex: "1 1 220px" }}>
-            <label className="field__label" htmlFor="article-q">
-              {copy.web.articles.searchLabel}
-            </label>
-            <input id="article-q" name="q" className="input" defaultValue={q} maxLength={200} />
-          </div>
-          {category ? <input type="hidden" name="category" value={category} /> : null}
-          <button type="submit" className="btn btn--primary" style={{ alignSelf: "flex-end" }}>
-            {copy.web.articles.search}
-          </button>
-        </form>
+        {hubEmpty ? (
+          <section className="hub-start" aria-labelledby="hub-start-title">
+            <div className="hub-start__photos" aria-hidden="true">
+              {[PHOTOS.tyrePressure, PHOTOS.roadsideKit, PHOTOS.safePullout].map((photo) => (
+                <Image key={photo.src} src={photo} alt="" sizes="(max-width: 760px) 33vw, 180px" />
+              ))}
+            </div>
+            <div className="hub-start__text">
+              <p className="page-hero__kicker">{copy.web.articles.startKicker}</p>
+              <h2 id="hub-start-title">{copy.web.articles.startTitle}</h2>
+              <p className="muted">{copy.web.articles.startBody}</p>
+              <p>
+                <Link className="btn btn--primary" href="/app/community/write">
+                  {copy.web.articles.startCta} <Icon name="arrow" size={16} />
+                </Link>
+              </p>
+            </div>
+          </section>
+        ) : null}
+        {hubEmpty ? null : (
+          <form className="card cluster" role="search" action="/articles" method="get">
+            <div className="field" style={{ flex: "1 1 220px" }}>
+              <label className="field__label" htmlFor="article-q">
+                {copy.web.articles.searchLabel}
+              </label>
+              <input id="article-q" name="q" className="input" defaultValue={q} maxLength={200} />
+            </div>
+            {category ? <input type="hidden" name="category" value={category} /> : null}
+            <button type="submit" className="btn btn--primary" style={{ alignSelf: "flex-end" }}>
+              {copy.web.articles.search}
+            </button>
+          </form>
+        )}
 
-        {page.items.length === 0 ? (
+        {hubEmpty ? null : page.items.length === 0 ? (
           <EmptyState title={copy.web.articles.emptyTitle}>
             <p>{copy.web.articles.emptyBody}</p>
           </EmptyState>

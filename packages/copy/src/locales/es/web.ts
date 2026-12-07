@@ -449,6 +449,11 @@ export const web: WebMessages = {
     search: "Buscar",
     emptyTitle: "No se han encontrado artículos",
     emptyBody: "Prueba con otras palabras u otro tema.",
+    startKicker: "Recién empezamos",
+    startTitle: "Empieza tú a compartir lo que has aprendido",
+    startBody:
+      "Los consejos sobre neumáticos, averías, rutas y gestión de flotas ayudan a otros conductores. Los artículos los escribe la comunidad y se marcan como experiencia personal.",
+    startCta: "Escribir un artículo",
     comments: { one: "{count} comentario", other: "{count} comentarios" },
     more: "Más artículos",
   },
