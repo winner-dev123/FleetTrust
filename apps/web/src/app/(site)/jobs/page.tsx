@@ -1,12 +1,15 @@
 import { copy, fill } from "@fleettrust/copy";
 import { EMPLOYMENT_TYPES, JOB_ROLES } from "@fleettrust/types";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { Badge, EmptyState, Notice } from "@/components/feedback";
 import { formatDate, titleCase } from "@fleettrust/types";
 import { publicApi } from "@/lib/public-api";
+import { Icon } from "@/components/icon";
 import { PageHero } from "@/components/page-hero";
+import { PHOTOS } from "@/lib/photos";
 import { serverLocale } from "@/lib/locale-server";
 
 export const dynamic = "force-dynamic";
@@ -41,6 +44,10 @@ export default async function JobsPage(props: PageProps<"/jobs">) {
     offset,
   });
 
+  // Nothing posted yet (not just nothing matching): invite fleets to post the first job.
+  const boardEmpty =
+    page.items.length === 0 && !q && !role && !employmentType && !verifiedOnly && offset === 0;
+
   const next = new URLSearchParams();
   if (q) next.set("q", q);
   if (role) next.set("role", role);
@@ -59,64 +66,84 @@ export default async function JobsPage(props: PageProps<"/jobs">) {
         <Notice tone="caution" title={copy.web.jobs.safeTitle}>
           <p>{copy.web.jobs.safeBody}</p>
         </Notice>
-        <form className="card stack" role="search" action="/jobs" method="get">
-          <div className="grid">
-            <div className="field">
-              <label className="field__label" htmlFor="job-q">
-                {copy.web.jobs.keywords}
-              </label>
-              <input id="job-q" name="q" className="input" defaultValue={q} maxLength={100} />
+        {boardEmpty ? (
+          <section className="first-post" aria-labelledby="first-post-title">
+            <div className="first-post__photos" aria-hidden="true">
+              {[PHOTOS.workshopOwner, PHOTOS.safePullout, PHOTOS.workshopTeam].map((photo) => (
+                <Image key={photo.src} src={photo} alt="" sizes="(max-width: 760px) 33vw, 180px" />
+              ))}
             </div>
-            <div className="field">
-              <label className="field__label" htmlFor="job-role">
-                {copy.web.jobs.role}
-              </label>
-              <select id="job-role" name="role" className="input" defaultValue={role ?? ""}>
-                <option value="">{copy.web.jobs.anyRole}</option>
-                {JOB_ROLES.map((value) => (
-                  <option key={value} value={value}>
-                    {titleCase(value)}
-                  </option>
-                ))}
-              </select>
+            <div className="first-post__text">
+              <p className="page-hero__kicker">{copy.web.jobs.startKicker}</p>
+              <h2 id="first-post-title">{copy.web.jobs.startTitle}</h2>
+              <p className="muted">{copy.web.jobs.startBody}</p>
+              <p>
+                <Link className="btn btn--primary" href="/app">
+                  {copy.web.jobs.startCta} <Icon name="arrow" size={16} />
+                </Link>
+              </p>
             </div>
-            <div className="field">
-              <label className="field__label" htmlFor="job-type">
-                {copy.web.jobs.type}
-              </label>
-              <select
-                id="job-type"
-                name="employmentType"
-                className="input"
-                defaultValue={employmentType ?? ""}
-              >
-                <option value="">{copy.web.jobs.anyType}</option>
-                {EMPLOYMENT_TYPES.map((value) => (
-                  <option key={value} value={value}>
-                    {titleCase(value)}
-                  </option>
-                ))}
-              </select>
+          </section>
+        ) : (
+          <form className="card stack" role="search" action="/jobs" method="get">
+            <div className="grid">
+              <div className="field">
+                <label className="field__label" htmlFor="job-q">
+                  {copy.web.jobs.keywords}
+                </label>
+                <input id="job-q" name="q" className="input" defaultValue={q} maxLength={100} />
+              </div>
+              <div className="field">
+                <label className="field__label" htmlFor="job-role">
+                  {copy.web.jobs.role}
+                </label>
+                <select id="job-role" name="role" className="input" defaultValue={role ?? ""}>
+                  <option value="">{copy.web.jobs.anyRole}</option>
+                  {JOB_ROLES.map((value) => (
+                    <option key={value} value={value}>
+                      {titleCase(value)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
+                <label className="field__label" htmlFor="job-type">
+                  {copy.web.jobs.type}
+                </label>
+                <select
+                  id="job-type"
+                  name="employmentType"
+                  className="input"
+                  defaultValue={employmentType ?? ""}
+                >
+                  <option value="">{copy.web.jobs.anyType}</option>
+                  {EMPLOYMENT_TYPES.map((value) => (
+                    <option key={value} value={value}>
+                      {titleCase(value)}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
-          </div>
-          <div className="checkbox">
-            <input
-              id="job-verified"
-              type="checkbox"
-              name="verifiedOnly"
-              value="true"
-              defaultChecked={verifiedOnly}
-            />
-            <label htmlFor="job-verified">{copy.web.jobs.verifiedOnly}</label>
-          </div>
-          <div>
-            <button type="submit" className="btn btn--primary">
-              {copy.web.jobs.search}
-            </button>
-          </div>
-        </form>
+            <div className="checkbox">
+              <input
+                id="job-verified"
+                type="checkbox"
+                name="verifiedOnly"
+                value="true"
+                defaultChecked={verifiedOnly}
+              />
+              <label htmlFor="job-verified">{copy.web.jobs.verifiedOnly}</label>
+            </div>
+            <div>
+              <button type="submit" className="btn btn--primary">
+                {copy.web.jobs.search}
+              </button>
+            </div>
+          </form>
+        )}
 
-        {page.items.length === 0 ? (
+        {boardEmpty ? null : page.items.length === 0 ? (
           <EmptyState title={copy.web.jobs.emptyTitle}>
             <p>{copy.web.jobs.emptyBody}</p>
           </EmptyState>

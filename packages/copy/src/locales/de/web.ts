@@ -503,6 +503,11 @@ export const web: WebMessages = {
     search: "Jobs suchen",
     emptyTitle: "Keine Jobs gefunden",
     emptyBody: "Versuchen Sie weniger Filter oder schauen Sie später wieder vorbei.",
+    startKicker: "Gerade gestartet",
+    startTitle: "Sie suchen Fahr- oder Werkstattpersonal? Schreiben Sie die erste Stelle aus",
+    startBody:
+      "Flotten auf FleetTrust schreiben hier Stellen für Fahrpersonal, Werkstatt und Flottenmanagement aus. Bewerbende sehen, ob Ihr Unternehmen verifiziert ist, und eine Bewerbung kostet sie nie etwas.",
+    startCta: "Stelle ausschreiben",
     closes: "endet am {date}",
     salaryNotAdvertised: "Gehalt nicht angegeben",
     more: "Weitere Jobs",

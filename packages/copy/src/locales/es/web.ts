@@ -491,6 +491,11 @@ export const web: WebMessages = {
     search: "Buscar empleos",
     emptyTitle: "No se han encontrado empleos",
     emptyBody: "Prueba con menos filtros o vuelve más tarde.",
+    startKicker: "Recién empezamos",
+    startTitle: "¿Buscas conductores o mecánicos? Publica la primera oferta",
+    startBody:
+      "Las flotas de FleetTrust publican aquí ofertas de conducción, mecánica y gestión de flotas. Los candidatos pueden ver si tu empresa está verificada, y postularse nunca les cuesta nada.",
+    startCta: "Publicar una oferta",
     closes: "cierra el {date}",
     salaryNotAdvertised: "Salario no indicado",
     more: "Más empleos",

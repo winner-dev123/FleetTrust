@@ -495,6 +495,11 @@ export const web: WebMessages = {
     search: "Cerca offerte",
     emptyTitle: "Nessuna offerta trovata",
     emptyBody: "Prova con meno filtri o ricontrolla più tardi.",
+    startKicker: "Appena iniziato",
+    startTitle: "Cerchi autisti o meccanici? Pubblica il primo annuncio",
+    startBody:
+      "Le flotte su FleetTrust pubblicano qui annunci per autisti, meccanici e gestione della flotta. I candidati possono vedere se la tua azienda è verificata e candidarsi non costa mai nulla.",
+    startCta: "Pubblica un annuncio",
     closes: "scade il {date}",
     salaryNotAdvertised: "Retribuzione non indicata",
     more: "Altre offerte",
