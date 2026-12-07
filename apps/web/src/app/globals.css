@@ -1181,10 +1181,90 @@ fieldset.field {
 .emergency-page__safety {
   margin-top: 56px;
   padding: 28px 32px;
-  max-width: calc(var(--layout-content) - 2 * var(--space-lg));
+  /* Keeps a margin on phones, where the content width is wider than the screen. */
+  max-width: min(calc(var(--layout-content) - 2 * var(--space-lg)), calc(100% - 32px));
   border: 1px solid var(--color-border);
   border-radius: 18px;
   background: var(--color-surface);
+}
+
+/* "While you wait": four numbered step cards, each with an icon. */
+.safety-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safety-steps li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  margin: 0;
+  padding: 20px 18px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-danger) 5%, var(--color-surface)),
+    var(--color-surface) 60%
+  );
+}
+
+.safety-steps__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--color-danger) 11%, var(--color-surface));
+  color: var(--color-danger);
+}
+
+.safety-steps__number {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.safety-steps p {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .safety-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .emergency-page__safety {
+    padding: 22px 18px;
+  }
+
+  .safety-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .safety-steps li {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    padding: 14px 44px 14px 14px;
+  }
+
+  .safety-steps__number {
+    top: 50%;
+    translate: 0 -50%;
+  }
 }
 
 /* Sign in: photo on one side, the sign-in card on the other. */

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 import { ButtonLink } from "@/components/button";
-import { Icon } from "@/components/icon";
+import { Icon, type IconName } from "@/components/icon";
 import { PHOTOS } from "@/lib/photos";
 import { serverLocale } from "@/lib/locale-server";
 
@@ -15,6 +15,14 @@ export async function generateMetadata(): Promise<Metadata> {
     description: copy.web.emergency.description,
   };
 }
+
+/** "While you wait": one card per step. Text is read lazily so it follows the request locale. */
+const SAFETY_STEPS: readonly (readonly [IconName, () => string])[] = [
+  ["car", () => copy.web.emergency.waitTraffic],
+  ["alert", () => copy.web.emergency.waitHazards],
+  ["pin", () => copy.web.emergency.waitPhone],
+  ["shield", () => copy.web.emergency.waitPayment],
+];
 
 /**
  * Public emergency page (Figma Make layout: warm band, guidance left, alert card right). Static
@@ -64,12 +72,19 @@ export default async function EmergencyPage() {
 
       <section className="emergency-page__safety" aria-labelledby="safety-heading">
         <h2 id="safety-heading">{copy.web.emergency.waitTitle}</h2>
-        <ul>
-          <li>{copy.web.emergency.waitTraffic}</li>
-          <li>{copy.web.emergency.waitHazards}</li>
-          <li>{copy.web.emergency.waitPhone}</li>
-          <li>{copy.web.emergency.waitPayment}</li>
-        </ul>
+        <ol className="safety-steps">
+          {SAFETY_STEPS.map(([icon, text], index) => (
+            <li key={icon}>
+              <span className="safety-steps__icon" aria-hidden="true">
+                <Icon name={icon} size={22} />
+              </span>
+              <span className="safety-steps__number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <p>{text()}</p>
+            </li>
+          ))}
+        </ol>
       </section>
     </div>
   );

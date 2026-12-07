@@ -3,6 +3,7 @@
 import { copy, fill } from "@fleettrust/copy";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { PUBLIC_NAV } from "@/lib/nav";
 import { useSession } from "@/lib/session";
@@ -76,6 +77,7 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const onEmergencyPage = usePathname() === "/emergency";
   const points: [IconName, string][] = [
     ["shield", copy.web.site.footerPointEvidence],
     ["check", copy.web.site.footerPointPrices],
@@ -83,18 +85,21 @@ export function SiteFooter() {
   ];
   return (
     <footer className="site-footer">
-      <div className="site-footer__help">
-        <span className="site-footer__help-icon" aria-hidden="true">
-          <Icon name="alert" size={22} />
-        </span>
-        <div>
-          <p className="site-footer__help-title">{copy.web.site.footerHelpTitle}</p>
-          <p className="site-footer__help-body">{copy.web.site.footerHelpBody}</p>
+      {/* The emergency card leads to /emergency, so it is left out on that page. */}
+      {onEmergencyPage ? null : (
+        <div className="site-footer__help">
+          <span className="site-footer__help-icon" aria-hidden="true">
+            <Icon name="alert" size={22} />
+          </span>
+          <div>
+            <p className="site-footer__help-title">{copy.web.site.footerHelpTitle}</p>
+            <p className="site-footer__help-body">{copy.web.site.footerHelpBody}</p>
+          </div>
+          <Link className="btn btn--danger" href="/emergency">
+            {copy.web.site.emergencyHelp}
+          </Link>
         </div>
-        <Link className="btn btn--danger" href="/emergency">
-          {copy.web.site.emergencyHelp}
-        </Link>
-      </div>
+      )}
       <div className="site-footer__grid">
         <div className="site-footer__brand">
           <Brand />
