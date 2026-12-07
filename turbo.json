@@ -10,6 +10,11 @@
     "typecheck": {
       "dependsOn": ["^build"]
     },
+    // next typegen writes .next/types while next build rewrites .next: run them one after the
+    // other, never side by side (a race that failed typecheck with TS2307 on ./routes.js).
+    "@fleettrust/web#typecheck": {
+      "dependsOn": ["^build", "@fleettrust/web#build"]
+    },
     "lint": {
       "dependsOn": ["^build"]
     },
