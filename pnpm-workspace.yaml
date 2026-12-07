@@ -39,14 +39,14 @@ catalog:
   prettier: 3.10.1
   # typescript-eslint 8.x supports TypeScript < 6.1, so TypeScript 7 is not used yet.
   typescript: 6.0.3
-  eslint: 10.15.0
+  eslint: 10.16.0
   "@eslint/js": 10.0.1
   typescript-eslint: 8.74.0
   eslint-plugin-react-hooks: 7.1.1
   "@next/eslint-plugin-next": 16.4.6
   globals: 17.14.0
   vitest: 5.1.2
-  "@types/node": 24.19.2
+  "@types/node": 24.19.4
   # Runtime
   zod: 4.6.7
   # React is pinned to the version Expo SDK 58 requires so web and mobile share one React.
