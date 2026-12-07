@@ -3623,8 +3623,8 @@ h3,
   box-shadow: 0 16px 38px -14px rgb(22 59 94 / 18%);
 }
 
-/* An empty hub invites the first article: a fanned trio of topic photos beside the text. */
-.hub-start {
+/* An empty board (articles, jobs) invites the first post: a fanned trio of photos beside the text. */
+.first-post {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(28px, 5vw, 64px);
@@ -3642,12 +3642,12 @@ h3,
   box-shadow: 0 22px 50px -22px rgb(22 59 94 / 26%);
 }
 
-.hub-start__photos {
+.first-post__photos {
   position: relative;
   height: clamp(200px, 22vw, 270px);
 }
 
-.hub-start__photos img {
+.first-post__photos img {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -3662,54 +3662,54 @@ h3,
   transition: transform 0.5s var(--ease-out);
 }
 
-.hub-start__photos img:nth-child(1) {
+.first-post__photos img:nth-child(1) {
   transform: translate(-102%, -46%) rotate(-8deg);
 }
 
-.hub-start__photos img:nth-child(2) {
+.first-post__photos img:nth-child(2) {
   z-index: 1;
   transform: translate(-50%, -54%);
 }
 
-.hub-start__photos img:nth-child(3) {
+.first-post__photos img:nth-child(3) {
   transform: translate(2%, -46%) rotate(8deg);
 }
 
-.hub-start:hover .hub-start__photos img:nth-child(1) {
+.first-post:hover .first-post__photos img:nth-child(1) {
   transform: translate(-108%, -46%) rotate(-11deg);
 }
 
-.hub-start:hover .hub-start__photos img:nth-child(3) {
+.first-post:hover .first-post__photos img:nth-child(3) {
   transform: translate(8%, -46%) rotate(11deg);
 }
 
-.hub-start__text h2 {
+.first-post__text h2 {
   margin: 6px 0 12px;
   font-size: clamp(26px, 3vw, 36px);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
-.hub-start__text .btn svg {
+.first-post__text .btn svg {
   margin-left: 4px;
 }
 
 @media (max-width: 760px) {
-  .hub-start {
+  .first-post {
     grid-template-columns: 1fr;
   }
 
-  .hub-start__photos {
+  .first-post__photos {
     height: 190px;
   }
 
-  .hub-start__photos img {
+  .first-post__photos img {
     width: 38%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hub-start__photos img {
+  .first-post__photos img {
     transition: none;
   }
 }

@@ -488,6 +488,11 @@ export const web = {
     search: "Search jobs",
     emptyTitle: "No jobs found",
     emptyBody: "Try fewer filters or check back later.",
+    startKicker: "Just getting started",
+    startTitle: "Hiring drivers or mechanics? Post the first job",
+    startBody:
+      "Fleets on FleetTrust post driving, mechanic and fleet jobs here. Applicants can see whether your business is verified, and applying never costs them anything.",
+    startCta: "Post a job",
     closes: "closes {date}",
     salaryNotAdvertised: "Salary not advertised",
     more: "More jobs",

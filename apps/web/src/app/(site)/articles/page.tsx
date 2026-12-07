@@ -95,15 +95,15 @@ export default async function ArticlesPage(props: PageProps<"/articles">) {
           </p>
         </Notice>
         {hubEmpty ? (
-          <section className="hub-start" aria-labelledby="hub-start-title">
-            <div className="hub-start__photos" aria-hidden="true">
+          <section className="first-post" aria-labelledby="first-post-title">
+            <div className="first-post__photos" aria-hidden="true">
               {[PHOTOS.tyrePressure, PHOTOS.roadsideKit, PHOTOS.safePullout].map((photo) => (
                 <Image key={photo.src} src={photo} alt="" sizes="(max-width: 760px) 33vw, 180px" />
               ))}
             </div>
-            <div className="hub-start__text">
+            <div className="first-post__text">
               <p className="page-hero__kicker">{copy.web.articles.startKicker}</p>
-              <h2 id="hub-start-title">{copy.web.articles.startTitle}</h2>
+              <h2 id="first-post-title">{copy.web.articles.startTitle}</h2>
               <p className="muted">{copy.web.articles.startBody}</p>
               <p>
                 <Link className="btn btn--primary" href="/app/community/write">
