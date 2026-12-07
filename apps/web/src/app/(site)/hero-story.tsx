@@ -12,6 +12,7 @@ const cls = (...names: string[]): string => names.map((name) => styles[name] ?? 
 
 /*
  * The FleetTrust story in one line drawing (dots and lines only), along the bottom of the hero:
+ * standing on the hero's bottom edge (no road of its own):
  * the car breaks down, the driver steps out and sends a request from her phone, the request
  * travels as a dotted trail, a tow truck drives in, and the FleetTrust shield draws itself.
  * Every stroke uses pathLength="1" so it can be drawn with stroke-dashoffset. It plays once;
@@ -21,15 +22,12 @@ function Drawing() {
   return (
     <svg
       className={cls("drawing")}
-      viewBox="0 0 1180 120"
+      viewBox="0 14 1180 93.5"
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
       focusable="false"
     >
-      {/* Road */}
-      <path className={cls("draw", "road")} pathLength={1} d="M8 104H1172" />
-      <path className={cls("dots", "roadDots", "fadeRoad")} d="M24 114H1156" />
-
+      {/* No road of its own: the wheels stand on the bottom edge of the hero. */}
       {/* Car (breaks down) */}
       <g className={cls("car")}>
         <path
@@ -119,12 +117,13 @@ export function HeroStory() {
       <button
         type="button"
         className={cls("replay")}
+        aria-label={t.heroStoryReplay}
+        title={t.heroStoryReplay}
         onClick={() => {
           setRun((value) => value + 1);
         }}
       >
         <Icon name="arrow" size={14} />
-        {t.heroStoryReplay}
       </button>
     </div>
   );

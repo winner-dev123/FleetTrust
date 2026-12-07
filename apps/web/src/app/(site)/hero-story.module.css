@@ -4,20 +4,22 @@
  * everything else uses transform and opacity, so it stays cheap to render.
  */
 
+/* Pinned to the bottom of the hero: the bottom edge of the section is the road. */
 .story {
   --ink: color-mix(in srgb, var(--color-primary) 88%, var(--color-text));
   --halo: rgb(255 253 248 / 92%);
-  position: relative;
+  position: absolute;
   z-index: 1;
+  left: 50%;
+  bottom: 0;
   width: min(100% - 48px, 1180px);
-  margin: 6px auto -40px;
+  translate: -50% 0;
 }
 
 .drawing {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 128px;
   overflow: visible;
   fill: none;
   stroke: var(--ink);
@@ -36,16 +38,6 @@
 .dots {
   stroke-width: 3.4;
   stroke-dasharray: 0 14;
-}
-
-.roadDots {
-  stroke-dasharray: 0 22;
-  stroke-width: 3;
-  opacity: 0.45;
-}
-
-.road {
-  stroke-width: 2;
 }
 
 .speed,
@@ -73,15 +65,16 @@
   transform-origin: 0% 100%;
 }
 
+/* A small round button at the right end of the edge. */
 .replay {
   position: absolute;
   right: 0;
-  bottom: -34px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 0 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   border: 1px solid color-mix(in srgb, var(--color-border) 90%, transparent);
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--color-surface) 88%, transparent);
@@ -131,14 +124,6 @@
   .draw {
     stroke-dasharray: 1;
     animation: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
-  }
-
-  .road {
-    animation-delay: 1s;
-  }
-
-  .fadeRoad {
-    animation: fade 0.6s ease-out 1.5s both;
   }
 
   .carLine {
@@ -225,12 +210,6 @@
   }
   to {
     stroke-dashoffset: 0;
-  }
-}
-
-@keyframes fade {
-  from {
-    opacity: 0;
   }
 }
 
@@ -331,14 +310,12 @@
 @media (max-width: 760px) {
   .story {
     width: calc(100% - 32px);
-    margin: 18px auto 0;
   }
 
+  /* Inside the (clipped) drawing area, in its empty top-right corner. */
   .replay {
-    position: static;
-    margin: 6px 0 0 auto;
-    display: flex;
-    width: fit-content;
+    bottom: auto;
+    top: 0;
   }
 }
 
