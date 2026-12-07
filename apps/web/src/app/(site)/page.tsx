@@ -17,6 +17,7 @@ import serviceTowingPhoto from "../../../public/images/service-towing.webp";
 import serviceTyresPhoto from "../../../public/images/service-tyres.webp";
 import serviceWorkshopPhoto from "../../../public/images/service-workshop.webp";
 import { HomeSearch } from "./home-search";
+import { HeroStory } from "./hero-story";
 import styles from "./home.module.css";
 
 const t = copy.web.home;
@@ -169,6 +170,7 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
+        <HeroStory />
       </section>
 
       <section

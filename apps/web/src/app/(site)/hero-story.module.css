@@ -1,0 +1,367 @@
+/*
+ * Hero line story: dots and lines only, one colour, drawn in sequence (about 8 s after the hero
+ * appears), then left as a finished picture. Strokes draw with stroke-dashoffset (pathLength=1);
+ * everything else uses transform and opacity, so it stays cheap to render.
+ */
+
+.story {
+  --ink: color-mix(in srgb, var(--color-primary) 88%, var(--color-text));
+  --halo: rgb(255 253 248 / 92%);
+  position: relative;
+  z-index: 1;
+  width: min(100% - 48px, 1180px);
+  margin: 6px auto -40px;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 128px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* A soft halo keeps the lines readable where they cross the photo. */
+  filter: drop-shadow(0 0 2px var(--halo)) drop-shadow(0 0 4px var(--halo));
+}
+
+.dot {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.dots {
+  stroke-width: 3.4;
+  stroke-dasharray: 0 14;
+}
+
+.roadDots {
+  stroke-dasharray: 0 22;
+  stroke-width: 3;
+  opacity: 0.45;
+}
+
+.road {
+  stroke-width: 2;
+}
+
+.speed,
+.pulse {
+  opacity: 0;
+}
+
+.pulse {
+  offset-path: path("M336 41C460 10 590 10 700 52");
+  offset-rotate: 0deg;
+}
+
+.car,
+.smoke circle,
+.person,
+.arc,
+.truck,
+.crane,
+.burst circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.crane {
+  transform-origin: 0% 100%;
+}
+
+.replay {
+  position: absolute;
+  right: 0;
+  bottom: -34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--color-border) 90%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.replay:hover {
+  color: var(--color-primary);
+}
+
+.replay:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.replay svg {
+  transform: rotate(-135deg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .story {
+    --ink: #9cc4ff;
+    --halo: rgb(10 16 25 / 85%);
+  }
+}
+
+:global(:root[data-theme="dark"]) .story {
+  --ink: #9cc4ff;
+  --halo: rgb(10 16 25 / 85%);
+}
+
+/* Nothing to replay when the drawing is shown without motion. */
+@media (prefers-reduced-motion: reduce) {
+  .replay {
+    display: none;
+  }
+}
+
+/* --- The timeline -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .draw {
+    stroke-dasharray: 1;
+    animation: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  .road {
+    animation-delay: 1s;
+  }
+
+  .fadeRoad {
+    animation: fade 0.6s ease-out 1.5s both;
+  }
+
+  .carLine {
+    animation-delay: 1.6s;
+  }
+
+  .car {
+    animation: shake 0.1s linear 2.6s 8 alternate;
+  }
+
+  .hazard {
+    animation: blink 0.45s steps(1) 2.7s 6 both;
+  }
+
+  .smoke circle {
+    animation: puff 1.3s ease-out 2.7s both;
+  }
+
+  .smoke circle:nth-child(2) {
+    animation-delay: 2.9s;
+  }
+
+  .smoke circle:nth-child(3) {
+    animation-delay: 3.1s;
+  }
+
+  .person {
+    animation: stepOut 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 3.4s both;
+  }
+
+  .arc {
+    animation: ping 0.7s ease-out 4.1s 2 both;
+  }
+
+  .arc:nth-child(2) {
+    animation-delay: 4.25s;
+  }
+
+  .arc:nth-child(3) {
+    animation-delay: 4.4s;
+  }
+
+  .trail {
+    animation: reveal 1.2s cubic-bezier(0.4, 0, 0.2, 1) 4.7s both;
+  }
+
+  .pulse {
+    animation: travel 1.2s cubic-bezier(0.4, 0, 0.2, 1) 4.7s;
+  }
+
+  .truck {
+    animation: driveIn 1.4s cubic-bezier(0.15, 0.75, 0.25, 1) 5.6s both;
+  }
+
+  .speed {
+    animation: speed 1.6s ease-out 5.6s;
+  }
+
+  .crane {
+    animation: lift 0.6s cubic-bezier(0.34, 1.5, 0.64, 1) 7s both;
+  }
+
+  .shield {
+    animation-delay: 7.3s;
+  }
+
+  .tick {
+    animation-duration: 0.45s;
+    animation-delay: 8.1s;
+  }
+
+  .burst circle {
+    animation: burst 0.6s cubic-bezier(0.34, 1.6, 0.64, 1) 8.4s both;
+  }
+
+  .burst circle:nth-child(2n) {
+    animation-delay: 8.5s;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes shake {
+  from {
+    transform: translateX(-1.5px) rotate(-0.5deg);
+  }
+  to {
+    transform: translateX(1.5px) rotate(0.5deg);
+  }
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes puff {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.3);
+  }
+}
+
+@keyframes stepOut {
+  from {
+    opacity: 0;
+    transform: translateX(-26px);
+  }
+}
+
+@keyframes ping {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes travel {
+  0% {
+    opacity: 1;
+    offset-distance: 0%;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    offset-distance: 100%;
+  }
+}
+
+@keyframes driveIn {
+  from {
+    opacity: 0;
+    transform: translateX(380px);
+  }
+  20% {
+    opacity: 1;
+  }
+}
+
+@keyframes speed {
+  10%,
+  70% {
+    opacity: 1;
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: rotate(-28deg);
+  }
+}
+
+@keyframes burst {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+/* --- Phones: smaller, under the hero text ------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .story {
+    width: calc(100% - 32px);
+    margin: 18px auto 0;
+  }
+
+  .replay {
+    position: static;
+    margin: 6px 0 0 auto;
+    display: flex;
+    width: fit-content;
+  }
+}
+
+/*
+ * Phones: the drawing would be too small at full width, so it is shown at a readable size and
+ * the "camera" follows the story: it starts on the car and the driver, then pans with the
+ * request to the tow truck and the FleetTrust shield. Without motion, the whole picture fits.
+ */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .story {
+    overflow: hidden;
+  }
+
+  .drawing {
+    width: 230%;
+    max-width: none;
+    max-height: none;
+    animation: pan 2.4s cubic-bezier(0.45, 0, 0.2, 1) 4.5s both;
+  }
+}
+
+@keyframes pan {
+  to {
+    transform: translateX(-56.5%);
+  }
+}
