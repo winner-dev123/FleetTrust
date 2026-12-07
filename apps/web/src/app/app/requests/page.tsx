@@ -30,7 +30,7 @@ export default function RequestsPage() {
       ) : null}
       {requests.status === "ready" ? (
         requests.data.length === 0 ? (
-          <EmptyState title={t.emptyTitle}>
+          <EmptyState icon="wrench" title={t.emptyTitle}>
             <p>{t.emptyBody}</p>
             <ButtonLink href="/app/requests/new">{t.requestQuote}</ButtonLink>
           </EmptyState>

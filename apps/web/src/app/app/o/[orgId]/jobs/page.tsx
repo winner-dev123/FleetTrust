@@ -84,7 +84,7 @@ export default function EmployerJobsPage(props: PageProps<"/app/o/[orgId]/jobs">
       {jobs.status === "error" ? <ErrorNotice error={jobs.error} onRetry={jobs.reload} /> : null}
       {jobs.status === "ready" ? (
         jobs.data.length === 0 ? (
-          <EmptyState title={t.empty} />
+          <EmptyState icon="user" title={t.empty} />
         ) : (
           <ul className="list-plain">
             {jobs.data.map((job) => (

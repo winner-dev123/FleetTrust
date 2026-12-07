@@ -36,7 +36,7 @@ export default function NotificationsPage() {
       {inbox.status === "error" ? <ErrorNotice error={inbox.error} onRetry={inbox.reload} /> : null}
       {inbox.status === "ready" ? (
         inbox.data.notifications.length === 0 ? (
-          <EmptyState title={t.empty} />
+          <EmptyState icon="bell" title={t.empty} />
         ) : (
           <ul className="list-plain">
             {inbox.data.notifications.map((notification) => {

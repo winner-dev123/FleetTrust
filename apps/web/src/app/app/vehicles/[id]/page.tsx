@@ -84,7 +84,7 @@ export default function VehiclePage(props: PageProps<"/app/vehicles/[id]">) {
 
       <Card title={t.maintenance}>
         {schedules.length === 0 ? (
-          <EmptyState title={t.noReminders} />
+          <EmptyState icon="clock" title={t.noReminders} />
         ) : (
           <div className="table-wrap" tabIndex={0} role="region" aria-label={t.schedule}>
             <table className="table">

@@ -130,7 +130,7 @@ export default function CommunityPage() {
             </Card>
             <Card title={t.friends}>
               {data.data.friends.length === 0 ? (
-                <EmptyState title={t.noFriends} />
+                <EmptyState icon="user" title={t.noFriends} />
               ) : (
                 <ul className="list-plain">
                   {data.data.friends.map((friend) => (

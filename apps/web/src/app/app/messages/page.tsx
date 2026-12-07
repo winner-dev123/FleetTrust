@@ -24,7 +24,7 @@ export default function MessagesPage() {
       ) : null}
       {conversations.status === "ready" ? (
         conversations.data.length === 0 ? (
-          <EmptyState title={t.emptyTitle}>
+          <EmptyState icon="message" title={t.emptyTitle}>
             <p>{t.emptyBody}</p>
           </EmptyState>
         ) : (

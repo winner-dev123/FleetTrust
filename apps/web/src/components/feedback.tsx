@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { copy } from "@fleettrust/copy";
 import { errorMessage } from "@fleettrust/sdk";
 
+import { Icon, type IconName } from "./icon";
+
 export type Tone = "info" | "caution" | "danger" | "success";
 
 /**
@@ -52,9 +54,27 @@ export function Loading({ label = copy.common.loading }: { label?: string }) {
   );
 }
 
-export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
+/** An empty list. `icon` names what is missing (a car, a message); without it, a search glyph. */
+export function EmptyState({
+  title,
+  icon,
+  children,
+}: {
+  title: string;
+  icon?: IconName;
+  children?: ReactNode;
+}) {
   return (
-    <div className="card card--muted empty-state">
+    <div
+      className={
+        icon ? "card card--muted empty-state empty-state--icon" : "card card--muted empty-state"
+      }
+    >
+      {icon ? (
+        <span className="empty-state__icon" aria-hidden="true">
+          <Icon name={icon} size={26} />
+        </span>
+      ) : null}
       <p className="card__title">{title}</p>
       {children}
     </div>

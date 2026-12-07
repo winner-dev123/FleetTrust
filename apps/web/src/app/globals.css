@@ -3169,6 +3169,24 @@ body {
   mask: var(--glyph-search) center / 26px no-repeat;
 }
 
+/* With a named icon: the tile stays (::before), the icon replaces the search glyph (::after). */
+.empty-state--icon::after {
+  content: none;
+}
+
+.empty-state__icon {
+  position: absolute;
+  z-index: 1;
+  top: 30px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  translate: -50% 0;
+  color: var(--color-primary);
+}
+
 .empty-state .card__title {
   font-family: var(--font-display), var(--font-body), sans-serif;
   font-size: 20px;

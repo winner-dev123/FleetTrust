@@ -28,7 +28,7 @@ export default function InquiriesPage(props: PageProps<"/app/o/[orgId]/inquiries
       ) : null}
       {inquiries.status === "ready" ? (
         inquiries.data.length === 0 ? (
-          <EmptyState title={t.emptyTitle}>
+          <EmptyState icon="message" title={t.emptyTitle}>
             <p>{t.emptyBody}</p>
           </EmptyState>
         ) : (

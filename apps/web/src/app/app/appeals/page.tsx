@@ -95,7 +95,7 @@ export default function AppealsPage() {
           <section aria-labelledby="sanctions-heading" className="stack">
             <h2 id="sanctions-heading">{t.sanctions}</h2>
             {data.data.sanctions.length === 0 ? (
-              <EmptyState title={t.noSanctions} />
+              <EmptyState icon="shield" title={t.noSanctions} />
             ) : (
               data.data.sanctions.map((sanction) => {
                 const appealed = data.data.appeals.some((a) => a.sanctionId === sanction.id);
@@ -139,7 +139,7 @@ export default function AppealsPage() {
           <section aria-labelledby="appeals-heading" className="stack">
             <h2 id="appeals-heading">{t.yourAppeals}</h2>
             {data.data.appeals.length === 0 ? (
-              <EmptyState title={t.noAppeals} />
+              <EmptyState icon="shield" title={t.noAppeals} />
             ) : (
               <ul className="list-plain">
                 {data.data.appeals.map((appeal) => (
