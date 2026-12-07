@@ -276,6 +276,9 @@ export const web = {
     alertsCardLabel: "Emergency alerts",
     alertsCardValue: "Never limited by your plan",
     heroImageAlt: "A driver smiling at her phone beside her car on a coastal road at sunset",
+    heroStoryLabel:
+      "How FleetTrust helps: a car breaks down, the driver steps out and sends a request from their phone, and a nearby provider comes to help.",
+    heroStoryReplay: "Replay",
     servicesKicker: "Browse services",
     servicesTitle: "Whatever your car needs",
     viewAllServices: "View all services",

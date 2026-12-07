@@ -275,6 +275,9 @@ export const web: WebMessages = {
     alertsCardValue: "Nie durch Ihren Tarif eingeschränkt",
     heroImageAlt:
       "Eine Fahrerin lächelt bei Sonnenuntergang an einer Küstenstraße neben ihrem Auto auf ihr Smartphone",
+    heroStoryLabel:
+      "So hilft FleetTrust: Ein Auto hat eine Panne, die Fahrerin steigt aus, sendet über ihr Smartphone eine Anfrage, und ein Anbieter in der Nähe kommt zu Hilfe.",
+    heroStoryReplay: "Erneut abspielen",
     servicesKicker: "Services entdecken",
     servicesTitle: "Was Ihr Auto auch braucht",
     viewAllServices: "Alle Services ansehen",
