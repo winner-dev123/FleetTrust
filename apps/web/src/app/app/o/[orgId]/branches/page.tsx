@@ -171,42 +171,49 @@ function BranchHours({ orgId, branchId }: { orgId: string; branchId: string }) {
     <form className="stack" onSubmit={(event) => void submit(event)}>
       <h3>{t.hours}</h3>
       <p className="small muted">{fill(t.localTimes, { timeZone: hours.data.timeZone })}</p>
-      {WEEKDAYS.map((day) => (
-        <fieldset key={day} className="cluster" style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend className="visually-hidden">{DAY_NAMES[day]}</legend>
-          <div style={{ minWidth: 150 }}>
-            <Checkbox
-              label={fill(t.openOn, { day: DAY_NAMES[day] })}
-              checked={current[day].open}
-              onChange={(event) => {
-                update(day, { open: event.target.checked });
-              }}
-            />
-          </div>
-          {current[day].open ? (
-            <>
-              <TextField
-                label={fill(t.opens, { day: DAY_NAMES[day] })}
-                type="time"
-                required
-                value={current[day].opens}
+      <div className="hours-week">
+        {WEEKDAYS.map((day) => (
+          <fieldset
+            key={day}
+            className={current[day].open ? "hours-day hours-day--open" : "hours-day"}
+          >
+            <legend className="visually-hidden">{DAY_NAMES[day]}</legend>
+            <div>
+              <Checkbox
+                label={fill(t.openOn, { day: DAY_NAMES[day] })}
+                checked={current[day].open}
                 onChange={(event) => {
-                  update(day, { opens: event.target.value });
+                  update(day, { open: event.target.checked });
                 }}
               />
-              <TextField
-                label={fill(t.closes, { day: DAY_NAMES[day] })}
-                type="time"
-                required
-                value={current[day].closes}
-                onChange={(event) => {
-                  update(day, { closes: event.target.value });
-                }}
-              />
-            </>
-          ) : null}
-        </fieldset>
-      ))}
+            </div>
+            {current[day].open ? (
+              <div className="hours-day__times">
+                <TextField
+                  label={fill(t.opens, { day: DAY_NAMES[day] })}
+                  type="time"
+                  required
+                  value={current[day].opens}
+                  onChange={(event) => {
+                    update(day, { opens: event.target.value });
+                  }}
+                />
+                <TextField
+                  label={fill(t.closes, { day: DAY_NAMES[day] })}
+                  type="time"
+                  required
+                  value={current[day].closes}
+                  onChange={(event) => {
+                    update(day, { closes: event.target.value });
+                  }}
+                />
+              </div>
+            ) : (
+              <p className="hours-day__closed">{copy.web.provider.closed}</p>
+            )}
+          </fieldset>
+        ))}
+      </div>
       {message ? (
         <Notice tone={message.ok ? "success" : "danger"} live="polite">
           <p>{message.text}</p>

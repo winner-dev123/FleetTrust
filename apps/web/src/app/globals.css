@@ -3169,6 +3169,77 @@ body {
   mask: var(--glyph-search) center / 26px no-repeat;
 }
 
+/* Opening hours editor: one row per day, the times beside the day (a "Closed" note when off). */
+.hours-week {
+  display: grid;
+  gap: 8px;
+}
+
+.hours-day {
+  display: grid;
+  grid-template-columns: minmax(170px, 220px) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 18px;
+  min-height: 64px;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface-sunken);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.hours-day--open {
+  border-color: color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
+  background: color-mix(in srgb, var(--color-primary) 4%, var(--color-surface));
+}
+
+.hours-day .checkbox {
+  margin: 0;
+  font-weight: 700;
+}
+
+.hours-day__times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 170px));
+  gap: 12px;
+}
+
+.hours-day__times .field {
+  margin: 0;
+}
+
+.hours-day__closed {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  /* Closed days stay on one line ("Closed" at the end); open days put the times underneath. */
+  .hours-day {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: 14px;
+  }
+
+  .hours-day--open {
+    grid-template-columns: 1fr;
+  }
+
+  .hours-day__times {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Small phones: a time field needs the full width to show "08:00 AM". */
+@media (max-width: 420px) {
+  .hours-day__times {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* With a named icon: the tile stays (::before), the icon replaces the search glyph (::after). */
 .empty-state--icon::after {
   content: none;
