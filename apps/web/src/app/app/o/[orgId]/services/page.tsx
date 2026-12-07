@@ -170,7 +170,7 @@ export default function ServicesPage(props: PageProps<"/app/o/[orgId]/services">
       ) : null}
       {offerings.status === "ready" ? (
         offerings.data.length === 0 ? (
-          <EmptyState title={t.emptyTitle}>
+          <EmptyState icon="tools" title={t.emptyTitle}>
             <p>{t.emptyBody}</p>
           </EmptyState>
         ) : (

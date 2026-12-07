@@ -14,7 +14,7 @@ export function vehicleName(vehicle: VehicleDto): string {
 
 /** Vehicles as cards with maintenance status in words. */
 export function VehicleList({ vehicles }: { vehicles: readonly VehicleDto[] }) {
-  if (vehicles.length === 0) return <EmptyState title={copy.web.vehicles.empty} />;
+  if (vehicles.length === 0) return <EmptyState icon="car" title={copy.web.vehicles.empty} />;
   return (
     <ul className="grid list-plain">
       {vehicles.map((vehicle) => (

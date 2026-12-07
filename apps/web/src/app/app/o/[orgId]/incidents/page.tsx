@@ -73,7 +73,7 @@ export default function FleetIncidentsPage(props: PageProps<"/app/o/[orgId]/inci
       {data.status === "ready" ? (
         <>
           {data.data.incidents.length === 0 ? (
-            <EmptyState title={t.empty} />
+            <EmptyState icon="alert" title={t.empty} />
           ) : (
             <ul className="list-plain">
               {data.data.incidents.map((incident) => (

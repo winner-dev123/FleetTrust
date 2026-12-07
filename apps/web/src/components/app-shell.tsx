@@ -29,7 +29,8 @@ function TopBar() {
       <header className="site-header">
         <div className="site-header__inner">
           <Brand />
-          <div className="cluster">
+          {/* Same slot as the public header: a second row on phones, so the logo is never squeezed. */}
+          <div className="site-header__account">
             <Link className="nav__link" href="/search">
               {copy.web.shell.findServices}
             </Link>

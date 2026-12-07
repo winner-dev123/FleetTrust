@@ -226,7 +226,7 @@ function TrustedContacts({
         </Notice>
       ) : null}
       {mine.length === 0 ? (
-        <EmptyState title={t.noContactsTitle} />
+        <EmptyState icon="user" title={t.noContactsTitle} />
       ) : (
         <ul className="list-plain">
           {mine.map((contact) => (
