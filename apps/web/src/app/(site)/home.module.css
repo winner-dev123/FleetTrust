@@ -1860,3 +1860,19 @@
     rotate: -6deg;
   }
 }
+
+/*
+ * Room at the bottom of the hero for the line story, which stands on the section's bottom edge
+ * (hero-story.module.css). On phones the hero background meets the next section with no photo
+ * edge, so a thin line marks the edge the drawing stands on.
+ */
+.hero {
+  padding-bottom: 150px;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding-bottom: 120px;
+    border-bottom: 1.5px solid color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+  }
+}
