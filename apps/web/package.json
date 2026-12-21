@@ -15,14 +15,14 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@firebase/app": "0.16.7",
-    "@firebase/auth": "1.13.11",
+    "@firebase/app": "0.16.8",
+    "@firebase/auth": "1.13.12",
     "@fleettrust/copy": "workspace:*",
     "@fleettrust/env": "workspace:*",
     "@fleettrust/sdk": "workspace:*",
     "@fleettrust/types": "workspace:*",
     "@fleettrust/ui": "workspace:*",
-    "next": "16.4.6",
+    "next": "16.5.1",
     "react": "catalog:",
     "react-dom": "catalog:",
     "zod": "catalog:"
@@ -30,7 +30,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@fleettrust/config": "workspace:*",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/node": "catalog:",
@@ -38,7 +38,7 @@
     "@types/react-dom": "19.3.0",
     "axe-core": "^4.14.1",
     "eslint": "catalog:",
-    "jsdom": "31.0.1",
+    "jsdom": "31.3.0",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }
