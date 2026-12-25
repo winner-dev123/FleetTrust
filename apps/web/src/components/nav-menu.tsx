@@ -3,22 +3,27 @@
 import { copy } from "@fleettrust/copy";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useId, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 
 import { currentHref, type NavItem } from "@/lib/nav";
+
+import { Icon } from "./icon";
 
 /**
  * A navigation list that collapses behind a "Menu" button on small screens (a disclosure:
  * aria-expanded + aria-controls). On wide screens CSS shows the list and hides the button.
+ * `footer` is listed last and collapses with the list (the signed-in account card).
  */
 export function NavMenu({
   label,
   items,
   sections,
+  footer,
 }: {
   label: string;
   items?: readonly NavItem[];
   sections?: readonly { title: string; items: readonly NavItem[] }[];
+  footer?: ReactNode;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -38,6 +43,7 @@ export function NavMenu({
         setOpen(false);
       }}
     >
+      {item.icon ? <Icon name={item.icon} size={19} /> : null}
       {item.label}
     </Link>
   );
@@ -70,6 +76,7 @@ export function NavMenu({
               </li>
             ))
           : (items ?? []).map((item) => <li key={item.href}>{link(item)}</li>)}
+        {footer ? <li className="nav__footer">{footer}</li> : null}
       </ul>
     </nav>
   );

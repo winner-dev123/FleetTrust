@@ -1,13 +1,17 @@
 import { copy } from "@fleettrust/copy";
 import type { MyOrganization, Permission } from "@fleettrust/types";
 
+import type { IconName } from "@/components/icon";
+
 export interface NavItem {
   href: string;
   label: string;
   /** Emergency entry: styled with the danger colour and always listed first. */
   emergency?: boolean;
-  /** Listed in the footer only, to keep the header short (Figma Make header). */
+  /** Listed in the footer only, to keep the header short. */
   footerOnly?: boolean;
+  /** Line icon shown before the label in the signed-in sidebar. */
+  icon?: IconName;
 }
 
 export interface NavSection {
@@ -71,14 +75,14 @@ export function appNavigation(
     {
       title: copy.web.nav.you,
       items: [
-        { href: "/app/emergency", label: copy.web.nav.emergency, emergency: true },
-        { href: "/app", label: copy.web.nav.dashboard },
-        { href: "/app/requests", label: copy.web.nav.requests },
-        { href: "/app/vehicles", label: copy.web.nav.vehicles },
-        { href: "/app/messages", label: copy.web.nav.messages },
-        { href: "/app/notifications", label: copy.web.nav.notifications },
-        { href: "/app/community", label: copy.web.nav.community },
-        { href: "/app/account", label: copy.web.nav.account },
+        { href: "/app/emergency", label: copy.web.nav.emergency, emergency: true, icon: "alert" },
+        { href: "/app", label: copy.web.nav.dashboard, icon: "home" },
+        { href: "/app/requests", label: copy.web.nav.requests, icon: "file" },
+        { href: "/app/vehicles", label: copy.web.nav.vehicles, icon: "car" },
+        { href: "/app/messages", label: copy.web.nav.messages, icon: "message" },
+        { href: "/app/notifications", label: copy.web.nav.notifications, icon: "bell" },
+        { href: "/app/community", label: copy.web.nav.community, icon: "users" },
+        { href: "/app/account", label: copy.web.nav.account, icon: "user" },
       ],
     },
   ];
@@ -88,39 +92,43 @@ export function appNavigation(
     const base = `/app/o/${org.id}`;
     const items: NavItem[] = [];
     if (org.kind === "provider") {
-      items.push({ href: base, label: copy.web.nav.profileSetup });
+      items.push({ href: base, label: copy.web.nav.profileSetup, icon: "shield" });
       if (can(membership, "profile.manage")) {
-        items.push({ href: `${base}/profile`, label: copy.web.nav.businessProfile });
+        items.push({
+          href: `${base}/profile`,
+          label: copy.web.nav.businessProfile,
+          icon: "building",
+        });
       }
       if (can(membership, "hours.manage")) {
-        items.push({ href: `${base}/branches`, label: copy.web.nav.branches });
+        items.push({ href: `${base}/branches`, label: copy.web.nav.branches, icon: "pin" });
       }
       if (can(membership, "catalog.manage")) {
-        items.push({ href: `${base}/services`, label: copy.web.nav.services });
+        items.push({ href: `${base}/services`, label: copy.web.nav.services, icon: "wrench" });
       }
       if (can(membership, "requests.respond")) {
-        items.push({ href: `${base}/inquiries`, label: copy.web.nav.inquiries });
+        items.push({ href: `${base}/inquiries`, label: copy.web.nav.inquiries, icon: "inbox" });
       }
     } else {
-      items.push({ href: base, label: copy.web.nav.fleetDashboard });
+      items.push({ href: base, label: copy.web.nav.fleetDashboard, icon: "home" });
       if (can(membership, "vehicles.manage")) {
-        items.push({ href: `${base}/vehicles`, label: copy.web.nav.fleetVehicles });
+        items.push({ href: `${base}/vehicles`, label: copy.web.nav.fleetVehicles, icon: "car" });
       }
-      items.push({ href: `${base}/incidents`, label: copy.web.nav.incidents });
+      items.push({ href: `${base}/incidents`, label: copy.web.nav.incidents, icon: "flag" });
       if (can(membership, "jobs.manage"))
-        items.push({ href: `${base}/jobs`, label: copy.web.nav.fleetJobs });
+        items.push({ href: `${base}/jobs`, label: copy.web.nav.fleetJobs, icon: "briefcase" });
     }
     if (can(membership, "members.read")) {
-      items.push({ href: `${base}/members`, label: copy.web.nav.members });
+      items.push({ href: `${base}/members`, label: copy.web.nav.members, icon: "users" });
     }
-    items.push({ href: `${base}/usage`, label: copy.web.nav.planUsage });
+    items.push({ href: `${base}/usage`, label: copy.web.nav.planUsage, icon: "chart" });
     sections.push({ title: org.name, items });
   }
 
   if (options.isStaff) {
     sections.push({
       title: copy.web.nav.staff,
-      items: [{ href: "/app/admin", label: copy.web.nav.adminConsole }],
+      items: [{ href: "/app/admin", label: copy.web.nav.adminConsole, icon: "sliders" }],
     });
   }
   return sections;
