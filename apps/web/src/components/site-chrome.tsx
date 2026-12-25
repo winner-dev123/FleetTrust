@@ -44,7 +44,7 @@ function AccountLink() {
       <Icon name="user" size={18} /> {copy.web.site.yourDashboard}
     </Link>
   ) : (
-    <Link className="pill-link" href="/sign-in">
+    <Link className="pill-link pill-link--primary" href="/sign-in">
       <Icon name="user" size={18} /> {copy.web.site.signIn}
     </Link>
   );

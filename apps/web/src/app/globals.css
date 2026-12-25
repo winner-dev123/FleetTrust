@@ -6257,3 +6257,45 @@ a.btn.btn--ghost:is(:link, :visited) {
     animation: none !important;
   }
 }
+
+/* ==== New design: dark footer and the filled sign-in button ================================ */
+
+/*
+ * Footer: a deep charcoal band with light text. The colour tokens are re-declared for the footer,
+ * so every part inside it (help card, links, language menu, back-to-top) follows without its own
+ * dark rules. Filled buttons keep the page's fills (--fill-*), so "Emergency help" stays crimson.
+ */
+.site-footer {
+  --color-background: #1f1a17;
+  --color-surface: #29221e;
+  --color-surface-sunken: #241d1a;
+  --color-text: #f4ece4;
+  --color-text-muted: #c4b6aa;
+  --color-border: #3d332d;
+  --color-border-strong: #9c8b7e;
+  --color-focus: #f2a184;
+  --color-primary: #f0997a;
+  --color-on-primary: #2a0f06;
+  --color-danger: #ff8f86;
+  --color-verified: #9ccb93;
+  --color-caution: #f0c46e;
+  --color-accent: #8fc79a;
+  border-top: 0;
+  background:
+    radial-gradient(900px 320px at 100% 0%, rgb(181 70 44 / 22%), transparent 70%),
+    var(--color-background);
+  color: var(--color-text);
+}
+
+/* Header: signing in is the main action, so it is a filled terracotta pill. */
+.pill-link.pill-link--primary {
+  border-color: var(--fill-primary);
+  background: var(--fill-primary);
+  color: var(--on-fill-primary);
+  box-shadow: 0 1px 2px rgb(36 24 17 / 12%);
+}
+
+.pill-link.pill-link--primary:hover {
+  border-color: var(--fill-primary-hover-end);
+  background: var(--fill-primary-hover-end);
+}

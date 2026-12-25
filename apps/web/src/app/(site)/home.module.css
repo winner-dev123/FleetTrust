@@ -1690,12 +1690,12 @@
 @media (min-width: 1001px) {
   .alertsCard {
     top: -24px;
-    right: -96px;
+    right: -24px;
   }
 
   .verifiedCard {
     left: auto;
-    right: -72px;
+    right: -24px;
     bottom: 36px;
   }
 }
