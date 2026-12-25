@@ -1,7 +1,7 @@
 import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Manrope } from "next/font/google";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { LocaleProvider } from "@/components/locale-provider";
@@ -15,11 +15,16 @@ import { themeCss } from "./theme";
 import { copy } from "@fleettrust/copy";
 
 /**
- * Typefaces from the Figma Make design: DM Sans for text, Manrope for headings and the logo.
- * Self-hosted by Next.js, so pages make no request to Google at runtime.
+ * Typefaces: Inter for text and controls, Source Serif 4 (with optical sizing) for headings and
+ * the wordmark. Self-hosted by Next.js, so pages make no request to Google at runtime.
  */
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-body", display: "swap" });
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin", "latin-ext"],
+  axes: ["opsz"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   await serverLocale();
@@ -42,7 +47,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     // suppressHydrationWarning: the boot script may set data-theme before React hydrates.
     <html
       lang={locale}
-      className={`${dmSans.variable} ${manrope.variable}`}
+      className={`${inter.variable} ${sourceSerif.variable}`}
       suppressHydrationWarning
     >
       <head>

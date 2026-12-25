@@ -27,51 +27,51 @@ export interface ColorTokens {
   caution: string;
   /** Recessed areas inside a surface: inputs' tracks, table headers, tag backgrounds. */
   surfaceSunken: string;
-  /** Brand navy: the logo, hero bands and the "next step" card. */
+  /** Brand ink (deep charcoal): the wordmark, dark bands and the "next step" card. */
   brand: string;
-  /** Secondary accent (teal): open-now dots and positive changes. Never the only signal. */
+  /** Secondary accent (sage): open-now dots and positive changes. Never the only signal. */
   accent: string;
 }
 
 export type ColorScheme = "light" | "dark";
 
 export const colors: Readonly<Record<ColorScheme, ColorTokens>> = {
-  // Figma Make design palette (cream canvas, FleetTrust blue, navy ink).
+  // Warm editorial palette: cream canvas, terracotta actions, charcoal ink, sage for success.
   light: {
-    background: "#fffdf8",
-    surface: "#ffffff",
-    surfaceSunken: "#f3f5f8",
-    text: "#10213d",
-    textMuted: "#5a6a80",
-    border: "#e0e6ed",
-    borderStrong: "#6b7a89",
-    focus: "#1768e5",
-    primary: "#1768e5",
+    background: "#fcf6ef",
+    surface: "#fffdfa",
+    surfaceSunken: "#f6eee5",
+    text: "#2b2420",
+    textMuted: "#6b5e55",
+    border: "#ebdfd3",
+    borderStrong: "#8a786b",
+    focus: "#b5462c",
+    primary: "#b5462c",
     onPrimary: "#ffffff",
-    danger: "#c43932",
+    danger: "#a11d1d",
     onDanger: "#ffffff",
-    verified: "#16703f",
-    caution: "#8a5300",
-    brand: "#10213d",
-    accent: "#0e7c66",
+    verified: "#3b6634",
+    caution: "#865400",
+    brand: "#2b2420",
+    accent: "#4e7451",
   },
   dark: {
-    background: "#0a1019",
-    surface: "#111a26",
-    surfaceSunken: "#0d1520",
-    text: "#eaf0f6",
-    textMuted: "#a9b6c4",
-    border: "#243243",
-    borderStrong: "#8796a5",
-    focus: "#9cc3ff",
-    primary: "#6ea8ff",
-    onPrimary: "#06213f",
-    danger: "#ff9c92",
-    onDanger: "#5a0a04",
-    verified: "#7fd69b",
-    caution: "#f5c26b",
-    brand: "#9cc3ff",
-    accent: "#5fd4b6",
+    background: "#16120f",
+    surface: "#211b17",
+    surfaceSunken: "#1b1613",
+    text: "#f4ece4",
+    textMuted: "#bfb1a5",
+    border: "#3a2f28",
+    borderStrong: "#9c8b7e",
+    focus: "#f2a184",
+    primary: "#f0997a",
+    onPrimary: "#2a0f06",
+    danger: "#ff8f86",
+    onDanger: "#4a0703",
+    verified: "#9ccb93",
+    caution: "#f0c46e",
+    brand: "#f4ece4",
+    accent: "#8fc79a",
   },
 };
 
@@ -104,13 +104,13 @@ export const touchTarget = 44;
 export const focusRing = { width: 3, offset: 2 } as const;
 
 /**
- * Elevation (navy-tinted shadows, as CSS box-shadow values; the native app uses its own).
+ * Elevation (warm-tinted shadows, as CSS box-shadow values; the native app uses its own).
  * e1 resting cards, e2 raised cards and menus, e3 sheets and dialogs.
  */
 export const shadows = {
-  e1: "0 1px 2px rgba(11, 23, 38, 0.06)",
-  e2: "0 4px 12px rgba(11, 23, 38, 0.08)",
-  e3: "0 12px 32px rgba(11, 23, 38, 0.12)",
+  e1: "0 1px 2px rgba(43, 30, 20, 0.06)",
+  e2: "0 4px 12px rgba(43, 30, 20, 0.08)",
+  e3: "0 12px 32px rgba(43, 30, 20, 0.12)",
 } as const;
 
 /** Durations in milliseconds. Animations are skipped when the user prefers reduced motion. */
