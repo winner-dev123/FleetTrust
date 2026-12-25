@@ -2,6 +2,7 @@
 
 import { copy } from "@fleettrust/copy";
 import { ApiError } from "@fleettrust/sdk";
+import type { StaffRole } from "@fleettrust/types";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, ViewTransition } from "react";
@@ -11,6 +12,7 @@ import { appNavigation } from "@/lib/nav";
 import { rememberReturnPath } from "@/lib/return-path";
 import { takeExitPath } from "@/lib/session-exit";
 import { useSession } from "@/lib/session";
+import { useLoad } from "@/lib/use-load";
 
 import { ErrorNotice, Loading, Notice } from "./feedback";
 import { ConsentGate } from "./consent-gate";
@@ -38,42 +40,72 @@ function initials(label: string): string {
 function AccountCard() {
   const { signOut } = useSession();
   const account = useAccountState();
-  const name =
-    account.status === "ready"
-      ? (account.me.displayName ?? account.me.email ?? copy.web.nav.account)
-      : copy.web.nav.account;
+  const me = account.status === "ready" ? account.me : null;
+  const name = me?.displayName ?? me?.email ?? copy.web.nav.account;
+  const detail = me?.displayName && me.email ? me.email : copy.web.nav.account;
   return (
     <div className="account-card">
       <Link className="account-card__who" href="/app/account">
         <span className="account-card__avatar" aria-hidden="true">
           {initials(name)}
         </span>
-        <span className="account-card__name">{name}</span>
+        <span className="account-card__text">
+          <span className="account-card__name">{name}</span>
+          <span className="account-card__detail">{detail}</span>
+        </span>
       </Link>
-      <button type="button" className="account-card__sign-out" onClick={() => void signOut()}>
+      <button
+        type="button"
+        className="account-card__sign-out"
+        aria-label={copy.web.shell.signOut}
+        title={copy.web.shell.signOut}
+        onClick={() => void signOut()}
+      >
         <Icon name="logout" size={18} />
-        {copy.web.shell.signOut}
       </button>
     </div>
   );
 }
 
-/** Above the page content: quick links that every signed-in page shares. */
+/** Above the account card: where to learn how FleetTrust works. */
+function HelpCard() {
+  return (
+    <Link className="help-card" href="/how-it-works">
+      <span className="help-card__icon" aria-hidden="true">
+        <Icon name="shield" size={20} />
+      </span>
+      <span className="help-card__text">
+        <strong>{copy.web.shell.helpTitle}</strong>
+        <span>{copy.web.shell.helpLink}</span>
+      </span>
+      <Icon name="arrow" size={16} />
+    </Link>
+  );
+}
+
+/** Top right of every signed-in page, level with the page title: notifications. */
 function AppTopBar() {
   return (
     <div className="app-topbar">
-      <Link className="pill-link" href="/search">
-        <Icon name="search" size={18} /> {copy.web.shell.findServices}
-      </Link>
       <Link
         className="app-topbar__icon"
         href="/app/notifications"
         aria-label={copy.web.nav.notifications}
       >
-        <Icon name="bell" size={20} />
+        <Icon name="bell" size={21} />
       </Link>
     </div>
   );
+}
+
+/** Staff roles for the sidebar's console links; null until known (or for non-staff). */
+function useAdminRoles(isStaff: boolean): readonly StaffRole[] | null {
+  const { api, user } = useSession();
+  const me = useLoad(
+    () => (isStaff ? api.adminMe() : Promise.resolve(null)),
+    `shell-admin-${user?.uid ?? ""}-${String(isStaff)}`,
+  );
+  return me.status === "ready" && me.data ? me.data.roles : null;
 }
 
 /**
@@ -85,6 +117,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const account = useAccountState();
   const pathname = usePathname();
   const router = useRouter();
+  const adminRoles = useAdminRoles(account.status === "ready" && account.isStaff);
 
   useEffect(() => {
     if (session.status !== "signed-out") return;
@@ -127,8 +160,16 @@ export function AppShell({ children }: { children: ReactNode }) {
     nav = (
       <NavMenu
         label={copy.web.shell.yourAreas}
-        sections={appNavigation(account.organizations, { isStaff: account.isStaff })}
-        footer={<AccountCard />}
+        sections={appNavigation(account.organizations, {
+          isStaff: account.isStaff,
+          adminRoles,
+        })}
+        footer={
+          <>
+            <HelpCard />
+            <AccountCard />
+          </>
+        }
       />
     );
   }
@@ -141,6 +182,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         <aside className="app-nav">
           <div className="app-nav__brand">
             <Brand href="/app" />
+            <p className="app-nav__tagline" aria-hidden="true">
+              {copy.web.shell.tagline}
+            </p>
           </div>
           {nav}
         </aside>

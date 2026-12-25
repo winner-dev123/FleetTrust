@@ -66,6 +66,14 @@ export const webApp: WebAppMessages = {
     addBusiness: "Aggiungi la tua attività",
     providerKind: "Fornitore di servizi",
     fleetKind: "Flotta",
+    maintenanceStat: "Manutenzione in scadenza",
+    maintenanceDetail: "{overdue} scadute · {soon} in scadenza",
+    notificationsDetail: "{count} notifiche non lette",
+    quotesDetail: "Su {count} richieste aperte",
+    requestsDetail: "In attesa di preventivi o in corso",
+    emergencyAction: "Apri l'aiuto di emergenza",
+    trustNote:
+      "I fornitori mostrano ciò che FleetTrust ha verificato, così puoi scegliere con fiducia.",
   },
 
   vehicles: {

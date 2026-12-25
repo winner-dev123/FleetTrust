@@ -68,6 +68,13 @@ export const webApp = {
     addBusiness: "Add your business",
     providerKind: "Service provider",
     fleetKind: "Fleet",
+    maintenanceStat: "Maintenance due",
+    maintenanceDetail: "{overdue} overdue · {soon} due soon",
+    notificationsDetail: "{count} unread notifications",
+    quotesDetail: "On {count} open requests",
+    requestsDetail: "Waiting for quotes or under way",
+    emergencyAction: "Open emergency help",
+    trustNote: "Providers show what FleetTrust has verified, so you can choose with confidence.",
   },
 
   vehicles: {

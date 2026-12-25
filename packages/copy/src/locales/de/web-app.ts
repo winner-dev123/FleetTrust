@@ -70,6 +70,14 @@ export const webApp: WebAppMessages = {
     addBusiness: "Unternehmen hinzufügen",
     providerKind: "Serviceanbieter",
     fleetKind: "Flotte",
+    maintenanceStat: "Wartung fällig",
+    maintenanceDetail: "{overdue} überfällig · {soon} bald fällig",
+    notificationsDetail: "{count} ungelesene Benachrichtigungen",
+    quotesDetail: "Zu {count} offenen Anfragen",
+    requestsDetail: "Warten auf Angebote oder in Arbeit",
+    emergencyAction: "Notfallhilfe öffnen",
+    trustNote:
+      "Anbieter zeigen, was FleetTrust geprüft hat, damit Sie mit Vertrauen wählen können.",
   },
 
   vehicles: {

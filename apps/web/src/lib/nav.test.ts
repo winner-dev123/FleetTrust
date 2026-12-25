@@ -54,6 +54,15 @@ describe("appNavigation", () => {
     expect(hrefs(appNavigation([], { isStaff: false }))).not.toContain("/app/admin");
     expect(hrefs(appNavigation([], { isStaff: true }))).toContain("/app/admin");
   });
+
+  it("lists the console sections the staff roles allow", () => {
+    const links = hrefs(appNavigation([], { isStaff: true, adminRoles: ["support_agent"] }));
+    expect(links).toEqual(
+      expect.arrayContaining(["/app/admin", "/app/admin/support", "/app/admin/audit"]),
+    );
+    expect(links).not.toContain("/app/admin/staff");
+    expect(links).not.toContain("/app/admin/billing");
+  });
 });
 
 describe("currentHref", () => {

@@ -1,23 +1,45 @@
+import { copy } from "@fleettrust/copy";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { usageLabel } from "@fleettrust/types";
 
-/** Page heading. Also sets the document title (WCAG 2.4.2), hoisted into <head> by React. */
+/**
+ * Page heading: optional breadcrumbs or eyebrow, the serif title and a lede on the left, the
+ * page's main actions on the right. Also sets the document title (WCAG 2.4.2), hoisted into
+ * <head> by React.
+ */
 export function PageHeader({
   title,
   description,
   actions,
+  crumbs,
+  eyebrow,
 }: {
   title: string;
   description?: ReactNode;
   actions?: ReactNode;
+  crumbs?: readonly { href?: string; label: string }[];
+  eyebrow?: ReactNode;
 }) {
   return (
-    <header className="cluster cluster--between page-header" style={{ alignItems: "flex-start" }}>
+    <header className="cluster cluster--between page-header">
       <title>{`${title} · FleetTrust`}</title>
       <div>
+        {crumbs && crumbs.length > 0 ? (
+          <nav aria-label={copy.web.shell.breadcrumb}>
+            <ol className="page-header__crumbs">
+              {crumbs.map((crumb) => (
+                <li key={crumb.label}>
+                  {crumb.href ? <Link href={crumb.href}>{crumb.label}</Link> : crumb.label}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        ) : null}
+        {eyebrow ? <p className="page-header__eyebrow">{eyebrow}</p> : null}
         <h1>{title}</h1>
-        {description ? <p className="muted">{description}</p> : null}
+        {description ? <p className="muted page-header__lede">{description}</p> : null}
       </div>
       {actions ? <div className="cluster">{actions}</div> : null}
     </header>

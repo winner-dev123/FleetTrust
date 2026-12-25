@@ -83,6 +83,10 @@ export const web = {
       "While suspended you can't use FleetTrust, but you can see why and appeal the decision.",
     suspendedLink: "See your sanctions and appeal",
     yourAreas: "Your areas",
+    tagline: "Trust. Safety. Together.",
+    helpTitle: "Need help?",
+    helpLink: "See how FleetTrust works",
+    breadcrumb: "You are here",
   },
 
   controls: {

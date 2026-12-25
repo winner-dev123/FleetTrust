@@ -17,6 +17,7 @@ import { ButtonLink } from "@/components/button";
 import { Badge, ErrorNotice, Loading, Notice } from "@/components/feedback";
 import { Icon, type IconName } from "@/components/icon";
 import { vehicleName } from "@/components/vehicle-list";
+import { EmptyBox, Panel, Row, RowList, StatCard, StatGrid, TrustNote } from "@/components/ui";
 import { useAccount } from "@/lib/account";
 import { useSession } from "@/lib/session";
 import { useLoad } from "@/lib/use-load";
@@ -56,26 +57,40 @@ export default function DashboardPage() {
 
   const firstRun = !me.profileComplete;
   const title = me.displayName ? fill(t.hello, { name: me.displayName }) : t.title;
-  const today = new Intl.DateTimeFormat("en", {
-    weekday: "long",
+  const now = new Date();
+  const weekday = new Intl.DateTimeFormat("en", { weekday: "long" }).format(now);
+  const date = new Intl.DateTimeFormat("en", {
     day: "numeric",
     month: "long",
-  }).format(new Date());
+    year: "numeric",
+  }).format(now);
 
   return (
     <>
-      <header className={cls("hero")}>
+      <header className={`page-header ${cls("header")}`}>
         <title>{`${title} · FleetTrust`}</title>
-        <div className={cls("heroText")}>
-          <p className={cls("date")}>{today}</p>
+        <div>
           <h1>{title}</h1>
-          <p className={cls("lede")}>{t.lede}</p>
+          <p className="muted page-header__lede">{t.lede}</p>
         </div>
-        <div className={cls("heroActions")}>
-          <ButtonLink href="/app/requests/new">{t.requestQuote}</ButtonLink>
-          <ButtonLink variant="secondary" href="/search">
-            {t.findServices}
-          </ButtonLink>
+        <div className={cls("headerSide")}>
+          <p className={cls("date")}>
+            <span>
+              <strong>{date}</strong>
+              <span>{weekday}</span>
+            </span>
+            <Icon name="calendar" size={26} />
+          </p>
+          <div className={cls("headerActions")}>
+            <ButtonLink variant="secondary" href="/search">
+              <Icon name="search" size={18} />
+              {t.findServices}
+            </ButtonLink>
+            <ButtonLink href="/app/requests/new">
+              <Icon name="plus" size={18} />
+              {t.requestQuote}
+            </ButtonLink>
+          </div>
         </div>
       </header>
 
@@ -112,49 +127,53 @@ export default function DashboardPage() {
           {firstRun ? null : (
             <SmartNextStep requests={overview.data.requests} vehicles={overview.data.vehicles} />
           )}
+          <Overview
+            inbox={overview.data.inbox}
+            requests={overview.data.requests}
+            vehicles={overview.data.vehicles}
+          />
         </>
       ) : null}
 
-      <QuickActions />
+      <div className={cls("bottom")}>
+        <section className={cls("emergency")} aria-labelledby="dash-emergency">
+          <div className={cls("emergencyText")}>
+            <h2 id="dash-emergency">{t.emergencyTitle}</h2>
+            <p>{t.emergencyBody}</p>
+            <ButtonLink variant="danger" href="/app/emergency">
+              <Icon name="alert" size={18} />
+              {t.emergencyAction}
+            </ButtonLink>
+          </div>
+          <div className={cls("emergencyPhoto")} aria-hidden="true" />
+        </section>
 
-      {overview.status === "ready" ? (
-        <Overview
-          inbox={overview.data.inbox}
-          requests={overview.data.requests}
-          vehicles={overview.data.vehicles}
-        />
-      ) : null}
+        <Panel id="dash-orgs" title={t.organizations} icon="building">
+          {organizations.length === 0 ? (
+            <EmptyBox icon="building">
+              <p>
+                {t.noOrganizations} <Link href="/app/onboarding">{t.addBusiness}</Link>.
+              </p>
+            </EmptyBox>
+          ) : (
+            <RowList>
+              {organizations.map((entry) => (
+                <Row
+                  key={entry.membershipId}
+                  href={`/app/o/${entry.organization.id}`}
+                  icon={entry.organization.kind === "provider" ? "wrench" : "tow"}
+                  title={entry.organization.name}
+                  detail={`${
+                    entry.organization.kind === "provider" ? t.providerKind : t.fleetKind
+                  } · ${titleCase(entry.role)}`}
+                />
+              ))}
+            </RowList>
+          )}
+        </Panel>
+      </div>
 
-      <section className={cls("panel")} aria-labelledby="dash-orgs">
-        <PanelHeading id="dash-orgs" icon="building" title={t.organizations} />
-        {organizations.length === 0 ? (
-          <p className={cls("empty")}>
-            {t.noOrganizations} <Link href="/app/onboarding">{t.addBusiness}</Link>.
-          </p>
-        ) : (
-          <ul className={cls("orgList")}>
-            {organizations.map((entry) => (
-              <li key={entry.membershipId}>
-                <Link className={cls("orgLink")} href={`/app/o/${entry.organization.id}`}>
-                  <span className={cls("orgIcon")}>
-                    <Icon name={entry.organization.kind === "provider" ? "wrench" : "tow"} />
-                  </span>
-                  <span className={cls("orgText")}>
-                    <strong>{entry.organization.name}</strong>
-                    <span className="small muted">
-                      {entry.organization.kind === "provider" ? t.providerKind : t.fleetKind} ·{" "}
-                      {titleCase(entry.role)}
-                    </span>
-                  </span>
-                  <span className={cls("arrow")}>
-                    <Icon name="arrow" size={18} />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <TrustNote>{t.trustNote}</TrustNote>
     </>
   );
 }
@@ -173,7 +192,7 @@ function NextStep({
   return (
     <section className={cls("nextStep")} aria-labelledby="dash-next">
       <span className={cls("nextIcon")}>
-        <Icon name={icon} size={24} />
+        <Icon name={icon} size={22} />
       </span>
       <div className={cls("nextText")}>
         <p className={cls("eyebrow")}>{t.nextStep}</p>
@@ -181,7 +200,7 @@ function NextStep({
         <p>{body}</p>
       </div>
       {action ? (
-        <ButtonLink href={action.href}>
+        <ButtonLink variant="secondary" href={action.href}>
           {action.label}
           <Icon name="arrow" size={18} />
         </ButtonLink>
@@ -241,47 +260,6 @@ function SmartNextStep({
   return <NextStep icon="shield" title={t.doneTitle} body={t.doneBody} />;
 }
 
-function QuickActions() {
-  const actions: { href: string; icon: IconName; title: string; body: string; danger?: true }[] = [
-    { href: "/app/requests/new", icon: "wrench", title: t.requestQuote, body: t.quickRequest },
-    { href: "/search", icon: "search", title: t.findServices, body: t.quickFind },
-    { href: "/app/vehicles", icon: "car", title: t.quickVehiclesTitle, body: t.quickVehicles },
-    {
-      href: "/app/emergency",
-      icon: "alert",
-      title: t.emergencyTitle,
-      body: t.emergencyBody,
-      danger: true,
-    },
-  ];
-  return (
-    <section aria-labelledby="dash-quick">
-      <h2 id="dash-quick" className="visually-hidden">
-        {t.quickActions}
-      </h2>
-      <ul className={cls("quickGrid")}>
-        {actions.map((action) => (
-          <li key={action.href}>
-            <Link
-              className={action.danger ? `${cls("quick")} ${cls("quickDanger")}` : cls("quick")}
-              href={action.href}
-            >
-              <span className={cls("quickIcon")}>
-                <Icon name={action.icon} size={22} />
-              </span>
-              <strong>{action.title}</strong>
-              <span className={cls("quickBody")}>{action.body}</span>
-              <span className={cls("arrow")}>
-                <Icon name="arrow" size={18} />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 function Overview({
   inbox,
   requests,
@@ -292,201 +270,156 @@ function Overview({
   vehicles: readonly VehicleDto[];
 }) {
   const active = requests.filter((request) => ACTIVE.has(request.status));
-  const quotes = requests
-    .filter((request) => request.status === "open")
-    .reduce((sum, request) => sum + activeQuotes(request), 0);
-  const stats: { label: string; value: number; href: string; icon: IconName }[] = [
-    { label: t.openRequestsStat, value: active.length, href: "/app/requests", icon: "wrench" },
-    { label: t.quotesStat, value: quotes, href: "/app/requests", icon: "check" },
-    {
-      label: t.unreadNotifications,
-      value: inbox.unreadNotifications,
-      href: "/app/notifications",
-      icon: "bell",
-    },
-    {
-      label: t.unreadConversations,
-      value: inbox.unreadConversations,
-      href: "/app/messages",
-      icon: "message",
-    },
-  ];
+  const open = requests.filter((request) => request.status === "open");
+  const quotes = open.reduce((sum, request) => sum + activeQuotes(request), 0);
   const activeVehicles = vehicles.filter((vehicle) => vehicle.status === "active");
+  const overdue = activeVehicles.reduce((sum, vehicle) => sum + vehicle.maintenance.overdue, 0);
+  const soon = activeVehicles.reduce((sum, vehicle) => sum + vehicle.maintenance.dueSoon, 0);
 
   return (
     <>
-      <section aria-labelledby="dash-glance">
-        <h2 id="dash-glance" className="visually-hidden">
-          {t.atAGlance}
-        </h2>
-        <ul className={cls("stats")}>
-          {stats.map((stat) => (
-            <li key={stat.label}>
-              <Link className={cls("stat")} href={stat.href}>
-                <span className={cls("statIcon")}>
-                  <Icon name={stat.icon} size={18} />
-                </span>
-                <span className={cls("statValue")}>{stat.value}</span>
-                <span className={cls("statLabel")}>{stat.label}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <StatGrid label={t.atAGlance}>
+        <StatCard
+          label={t.openRequestsStat}
+          value={active.length}
+          detail={t.requestsDetail}
+          icon="wrench"
+          href="/app/requests"
+        />
+        <StatCard
+          label={t.quotesStat}
+          value={quotes}
+          detail={fill(t.quotesDetail, { count: open.length })}
+          icon="check"
+          tone="good"
+          href="/app/requests"
+        />
+        <StatCard
+          label={t.maintenanceStat}
+          value={overdue + soon}
+          detail={fill(t.maintenanceDetail, { overdue, soon })}
+          icon="calendar"
+          tone={overdue > 0 ? "danger" : "caution"}
+          href="/app/vehicles"
+        />
+        <StatCard
+          label={t.unreadConversations}
+          value={inbox.unreadConversations}
+          detail={fill(t.notificationsDetail, { count: inbox.unreadNotifications })}
+          icon="message"
+          tone="neutral"
+          href="/app/messages"
+        />
+      </StatGrid>
 
       <div className={cls("columns")}>
-        <section className={cls("panel")} aria-labelledby="dash-requests">
-          <PanelHeading
-            id="dash-requests"
-            icon="wrench"
-            title={t.activeRequests}
-            link="/app/requests"
-          />
+        <Panel
+          id="dash-requests"
+          title={t.activeRequests}
+          action={{ href: "/app/requests", label: t.seeAll, hint: t.activeRequests }}
+        >
           {active.length === 0 ? (
-            <p className={cls("empty")}>{t.noRequests}</p>
+            <EmptyBox icon="wrench">
+              <p>{t.noRequests}</p>
+            </EmptyBox>
           ) : (
-            <ul className={cls("requestList")}>
-              {active.slice(0, 3).map((request) => (
-                <RequestCard key={request.id} request={request} />
+            <RowList>
+              {active.slice(0, 4).map((request) => (
+                <RequestRow key={request.id} request={request} />
               ))}
-            </ul>
+            </RowList>
           )}
-        </section>
+        </Panel>
 
-        <div className={cls("side")}>
-          <section className={cls("panel")} aria-labelledby="dash-vehicles">
-            <PanelHeading id="dash-vehicles" icon="car" title={t.vehicles} link="/app/vehicles" />
-            {activeVehicles.length === 0 ? (
-              <p className={cls("empty")}>
+        <Panel
+          id="dash-vehicles"
+          title={t.vehicles}
+          action={{ href: "/app/vehicles", label: t.seeAll, hint: t.vehicles }}
+        >
+          {activeVehicles.length === 0 ? (
+            <EmptyBox icon="car">
+              <p>
                 {t.noVehicles} <Link href="/app/vehicles">{t.vehicleAction}</Link>
               </p>
-            ) : (
-              <ul className={cls("vehicleList")}>
-                {activeVehicles.slice(0, 3).map((vehicle) => (
-                  <VehicleRow key={vehicle.id} vehicle={vehicle} />
-                ))}
-              </ul>
-            )}
-          </section>
+            </EmptyBox>
+          ) : (
+            <RowList>
+              {activeVehicles.slice(0, 4).map((vehicle) => (
+                <VehicleRow key={vehicle.id} vehicle={vehicle} />
+              ))}
+            </RowList>
+          )}
+        </Panel>
 
-          <section className={cls("panel")} aria-labelledby="dash-latest">
-            <PanelHeading id="dash-latest" icon="bell" title={t.latest} link="/app/notifications" />
-            {inbox.notifications.length === 0 ? (
-              <p className={cls("empty")}>{t.noNotifications}</p>
-            ) : (
-              <ul className={cls("feed")}>
-                {inbox.notifications.slice(0, 4).map((notification) => (
-                  <li key={notification.id} data-unread={notification.readAt ? undefined : "true"}>
-                    <span className={cls("feedTitle")}>
-                      <strong>{notification.title}</strong>
-                      {notification.readAt ? null : <Badge>{t.newMark}</Badge>}
-                    </span>
-                    <span className="small muted">{notification.body}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        </div>
+        <Panel
+          id="dash-latest"
+          title={t.latest}
+          action={{ href: "/app/notifications", label: t.seeAll, hint: t.latest }}
+        >
+          {inbox.notifications.length === 0 ? (
+            <EmptyBox icon="bell">
+              <p>{t.noNotifications}</p>
+            </EmptyBox>
+          ) : (
+            <RowList>
+              {inbox.notifications.slice(0, 4).map((notification) => (
+                <Row
+                  key={notification.id}
+                  icon="bell"
+                  tone={notification.readAt ? "neutral" : "primary"}
+                  title={notification.title}
+                  detail={notification.body}
+                  trailing={notification.readAt ? null : <Badge>{t.newMark}</Badge>}
+                />
+              ))}
+            </RowList>
+          )}
+        </Panel>
       </div>
     </>
   );
 }
 
-function PanelHeading({
-  id,
-  icon,
-  title,
-  link,
-}: {
-  id: string;
-  icon: IconName;
-  title: string;
-  link?: string;
-}) {
-  return (
-    <div className={cls("panelHead")}>
-      <h2 id={id}>
-        <span className={cls("panelIcon")}>
-          <Icon name={icon} size={18} />
-        </span>
-        {title}
-      </h2>
-      {link ? (
-        <Link className={cls("panelLink")} href={link}>
-          {t.seeAll}
-          <span className="visually-hidden"> {title.toLowerCase()}</span>
-        </Link>
-      ) : null}
-    </div>
-  );
-}
-
-function RequestCard({ request }: { request: ServiceRequestDto }) {
+function RequestRow({ request }: { request: ServiceRequestDto }) {
   const vehicle =
     request.vehicle.registration ??
     ([request.vehicle.make, request.vehicle.model].filter(Boolean).join(" ") ||
       VEHICLE_TYPE_LABELS[request.vehicle.vehicleType]);
-  const reached = [
-    true,
-    anyQuotes(request) || request.status !== "open",
-    request.status === "accepted",
-    false,
-  ];
-  const current = reached.lastIndexOf(true);
-  const steps = [t.stepSent, t.stepQuoted, t.stepAccepted, t.stepDone];
+  const quoted = anyQuotes(request) || request.status !== "open";
+  const step = request.status === "accepted" ? t.stepAccepted : quoted ? t.stepQuoted : t.stepSent;
   return (
-    <li className={cls("request")}>
-      <Link className={cls("requestLink")} href={`/app/requests/${request.id}`}>
-        <span className={cls("requestMeta")}>
-          {fill(t.requestFor, { category: CATEGORY_LABELS[request.category], vehicle })}
-        </span>
-        <strong className={cls("requestTitle")}>{request.description}</strong>
-        <span className="small muted">
-          {fill(t.sentOn, { date: formatDate(request.createdAt) })}
-        </span>
-      </Link>
-      <ol className={cls("timeline")} aria-label={t.progress}>
-        {steps.map((label, index) => (
-          <li
-            key={index}
-            data-reached={reached[index] ? "true" : undefined}
-            aria-current={index === current ? "step" : undefined}
-          >
-            <span className={cls("dot")}>
-              {reached[index] ? <Icon name="check" size={12} /> : null}
-            </span>
-            <span className={cls("stepLabel")}>{label}</span>
-          </li>
-        ))}
-      </ol>
-    </li>
+    <Row
+      href={`/app/requests/${request.id}`}
+      icon="wrench"
+      title={request.description}
+      detail={fill(t.requestFor, { category: CATEGORY_LABELS[request.category], vehicle })}
+      meta={fill(t.sentOn, { date: formatDate(request.createdAt) })}
+      trailing={<Badge tone={request.status === "accepted" ? "verified" : "caution"}>{step}</Badge>}
+    />
   );
 }
 
 function VehicleRow({ vehicle }: { vehicle: VehicleDto }) {
+  const pill =
+    vehicle.maintenance.overdue > 0 ? (
+      <Badge tone="danger">
+        {fill(copy.web.vehicles.overdue, { count: vehicle.maintenance.overdue })}
+      </Badge>
+    ) : vehicle.maintenance.dueSoon > 0 ? (
+      <Badge tone="caution">
+        {fill(copy.web.vehicles.dueSoon, { count: vehicle.maintenance.dueSoon })}
+      </Badge>
+    ) : (
+      <Badge tone="verified">{copy.web.vehicles.noneDue}</Badge>
+    );
   return (
-    <li>
-      <Link className={cls("vehicle")} href={`/app/vehicles/${vehicle.id}`}>
-        <span className={cls("vehicleIcon")}>
-          <Icon name="car" size={20} />
-        </span>
-        <span className={cls("vehicleText")}>
-          <strong>{vehicleName(vehicle)}</strong>
-          {vehicle.maintenance.overdue > 0 ? (
-            <Badge tone="danger">
-              {fill(copy.web.vehicles.overdue, { count: vehicle.maintenance.overdue })}
-            </Badge>
-          ) : vehicle.maintenance.dueSoon > 0 ? (
-            <Badge tone="caution">
-              {fill(copy.web.vehicles.dueSoon, { count: vehicle.maintenance.dueSoon })}
-            </Badge>
-          ) : (
-            <span className="small muted">{copy.web.vehicles.noneDue}</span>
-          )}
-        </span>
-        {vehicle.registration ? <span className={cls("plate")}>{vehicle.registration}</span> : null}
-      </Link>
-    </li>
+    <Row
+      href={`/app/vehicles/${vehicle.id}`}
+      icon="car"
+      tone="neutral"
+      title={vehicleName(vehicle)}
+      detail={vehicle.registration ?? VEHICLE_TYPE_LABELS[vehicle.vehicleType]}
+      trailing={pill}
+    />
   );
 }

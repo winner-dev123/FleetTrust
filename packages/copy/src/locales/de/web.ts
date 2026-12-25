@@ -78,6 +78,10 @@ export const web: WebMessages = {
       "Während der Sperrung können Sie FleetTrust nicht nutzen, aber Sie können den Grund sehen und Einspruch einlegen.",
     suspendedLink: "Sanktionen ansehen und Einspruch einlegen",
     yourAreas: "Ihre Bereiche",
+    tagline: "Vertrauen. Sicherheit. Gemeinsam.",
+    helpTitle: "Brauchen Sie Hilfe?",
+    helpLink: "So funktioniert FleetTrust",
+    breadcrumb: "Sie sind hier",
   },
 
   controls: {
