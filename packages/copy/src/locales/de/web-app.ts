@@ -35,19 +35,12 @@ export const webApp: WebAppMessages = {
     alertActive: "Ihr Notfallalarm ist aktiv",
     alertRaised: "{category} · ausgelöst {time}",
     openAlert: "Alarm öffnen",
-    quickActions: "Schnellzugriff",
-    quickRequest:
-      "Beschreiben Sie das Problem und erhalten Sie Angebote von Anbietern in der Nähe.",
-    quickFind: "Werkstätten, Abschleppdienste, Reifen und mehr in Ihrer Nähe.",
-    quickVehicles: "Servicehistorie und Wartungserinnerungen.",
-    quickVehiclesTitle: "Meine Fahrzeuge",
     emergencyTitle: "Notfall",
     emergencyBody:
       "Alarmieren Sie Ihre Vertrauenskontakte mit einem Tippen. Nie durch Ihren Tarif eingeschränkt.",
     atAGlance: "Auf einen Blick",
     openRequestsStat: "Offene Anfragen",
     quotesStat: "Zu prüfende Angebote",
-    unreadNotifications: "Ungelesene Benachrichtigungen",
     unreadConversations: "Ungelesene Unterhaltungen",
     activeRequests: "Aktive Anfragen",
     seeAll: "Alle ansehen",
@@ -57,8 +50,6 @@ export const webApp: WebAppMessages = {
     stepSent: "Gesendet",
     stepQuoted: "Angebot erhalten",
     stepAccepted: "Angenommen",
-    stepDone: "Erledigt",
-    progress: "Fortschritt",
     sentOn: "Gesendet am {date}",
     vehicles: "Ihre Fahrzeuge",
     noVehicles: "Noch keine Fahrzeuge.",
@@ -70,6 +61,14 @@ export const webApp: WebAppMessages = {
     addBusiness: "Unternehmen hinzufügen",
     providerKind: "Serviceanbieter",
     fleetKind: "Flotte",
+    maintenanceStat: "Wartung fällig",
+    maintenanceDetail: "{overdue} überfällig · {soon} bald fällig",
+    notificationsDetail: "{count} ungelesene Benachrichtigungen",
+    quotesDetail: "Zu {count} offenen Anfragen",
+    requestsDetail: "Warten auf Angebote oder in Arbeit",
+    emergencyAction: "Notfallhilfe öffnen",
+    trustNote:
+      "Anbieter zeigen, was FleetTrust geprüft hat, damit Sie mit Vertrauen wählen können.",
   },
 
   vehicles: {

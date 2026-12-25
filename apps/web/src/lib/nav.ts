@@ -1,7 +1,9 @@
 import { copy } from "@fleettrust/copy";
-import type { MyOrganization, Permission } from "@fleettrust/types";
+import type { MyOrganization, Permission, StaffRole } from "@fleettrust/types";
 
 import type { IconName } from "@/components/icon";
+
+import { adminSections } from "./admin";
 
 export interface NavItem {
   href: string;
@@ -63,13 +65,26 @@ export const PUBLIC_NAV: readonly NavItem[] = [
   },
 ];
 
+const ADMIN_ICONS: Record<string, IconName> = {
+  "/app/admin": "home",
+  "/app/admin/verification": "shield",
+  "/app/admin/billing": "file",
+  "/app/admin/moderation": "flag",
+  "/app/admin/support": "inbox",
+  "/app/admin/staff": "users",
+  "/app/admin/features": "sliders",
+  "/app/admin/taxonomy": "tools",
+  "/app/admin/audit": "clock",
+  "/app/admin/security": "check",
+};
+
 /**
  * Signed-in navigation. Items follow the person's memberships and permissions, so nobody is
  * shown a page that would only answer 403/404. The API still checks every request.
  */
 export function appNavigation(
   organizations: readonly MyOrganization[],
-  options: { isStaff: boolean },
+  options: { isStaff: boolean; adminRoles?: readonly StaffRole[] | null },
 ): NavSection[] {
   const sections: NavSection[] = [
     {
@@ -78,6 +93,7 @@ export function appNavigation(
         { href: "/app/emergency", label: copy.web.nav.emergency, emergency: true, icon: "alert" },
         { href: "/app", label: copy.web.nav.dashboard, icon: "home" },
         { href: "/app/requests", label: copy.web.nav.requests, icon: "file" },
+        { href: "/search", label: copy.web.shell.findServices, icon: "search" },
         { href: "/app/vehicles", label: copy.web.nav.vehicles, icon: "car" },
         { href: "/app/messages", label: copy.web.nav.messages, icon: "message" },
         { href: "/app/notifications", label: copy.web.nav.notifications, icon: "bell" },
@@ -126,9 +142,17 @@ export function appNavigation(
   }
 
   if (options.isStaff) {
+    // Once the staff roles are known, each console section the person may open is listed;
+    // until then (or if they can't load), one link to the console's overview.
     sections.push({
       title: copy.web.nav.staff,
-      items: [{ href: "/app/admin", label: copy.web.nav.adminConsole, icon: "sliders" }],
+      items: options.adminRoles
+        ? adminSections(options.adminRoles).map((section) => ({
+            href: section.href,
+            label: section.label,
+            icon: ADMIN_ICONS[section.href] ?? "sliders",
+          }))
+        : [{ href: "/app/admin", label: copy.web.nav.adminConsole, icon: "sliders" }],
     });
   }
   return sections;

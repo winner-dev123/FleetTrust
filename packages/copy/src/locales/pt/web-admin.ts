@@ -21,7 +21,6 @@ export const webAdmin: WebAdminMessages = {
     mfaBody:
       "As ferramentas da equipa exigem início de sessão em dois passos com uma app de autenticação.",
     mfaLink: "Configure-o ou inicie sessão com o seu código",
-    nav: "Consola de administração",
     signedInAs:
       "Sessão iniciada como {email} · {roles} · Todas as ações aqui são registadas no registo de auditoria.",
     staff: "equipa",

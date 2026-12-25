@@ -9,9 +9,8 @@ import type { ReactNode } from "react";
 
 import { ErrorNotice, Loading, Notice } from "@/components/feedback";
 import { PageHeader } from "@/components/layout";
-import { adminSections, canOpen, needsMfa, sectionFor } from "@/lib/admin";
+import { canOpen, needsMfa, sectionFor } from "@/lib/admin";
 import { AdminContext } from "@/lib/admin-context";
-import { currentHref } from "@/lib/nav";
 import { useSession } from "@/lib/session";
 import { useLoad } from "@/lib/use-load";
 
@@ -36,7 +35,6 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     );
   }
 
-  const sections = adminSections(me.data.roles);
   const section = sectionFor(pathname);
   const onSetup = pathname === "/app/admin/security";
   let content: ReactNode = children;
@@ -55,32 +53,16 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     content = <PageHeader title={t.notFoundTitle} description={t.notFoundBody} />;
   }
 
-  const active = currentHref(
-    pathname,
-    sections.map((s) => s.href),
-  );
+  // The console's sections are listed in the sidebar (see lib/nav.ts).
   return (
     <AdminContext value={me.data}>
-      <div className="stack">
-        <nav aria-label={t.nav} className="card" style={{ padding: 8 }}>
-          <ul className="cluster list-plain">
-            {sections.map((s) => (
-              <li key={s.href} style={{ marginTop: 0 }}>
-                <Link href={s.href} aria-current={s.href === active ? "page" : undefined}>
-                  {s.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <p className="small muted" style={{ margin: 0 }}>
-          {fill(t.signedInAs, {
-            email: me.data.email ?? t.staff,
-            roles: me.data.roles.map((role) => STAFF_ROLE_LABELS[role]).join(", "),
-          })}
-        </p>
-        {content}
-      </div>
+      {content}
+      <p className="small muted admin-signed-in">
+        {fill(t.signedInAs, {
+          email: me.data.email ?? t.staff,
+          roles: me.data.roles.map((role) => STAFF_ROLE_LABELS[role]).join(", "),
+        })}
+      </p>
     </AdminContext>
   );
 }

@@ -78,6 +78,10 @@ export const web: WebMessages = {
       "Durante la sospensione non puoi usare FleetTrust, ma puoi vedere il motivo e presentare ricorso contro la decisione.",
     suspendedLink: "Vedi le sanzioni e presenta ricorso",
     yourAreas: "Le tue aree",
+    tagline: "Fiducia. Sicurezza. Insieme.",
+    helpTitle: "Serve aiuto?",
+    helpLink: "Come funziona FleetTrust",
+    breadcrumb: "Ti trovi qui",
   },
 
   controls: {

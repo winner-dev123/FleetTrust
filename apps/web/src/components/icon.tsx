@@ -7,6 +7,7 @@ export type IconName =
   | "bell"
   | "briefcase"
   | "building"
+  | "calendar"
   | "car"
   | "chart"
   | "check"
@@ -23,7 +24,9 @@ export type IconName =
   | "message"
   | "monitor"
   | "moon"
+  | "next"
   | "pin"
+  | "plus"
   | "search"
   | "shield"
   | "sliders"
@@ -70,6 +73,14 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
     ),
     check: <path d="m5 12 4 4L19 6" />,
     chevron: <path d="m8 10 4 4 4-4" />,
+    next: <path d="m10 7 5 5-5 5" />,
+    plus: <path d="M12 5v14M5 12h14" />,
+    calendar: (
+      <>
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+        <path d="M3.5 10h17M8 3v4M16 3v4" />
+      </>
+    ),
     clock: (
       <>
         <circle cx="12" cy="12" r="9" />
