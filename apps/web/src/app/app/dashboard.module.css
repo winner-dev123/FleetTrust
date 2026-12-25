@@ -51,7 +51,7 @@
   gap: 8px;
   margin: 0 0 10px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-primary);
@@ -121,7 +121,7 @@
 .nextText .eyebrow {
   margin: 0 0 2px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-primary);
@@ -276,7 +276,7 @@
   grid-area: value;
   margin-top: 6px;
   font-size: 34px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
@@ -399,7 +399,7 @@ a:hover > .arrow {
 
 .requestMeta {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--color-primary);
@@ -533,7 +533,7 @@ a:hover > .arrow {
   background: linear-gradient(180deg, #ffffff, #eef0f2);
   color: #111827;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.06em;
   white-space: nowrap;
@@ -586,15 +586,15 @@ a:hover > .arrow {
 @media (prefers-color-scheme: dark) {
   :global(:root:not([data-theme="light"])) .hero {
     background:
-      radial-gradient(120% 140% at 100% 0%, rgb(42 104 221 / 30%), transparent 55%),
+      radial-gradient(120% 140% at 100% 0%, rgb(181 70 44 / 30%), transparent 55%),
       radial-gradient(90% 120% at 0% 100%, rgb(var(--deco-warm) / 14%), transparent 60%),
-      linear-gradient(160deg, #101a2e, var(--color-surface));
-    border-color: rgb(110 168 255 / 16%);
+      linear-gradient(160deg, #241c17, var(--color-surface));
+    border-color: rgb(181 70 44 / 16%);
   }
 
   :global(:root:not([data-theme="light"])) .nextStep {
-    background: linear-gradient(100deg, rgb(42 104 221 / 18%), var(--color-surface) 70%);
-    border-color: rgb(110 168 255 / 22%);
+    background: linear-gradient(100deg, rgb(181 70 44 / 18%), var(--color-surface) 70%);
+    border-color: rgb(181 70 44 / 22%);
   }
 
   :global(:root:not([data-theme="light"])) .quick:hover .quickIcon {
@@ -616,15 +616,15 @@ a:hover > .arrow {
 
 :global(:root[data-theme="dark"]) .hero {
   background:
-    radial-gradient(120% 140% at 100% 0%, rgb(42 104 221 / 30%), transparent 55%),
+    radial-gradient(120% 140% at 100% 0%, rgb(181 70 44 / 30%), transparent 55%),
     radial-gradient(90% 120% at 0% 100%, rgb(var(--deco-warm) / 14%), transparent 60%),
-    linear-gradient(160deg, #101a2e, var(--color-surface));
-  border-color: rgb(110 168 255 / 16%);
+    linear-gradient(160deg, #241c17, var(--color-surface));
+  border-color: rgb(181 70 44 / 16%);
 }
 
 :global(:root[data-theme="dark"]) .nextStep {
-  background: linear-gradient(100deg, rgb(42 104 221 / 18%), var(--color-surface) 70%);
-  border-color: rgb(110 168 255 / 22%);
+  background: linear-gradient(100deg, rgb(181 70 44 / 18%), var(--color-surface) 70%);
+  border-color: rgb(181 70 44 / 22%);
 }
 
 :global(:root[data-theme="dark"]) .quick:hover .quickIcon {

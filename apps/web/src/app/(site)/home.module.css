@@ -4,8 +4,8 @@
  */
 
 .home {
-  --home-blue-tint: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
-  --home-shadow: 0 18px 55px rgb(25 55 90 / 13%);
+  --home-accent-tint: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  --home-shadow: 0 18px 55px rgb(64 40 24 / 13%);
   overflow: hidden;
 }
 
@@ -57,21 +57,21 @@
 .eyebrow,
 .kicker {
   color: var(--color-primary);
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 12px;
 }
 
 .eyebrow {
-  /* Darker blue on the tinted pill keeps 4.5:1 (WCAG 1.4.3). */
+  /* Darker terracotta on the tinted pill keeps 4.5:1 (WCAG 1.4.3). */
   color: color-mix(in srgb, var(--color-primary) 72%, var(--color-text));
   display: inline-flex;
   align-items: center;
   gap: 8px;
   margin: 0;
   padding: 7px 11px 7px 7px;
-  background: var(--home-blue-tint);
+  background: var(--home-accent-tint);
   border-radius: 999px;
 }
 
@@ -143,7 +143,7 @@
 .searchField label {
   display: block;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--color-text-muted);
   margin: 0 0 1px 30px;
   text-transform: uppercase;
@@ -173,7 +173,7 @@
 
 /*
  * Focus inside the search panel: no box around the field. The active field gets a soft tint,
- * a blue label and a short accent line under it, and the whole panel glows (.searchPanel
+ * an accent-coloured label and a short accent line under it, and the whole panel glows (.searchPanel
  * :focus-within), so keyboard users still see where they are (WCAG 2.4.7).
  */
 .searchField {
@@ -231,7 +231,7 @@
   justify-content: center;
   gap: 9px;
   font: inherit;
-  font-weight: 800;
+  font-weight: 600;
   border-radius: 12px;
   text-decoration: none;
   cursor: pointer;
@@ -271,8 +271,8 @@
   width: 34px;
   height: 34px;
   border: 3px solid var(--color-background);
-  background: #cbe2fa;
-  color: #0c4fb1;
+  background: #f8e3d8;
+  color: #9a3a22;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -314,7 +314,7 @@
   object-fit: cover;
   object-position: 62% center;
   border-radius: 48% 48% 18% 46%;
-  box-shadow: 0 25px 70px rgb(26 72 110 / 18%);
+  box-shadow: 0 25px 70px rgb(64 40 24 / 18%);
 }
 
 .heroShape {
@@ -338,7 +338,7 @@
   border-radius: 14px;
   background: var(--color-surface);
   color: var(--color-text);
-  box-shadow: 0 12px 35px rgb(23 52 81 / 16%);
+  box-shadow: 0 12px 35px rgb(36 24 17 / 16%);
 }
 
 .floatingCard > span:last-child {
@@ -347,8 +347,8 @@
 }
 
 .floatingCard strong {
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-weight: 600;
   font-size: 13px;
 }
 
@@ -365,7 +365,7 @@
   display: grid;
   place-items: center;
   color: var(--color-primary);
-  background: var(--home-blue-tint);
+  background: var(--home-accent-tint);
 }
 
 .verifiedCard {
@@ -414,7 +414,7 @@
   gap: 8px;
   align-items: center;
   color: var(--color-primary);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 14px;
   text-decoration: none;
   border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
@@ -447,7 +447,7 @@
 .serviceCard:hover {
   transform: translateY(-5px);
   border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
-  box-shadow: 0 16px 35px rgb(23 65 105 / 10%);
+  box-shadow: 0 16px 35px rgb(64 40 24 / 10%);
 }
 
 .serviceIcon {
@@ -457,7 +457,7 @@
   place-items: center;
   border-radius: 14px;
   color: var(--color-primary);
-  background: var(--home-blue-tint);
+  background: var(--home-accent-tint);
   margin-bottom: 20px;
 }
 
@@ -487,8 +487,8 @@
 }
 
 .serviceCard strong {
-  font-family: var(--font-display);
-  font-weight: 800;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-weight: 600;
   font-size: 16px;
 }
 
@@ -545,26 +545,26 @@
   height: 500px;
   object-fit: cover;
   border-radius: 34px;
-  box-shadow: 0 26px 55px rgb(30 70 110 / 18%);
+  box-shadow: 0 26px 55px rgb(64 40 24 / 18%);
 }
 
 .experienceCard {
   position: absolute;
   right: 0;
   bottom: -16px;
-  background: #10213d;
+  background: #2b2420;
   color: #fff;
   padding: 20px 23px;
   border-radius: 18px;
   display: flex;
   flex-direction: column;
   gap: 9px;
-  box-shadow: 0 15px 40px rgb(16 33 61 / 25%);
+  box-shadow: 0 15px 40px rgb(36 24 17 / 25%);
 }
 
 .experienceCard strong {
-  font-family: var(--font-display);
-  font-weight: 800;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-weight: 600;
   font-size: 17px;
   margin-bottom: 3px;
 }
@@ -573,12 +573,12 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #dce8f7;
+  color: #eadfd5;
   font-size: 13px;
 }
 
 .experienceCard svg {
-  color: #77d898;
+  color: #9ccb93;
 }
 
 .howCopy > p {
@@ -611,13 +611,13 @@
   display: grid;
   place-items: center;
   color: var(--color-primary);
-  font-weight: 800;
-  box-shadow: 0 7px 20px rgb(30 80 130 / 8%);
+  font-weight: 600;
+  box-shadow: 0 7px 20px rgb(64 40 24 / 8%);
 }
 
 .steps strong {
-  font-family: var(--font-display);
-  font-weight: 800;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-weight: 600;
   font-size: 16px;
 }
 
@@ -633,7 +633,7 @@
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   background: #fff0e1;
-  color: #10213d;
+  color: #2b2420;
   border-radius: 30px;
   overflow: hidden;
   min-height: 440px;
@@ -647,7 +647,7 @@
 
 .roadsideCopy h2 {
   /* The band stays light in dark mode, so its heading stays dark. */
-  color: #10213d;
+  color: #2b2420;
 }
 
 .roadsideCopy {
@@ -685,7 +685,7 @@
   align-items: center;
   gap: 7px;
   color: #6a5348;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 13px;
 }
 
@@ -735,7 +735,7 @@
 .storyGrid small {
   color: var(--color-text-muted);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.09em;
 }
@@ -752,12 +752,12 @@
   gap: 7px;
   color: var(--color-primary);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   text-decoration: none;
 }
 
 .providerBanner {
-  background: #1768e5;
+  background: var(--fill-primary);
   color: #fff;
   border-radius: 28px;
   padding: 55px 60px;
@@ -807,12 +807,12 @@
   z-index: 1;
   white-space: nowrap;
   background: #fff;
-  color: #0c4fb1;
+  color: #9a3a22;
   padding: 17px 20px;
 }
 
 .bannerButton:hover {
-  background: #f4f8ff;
+  background: #fdf1ea;
 }
 
 .envNote {
@@ -1109,12 +1109,12 @@
   0% {
     box-shadow:
       0 0 0 5px #e3f5eb,
-      0 0 0 5px rgb(53 164 106 / 45%);
+      0 0 0 5px rgb(64 40 24 / 45%);
   }
   100% {
     box-shadow:
       0 0 0 5px #e3f5eb,
-      0 0 0 16px rgb(53 164 106 / 0%);
+      0 0 0 16px rgb(64 40 24 / 0%);
   }
 }
 
@@ -1167,7 +1167,7 @@
 
 .floatingCard:hover {
   transform: translateY(-4px);
-  box-shadow: 0 22px 45px rgb(23 52 81 / 22%);
+  box-shadow: 0 22px 45px rgb(36 24 17 / 22%);
 }
 
 .heroGlow {
@@ -1185,7 +1185,7 @@
   border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
   box-shadow:
     0 0 0 4px color-mix(in srgb, var(--color-primary) 12%, transparent),
-    0 24px 50px -24px rgb(23 52 81 / 35%);
+    0 24px 50px -24px rgb(36 24 17 / 35%);
 }
 
 .searchButton,
@@ -1288,7 +1288,7 @@
     min-width: 0;
     max-width: none;
     margin-top: 8px;
-    box-shadow: 0 12px 28px -18px rgb(16 33 61 / 35%);
+    box-shadow: 0 12px 28px -18px rgb(36 24 17 / 35%);
   }
 }
 
@@ -1372,7 +1372,7 @@
 .serviceGrid li {
   --ink: var(--color-primary);
   --ink-dark: var(--color-primary);
-  --tile: var(--home-blue-tint);
+  --tile: var(--home-accent-tint);
 }
 
 .serviceGrid li:nth-child(2) {
@@ -1461,12 +1461,12 @@
   mask-image: linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent);
 }
 
-/* Provider banner: a deeper blue with a workshop photo melting in from the right. */
+/* Provider banner: a deep terracotta band with a workshop photo melting in from the right. */
 .providerBanner {
   isolation: isolate;
   min-height: 250px;
-  background: linear-gradient(115deg, #0b4cba 0%, #1768e5 58%, #2a78ee 100%);
-  box-shadow: 0 30px 60px -34px rgb(11 76 186 / 70%);
+  background: linear-gradient(115deg, #8e3520 0%, #b5462c 58%, #c65a3a 100%);
+  box-shadow: 0 30px 60px -34px rgb(64 40 24 / 70%);
 }
 
 .providerBanner > div {
@@ -1483,7 +1483,7 @@
 }
 
 .bannerButton {
-  box-shadow: 0 14px 30px -14px rgb(4 24 64 / 70%);
+  box-shadow: 0 14px 30px -14px rgb(36 24 17 / 70%);
 }
 
 /* Not shown in production: a small tag instead of loose text. */
@@ -1496,7 +1496,7 @@
   border-radius: 999px;
   background: var(--color-surface);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .envNote span::before {
@@ -1614,8 +1614,8 @@
   }
 
   :global(:root:not([data-theme="light"])) .badges span {
-    background: color-mix(in srgb, #6ea8ff 22%, var(--color-surface));
-    color: #9cc4ff;
+    background: color-mix(in srgb, #f0997a 22%, var(--color-surface));
+    color: #f4b49b;
   }
 
   :global(:root:not([data-theme="light"])) .badges span:first-child {
@@ -1634,9 +1634,9 @@
   }
 
   :global(:root:not([data-theme="light"])) .providerBanner {
-    background: linear-gradient(115deg, #0a1f47 0%, #10347a 60%, #17489f 100%);
+    background: linear-gradient(115deg, #3a1a10 0%, #5c2716 60%, #7a3520 100%);
     box-shadow:
-      inset 0 0 0 1px rgb(110 168 255 / 18%),
+      inset 0 0 0 1px rgb(181 70 44 / 18%),
       0 30px 60px -34px rgb(0 0 0 / 80%);
   }
 
@@ -1656,8 +1656,8 @@
 }
 
 :global(:root[data-theme="dark"]) .badges span {
-  background: color-mix(in srgb, #6ea8ff 22%, var(--color-surface));
-  color: #9cc4ff;
+  background: color-mix(in srgb, #f0997a 22%, var(--color-surface));
+  color: #f4b49b;
 }
 
 :global(:root[data-theme="dark"]) .badges span:first-child {
@@ -1676,9 +1676,9 @@
 }
 
 :global(:root[data-theme="dark"]) .providerBanner {
-  background: linear-gradient(115deg, #0a1f47 0%, #10347a 60%, #17489f 100%);
+  background: linear-gradient(115deg, #3a1a10 0%, #5c2716 60%, #7a3520 100%);
   box-shadow:
-    inset 0 0 0 1px rgb(110 168 255 / 18%),
+    inset 0 0 0 1px rgb(181 70 44 / 18%),
     0 30px 60px -34px rgb(0 0 0 / 80%);
 }
 
@@ -1774,7 +1774,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 50%, rgb(8 18 34 / 28%));
+  background: linear-gradient(180deg, transparent 50%, rgb(36 24 17 / 28%));
   pointer-events: none;
 }
 
@@ -1789,7 +1789,7 @@
   margin-bottom: 14px;
   box-shadow:
     0 0 0 4px var(--color-surface),
-    0 8px 18px -10px rgb(11 23 38 / 45%);
+    0 8px 18px -10px rgb(36 24 17 / 45%);
 }
 
 @media (prefers-reduced-motion: reduce) {

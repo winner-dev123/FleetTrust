@@ -81,7 +81,7 @@
   color: var(--color-text-muted);
   font: inherit;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   backdrop-filter: blur(4px);
 }
@@ -101,14 +101,14 @@
 
 @media (prefers-color-scheme: dark) {
   :global(:root:not([data-theme="light"])) .story {
-    --ink: #9cc4ff;
-    --halo: rgb(10 16 25 / 85%);
+    --ink: #f4b49b;
+    --halo: rgb(36 24 17 / 85%);
   }
 }
 
 :global(:root[data-theme="dark"]) .story {
-  --ink: #9cc4ff;
-  --halo: rgb(10 16 25 / 85%);
+  --ink: #f4b49b;
+  --halo: rgb(36 24 17 / 85%);
 }
 
 /* Nothing to replay when the drawing is shown without motion. */
