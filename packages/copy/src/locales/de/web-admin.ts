@@ -21,7 +21,6 @@ export const webAdmin: WebAdminMessages = {
     mfaBody:
       "Die Mitarbeitertools erfordern eine Zwei-Schritt-Anmeldung mit einer Authenticator-App.",
     mfaLink: "Einrichten oder mit Ihrem Code anmelden",
-    nav: "Admin-Konsole",
     signedInAs:
       "Angemeldet als {email} · {roles} · Jede Aktion hier wird im Audit-Protokoll erfasst.",
     staff: "Mitarbeiter",

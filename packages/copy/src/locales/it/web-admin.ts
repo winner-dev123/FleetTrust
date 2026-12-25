@@ -21,7 +21,6 @@ export const webAdmin: WebAdminMessages = {
     mfaBody:
       "Gli strumenti dello staff richiedono l'accesso in due passaggi con un'app di autenticazione.",
     mfaLink: "Configuralo o accedi con il tuo codice",
-    nav: "Console di amministrazione",
     signedInAs:
       "Accesso effettuato come {email} · {roles} · Ogni azione qui viene registrata nel registro di audit.",
     staff: "staff",

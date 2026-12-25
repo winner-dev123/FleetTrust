@@ -22,7 +22,6 @@ export const webAdmin = {
     mfaTitle: "Two-step sign-in needed",
     mfaBody: "Staff tools need two-step sign-in with an authenticator app.",
     mfaLink: "Set it up or sign in with your code",
-    nav: "Admin console",
     signedInAs: "Signed in as {email} · {roles} · Every action here is recorded in the audit log.",
     staff: "staff",
   },
