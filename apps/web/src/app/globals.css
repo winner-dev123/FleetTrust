@@ -283,14 +283,27 @@ a {
   color: var(--color-text-muted);
 }
 
+/*
+ * Signed-in shell. Phones and tablets: the sidebar is a sticky top bar (logo and a Menu button)
+ * and the sections drop down under it. Wide screens: a full-height sidebar with the logo on top,
+ * icon links in sections and the account card at the bottom, beside the page column.
+ */
 .app-layout {
-  max-width: var(--layout-content);
-  margin: 0 auto;
+  min-height: 100vh;
 }
 
 .app-nav {
-  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
   padding: var(--space-sm) var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  backdrop-filter: blur(10px);
 }
 
 .app-nav__section {
@@ -300,36 +313,17 @@ a {
   font-weight: 600;
   color: var(--color-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
 }
 
-.app-nav .nav__list[data-open="true"],
-.app-nav .nav__list {
+.app-nav .nav__list,
+.app-nav .nav__list[data-open="true"] {
   flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 2px;
 }
 
-@media (min-width: 1024px) {
-  .app-layout {
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-  }
-
-  .app-nav {
-    border-bottom: 0;
-    border-right: 1px solid var(--color-border);
-    min-height: calc(100vh - 64px);
-  }
-
-  .app-nav .nav__toggle {
-    display: none;
-  }
-
-  .app-nav .nav__list {
-    display: flex;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (max-width: 1023px) {
   .app-nav .nav__toggle {
     display: inline-flex;
   }
@@ -340,7 +334,174 @@ a {
 
   .app-nav .nav__list[data-open="true"] {
     display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    padding: var(--space-xs) var(--space-lg) var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-e3);
   }
+
+  .app-nav__foot .account-card__who {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-layout {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+  }
+
+  .app-nav {
+    height: 100vh;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: var(--space-lg) var(--space-md);
+    overflow-y: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-primary) 3%, var(--color-background));
+    backdrop-filter: none;
+  }
+
+  .app-nav__brand {
+    padding: 0 var(--space-sm) var(--space-sm);
+  }
+
+  .app-nav > nav {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .app-nav .nav__toggle {
+    display: none;
+  }
+
+  .app-nav .nav__list,
+  .app-nav .nav__list[data-open="true"] {
+    display: flex;
+    flex: 1;
+  }
+
+  .app-nav__foot {
+    margin-top: auto;
+  }
+}
+
+.nav__footer {
+  margin-top: auto;
+  padding-top: var(--space-lg);
+}
+
+.app-main {
+  min-width: 0;
+}
+
+/* Quick links above every signed-in page: find services and notifications. */
+.app-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  max-width: var(--layout-content);
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg) 0;
+}
+
+.app-topbar__icon {
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.app-topbar__icon:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-border));
+  color: var(--color-primary);
+}
+
+/* Account card at the foot of the sidebar: avatar, name (opens account settings), sign out. */
+.account-card {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.account-card__who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  min-height: var(--touch);
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.account-card__who:hover {
+  background: var(--color-surface-sunken);
+}
+
+.account-card__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.account-card__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-card__sign-out {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 40px;
+  padding: 0 var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.account-card__sign-out:hover {
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
 }
 
 /* --- Buttons ---------------------------------------------------------------------------- */
@@ -1104,7 +1265,7 @@ fieldset.field {
   margin: 12px 0 14px;
   font-size: clamp(38px, 4.5vw, 56px);
   line-height: 1.05;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
 }
 
 .page-hero__intro {
@@ -1153,7 +1314,7 @@ fieldset.field {
   margin: 14px 0 22px;
   font-size: clamp(40px, 5vw, 64px);
   line-height: 1.05;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
 }
 
 .danger-notice {
@@ -1333,7 +1494,7 @@ fieldset.field {
   margin: 8px 0 0;
   font-size: 38px;
   line-height: 1.1;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
 }
 
 .auth-page__icon {
@@ -1469,7 +1630,7 @@ fieldset.field {
   margin: 14px 0 18px;
   font-size: clamp(40px, 5.2vw, 64px);
   line-height: 1.05;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
 }
 
 .feature-hero__intro {
@@ -1510,7 +1671,7 @@ fieldset.field {
   margin: 10px 0 0;
   font-size: clamp(30px, 4vw, 44px);
   line-height: 1.15;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .feature-grid {
@@ -1760,7 +1921,7 @@ fieldset.field {
   margin: 8px 0 4px;
   font-size: clamp(30px, 4vw, 40px);
   line-height: 1.1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .profile-header__meta {
@@ -1870,7 +2031,7 @@ fieldset.field {
   margin: 14px 0 18px;
   font-size: clamp(36px, 5vw, 56px);
   line-height: 1.08;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
 }
 
 .article-page__summary {
@@ -1923,7 +2084,7 @@ fieldset.field {
 .detail-page h1 {
   font-size: clamp(32px, 4.4vw, 48px);
   line-height: 1.1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 /* 404. */
@@ -1948,7 +2109,7 @@ fieldset.field {
   margin: 14px 0 16px;
   font-size: clamp(36px, 5vw, 60px);
   line-height: 1.05;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
 }
 
 .not-found__body {
@@ -2523,47 +2684,44 @@ body {
 
 /* --- Signed-in area -------------------------------------------------------------------- */
 
-@media (min-width: 1024px) {
-  .app-nav {
-    padding-top: var(--space-lg);
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--color-primary) 4%, var(--color-background)),
-      var(--color-background) 60%
-    );
-  }
-}
-
 .app-nav .nav__link {
-  position: relative;
-  font-weight: 600;
+  gap: 12px;
+  min-height: 42px;
+  font-size: 15px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--color-text) 88%, var(--color-text-muted));
   transition:
     background-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.25s var(--ease-out);
+    color 0.2s ease;
+}
+
+.app-nav .nav__link svg {
+  flex: none;
+  color: var(--color-text-muted);
+  transition: color 0.2s ease;
 }
 
 .app-nav .nav__link:hover {
-  transform: translateX(3px);
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
 }
 
 .app-nav .nav__link[aria-current="page"] {
   background: color-mix(in srgb, var(--color-primary) 11%, var(--color-surface));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 16%, transparent);
+  color: color-mix(in srgb, var(--color-primary) 78%, var(--color-text));
+  font-weight: 600;
 }
 
-.app-nav .nav__link[aria-current="page"]::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 10px;
-  bottom: 10px;
-  width: 3px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, var(--color-primary), var(--color-accent));
+.app-nav .nav__link[aria-current="page"] svg,
+.app-nav .nav__link--danger,
+.app-nav .nav__link--danger svg {
+  color: inherit;
 }
 
-.app-layout > main {
+.app-nav .nav__link--danger {
+  color: var(--color-danger);
+}
+
+.app-main > main {
   padding-block: var(--space-xl) var(--space-xxl);
 }
 
@@ -2574,23 +2732,23 @@ body {
 
 .page-header h1 {
   font-size: clamp(30px, 3.4vw, 40px);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
-.app-layout > main > *,
-.app-layout > main > .page-header ~ * {
+.app-main > main > *,
+.app-main > main > .page-header ~ * {
   animation: ft-rise 0.7s var(--ease-out) backwards;
 }
 
-.app-layout > main > :nth-child(2) {
+.app-main > main > :nth-child(2) {
   animation-delay: 0.06s;
 }
 
-.app-layout > main > :nth-child(3) {
+.app-main > main > :nth-child(3) {
   animation-delay: 0.12s;
 }
 
-.app-layout > main > :nth-child(n + 4) {
+.app-main > main > :nth-child(n + 4) {
   animation-delay: 0.18s;
 }
 
@@ -5140,15 +5298,7 @@ a.btn.btn--ghost:is(:link, :visited) {
   }
 }
 
-/*
- * Light mode: a faint pattern of automotive line icons (car, wrench, tyre, fuel, tow truck, pin,
- * shield) behind the page, so plain areas don't feel empty. Decorative only; text sits on
- * surfaces or on areas where the icons are under 8 % opacity.
- */
-:root {
-  --pattern-auto: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27280%27 height=%27280%27 fill=%27none%27 stroke=%27%23b5462c%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 opacity=%270.075%27%3E%3Cg transform=%27translate(22 26) rotate(-8 12 12) scale(1.5)%27%3E%3Cpath d=%27m5 11 1.7-4.2A2 2 0 0 1 8.6 5h6.8a2 2 0 0 1 1.9 1.4L19 11%27/%3E%3Cpath d=%27M3 14a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4H3Z%27/%3E%3Cpath d=%27M5 18v2M19 18v2M7 15h.01M17 15h.01%27/%3E%3C/g%3E%3Cg transform=%27translate(150 18) rotate(12 12 12) scale(1.25)%27%3E%3Cpath d=%27M14.7 6.3a4 4 0 0 0-5-5l2.5 2.5-2.8 2.8-2.5-2.5a4 4 0 0 0 5 5l7 7a2.1 2.1 0 1 1-3 3l-7-7%27/%3E%3C/g%3E%3Cg transform=%27translate(228 92) rotate(0 12 12) scale(1.2)%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%274%27/%3E%3Cpath d=%27M12 3v5M12 16v5M3 12h5M16 12h5%27/%3E%3C/g%3E%3Cg transform=%27translate(88 112) rotate(-6 12 12) scale(1.2)%27%3E%3Cpath d=%27M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16%27/%3E%3Cpath d=%27M3 21h14M5 9h10M17 7l2 2v8a2 2 0 0 0 2 2V8l-2-2%27/%3E%3C/g%3E%3Cg transform=%27translate(176 176) rotate(6 12 12) scale(1.45)%27%3E%3Cpath d=%27M4 17h12V8H4Z%27/%3E%3Cpath d=%27m16 10 4 3v4h-4M7 8V5h5v3%27/%3E%3Ccircle cx=%277%27 cy=%2719%27 r=%272%27/%3E%3Ccircle cx=%2717%27 cy=%2719%27 r=%272%27/%3E%3C/g%3E%3Cg transform=%27translate(30 200) rotate(10 12 12) scale(1.2)%27%3E%3Cpath d=%27M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z%27/%3E%3Ccircle cx=%2712%27 cy=%2710%27 r=%272.5%27/%3E%3C/g%3E%3Cg transform=%27translate(242 236) rotate(-10 12 12) scale(1.1)%27%3E%3Cpath d=%27M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z%27/%3E%3Cpath d=%27m9 12 2 2 4-4%27/%3E%3C/g%3E%3C/svg%3E");
-}
-
+/* Light mode: a soft warm glow in the top corner; the canvas stays plain cream. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) body {
     background:
@@ -5157,7 +5307,6 @@ a.btn.btn--ghost:is(:link, :visited) {
         color-mix(in srgb, var(--color-primary) 6%, transparent),
         transparent 70%
       ),
-      var(--pattern-auto) 0 0 / 280px 280px repeat,
       var(--color-background);
   }
 }
@@ -5169,7 +5318,6 @@ a.btn.btn--ghost:is(:link, :visited) {
       color-mix(in srgb, var(--color-primary) 6%, transparent),
       transparent 70%
     ),
-    var(--pattern-auto) 0 0 / 280px 280px repeat,
     var(--color-background);
 }
 

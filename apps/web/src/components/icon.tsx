@@ -1,17 +1,24 @@
 import type { ReactNode } from "react";
 
-/** Line icons from the FleetTrust Figma Make design (24 px grid, 1.8 px stroke). Decorative. */
+/** Line icons (24 px grid, 1.8 px stroke). Decorative. */
 export type IconName =
   | "alert"
   | "arrow"
   | "bell"
+  | "briefcase"
   | "building"
   | "car"
+  | "chart"
   | "check"
   | "chevron"
   | "clock"
+  | "file"
+  | "flag"
   | "fuel"
   | "globe"
+  | "home"
+  | "inbox"
+  | "logout"
   | "menu"
   | "message"
   | "monitor"
@@ -25,6 +32,7 @@ export type IconName =
   | "tow"
   | "tyre"
   | "user"
+  | "users"
   | "wrench";
 
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
@@ -149,6 +157,44 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
       <>
         <circle cx="12" cy="8" r="4" />
         <path d="M4 21a8 8 0 0 1 16 0" />
+      </>
+    ),
+    briefcase: (
+      <>
+        <rect x="3" y="7" width="18" height="13" rx="2" />
+        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
+      </>
+    ),
+    chart: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+    file: (
+      <>
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+        <path d="M14 3v5h5M9 13h6M9 17h4" />
+      </>
+    ),
+    flag: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
+    home: (
+      <>
+        <path d="m3 11 9-7 9 7" />
+        <path d="M5 10v10h14V10M10 20v-6h4v6" />
+      </>
+    ),
+    inbox: (
+      <>
+        <path d="M3 13h5l1.5 3h5L16 13h5" />
+        <path d="M5.5 5h13L21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6Z" />
+      </>
+    ),
+    logout: (
+      <>
+        <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
+        <path d="M10 16l-4-4 4-4M6 12h10" />
+      </>
+    ),
+    users: (
+      <>
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6" />
       </>
     ),
     wrench: (

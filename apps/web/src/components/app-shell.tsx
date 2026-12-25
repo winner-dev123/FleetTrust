@@ -18,32 +18,61 @@ import { SiteNotice } from "./site-notice";
 import { NavMenu } from "./nav-menu";
 import { Brand } from "./site-chrome";
 import { DisplaySettings } from "./display-settings";
+import { Icon } from "./icon";
 
 /** Pages a suspended member can still use (the API marks them @AllowSuspended). */
 const SUSPENDED_ALLOWED = "/app/appeals";
 
-function TopBar() {
-  const { signOut, status } = useSession();
+/** Initials for the account avatar: from the first two words of the name, or the email's start. */
+function initials(label: string): string {
+  const words = label
+    .replace(/@.*/, "")
+    .split(/[\s._-]+/)
+    .filter(Boolean);
+  const first = words[0] ?? "?";
+  const second = words[1];
+  return (second ? first.charAt(0) + second.charAt(0) : first.slice(0, 2)).toUpperCase();
+}
+
+/** Bottom of the sidebar: who is signed in (opens account settings) and the sign-out button. */
+function AccountCard() {
+  const { signOut } = useSession();
+  const account = useAccountState();
+  const name =
+    account.status === "ready"
+      ? (account.me.displayName ?? account.me.email ?? copy.web.nav.account)
+      : copy.web.nav.account;
   return (
-    <>
-      <header className="site-header">
-        <div className="site-header__inner">
-          <Brand />
-          {/* Same slot as the public header: a second row on phones, so the logo is never squeezed. */}
-          <div className="site-header__account">
-            <Link className="nav__link" href="/search">
-              {copy.web.shell.findServices}
-            </Link>
-            {status === "signed-in" ? (
-              <button type="button" className="btn btn--ghost" onClick={() => void signOut()}>
-                {copy.web.shell.signOut}
-              </button>
-            ) : null}
-          </div>
-        </div>
-      </header>
-      <DisplaySettings />
-    </>
+    <div className="account-card">
+      <Link className="account-card__who" href="/app/account">
+        <span className="account-card__avatar" aria-hidden="true">
+          {initials(name)}
+        </span>
+        <span className="account-card__name">{name}</span>
+      </Link>
+      <button type="button" className="account-card__sign-out" onClick={() => void signOut()}>
+        <Icon name="logout" size={18} />
+        {copy.web.shell.signOut}
+      </button>
+    </div>
+  );
+}
+
+/** Above the page content: quick links that every signed-in page shares. */
+function AppTopBar() {
+  return (
+    <div className="app-topbar">
+      <Link className="pill-link" href="/search">
+        <Icon name="search" size={18} /> {copy.web.shell.findServices}
+      </Link>
+      <Link
+        className="app-topbar__icon"
+        href="/app/notifications"
+        aria-label={copy.web.nav.notifications}
+      >
+        <Icon name="bell" size={20} />
+      </Link>
+    </div>
   );
 }
 
@@ -69,7 +98,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [session.status, router]);
 
   let body: ReactNode;
-  let nav: ReactNode = null;
+  let nav: ReactNode =
+    session.status === "signed-in" && account.status === "error" ? (
+      <div className="app-nav__foot">
+        <AccountCard />
+      </div>
+    ) : null;
   if (session.status !== "signed-in" || account.status === "loading") {
     body = <Loading label={copy.web.shell.loadingAccount} />;
   } else if (account.status === "error") {
@@ -91,25 +125,34 @@ export function AppShell({ children }: { children: ReactNode }) {
   } else {
     body = <ConsentGate>{children}</ConsentGate>;
     nav = (
-      <aside className="app-nav">
-        <NavMenu
-          label={copy.web.shell.yourAreas}
-          sections={appNavigation(account.organizations, { isStaff: account.isStaff })}
-        />
-      </aside>
+      <NavMenu
+        label={copy.web.shell.yourAreas}
+        sections={appNavigation(account.organizations, { isStaff: account.isStaff })}
+        footer={<AccountCard />}
+      />
     );
   }
 
+  // Wide screens: a full-height sidebar (logo, sections, account card) beside the page. Phones and
+  // tablets: the same sidebar is a top bar with the logo and a Menu button.
   return (
     <>
-      <TopBar />
-      <SiteNotice />
       <div className="app-layout">
-        {nav}
-        <main id="main" tabIndex={-1} className="container stack stack--lg">
-          <ViewTransition>{body}</ViewTransition>
-        </main>
+        <aside className="app-nav">
+          <div className="app-nav__brand">
+            <Brand href="/app" />
+          </div>
+          {nav}
+        </aside>
+        <div className="app-main">
+          <AppTopBar />
+          <SiteNotice />
+          <main id="main" tabIndex={-1} className="container stack stack--lg">
+            <ViewTransition>{body}</ViewTransition>
+          </main>
+        </div>
       </div>
+      <DisplaySettings />
     </>
   );
 }
