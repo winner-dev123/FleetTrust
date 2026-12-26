@@ -28,6 +28,9 @@ import {
   groupSchema,
   placeSuggestionsSchema,
   serviceSuggestionsSchema,
+  friendRequestSchema,
+  friendSchema,
+  type FriendRequestDto,
   inboxSchema,
   myArticleSchema,
   incidentSchema,
@@ -309,6 +312,9 @@ interface UserState {
   displayName: string | null;
   createdAt: string;
   organizations: MyOrganization[];
+  /** Incoming friend requests ("social-…" accounts start with one, and three unread messages). */
+  friendRequests: FriendRequestDto[];
+  unreadMessages: number;
   /** Community articles; publishing holds them for a moderator, as for a new account. */
   articles: MyArticle[];
   profiles: Map<string, ProviderProfileDto>;
@@ -344,6 +350,22 @@ function userFor(req: IncomingMessage): UserState | null {
     displayName: null,
     createdAt: "2026-01-15T08:00:00.000Z",
     organizations: [],
+    friendRequests: (claims.data.email ?? "").startsWith("social-")
+      ? [
+          {
+            id: newId(),
+            direction: "incoming",
+            person: {
+              userId: "0190a000-0000-7000-8000-00000000e004",
+              displayName: "Robin Courier",
+              relationship: "request_received",
+            },
+            createdAt: NOW,
+            expiresAt: "2027-01-25T10:00:00.000Z",
+          },
+        ]
+      : [],
+    unreadMessages: (claims.data.email ?? "").startsWith("social-") ? 3 : 0,
     articles: [],
     profiles: new Map(),
     offerings: new Map(),
@@ -1085,9 +1107,14 @@ route("GET", "/v1/me/power-user", true, () => {
 });
 route("GET", "/v1/me/sanctions", true, () => ({ schema: z.array(sanctionSchema), body: [] }));
 route("GET", "/v1/me/appeals", true, () => ({ schema: z.array(moderationAppealSchema), body: [] }));
-route("GET", "/v1/me/inbox", true, () => ({
+route("GET", "/v1/me/inbox", true, ({ user }) => ({
   schema: inboxSchema,
-  body: { notifications: [], unreadNotifications: 0, unreadConversations: 0, unreadMessages: 0 },
+  body: {
+    notifications: [],
+    unreadNotifications: 0,
+    unreadConversations: user && user.unreadMessages > 0 ? 1 : 0,
+    unreadMessages: user?.unreadMessages ?? 0,
+  },
 }));
 route("GET", "/v1/conversations", true, () => ({ schema: z.array(conversationSchema), body: [] }));
 route("GET", "/v1/me/articles", true, ({ user }) => ({
@@ -1129,7 +1156,22 @@ route("POST", "/v1/me/articles/:id/publish", true, ({ user, params }) => {
 });
 route("GET", "/v1/me/groups", true, () => ({ schema: z.array(groupSchema), body: [] }));
 route("GET", "/v1/me/friends", true, () => ({ schema: z.array(z.unknown()), body: [] }));
-route("GET", "/v1/me/friend-requests", true, () => ({ schema: z.array(z.unknown()), body: [] }));
+route("GET", "/v1/me/friend-requests", true, ({ user, query }) => ({
+  schema: z.array(friendRequestSchema),
+  body: query.get("direction") === "outgoing" ? [] : (user?.friendRequests ?? []),
+}));
+route("POST", "/v1/me/friend-requests/:id/accept", true, ({ user, params }) => {
+  const request = user?.friendRequests.find((r) => r.id === params[0]);
+  if (!user || !request) return notFound;
+  user.friendRequests = user.friendRequests.filter((r) => r !== request);
+  return { schema: friendSchema, body: { ...request.person, relationship: "friends", since: NOW } };
+});
+route("POST", "/v1/me/friend-requests/:id/decline", true, ({ user, params }) => {
+  const request = user?.friendRequests.find((r) => r.id === params[0]);
+  if (!user || !request) return notFound;
+  user.friendRequests = user.friendRequests.filter((r) => r !== request);
+  return { status: 204 };
+});
 route("GET", "/v1/people", true, () => ({
   schema: z.array(personSchema),
   body: [
