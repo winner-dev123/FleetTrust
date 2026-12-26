@@ -1,0 +1,212 @@
+/* Vehicle cards, after the "Our Fleet" mockup: a count with a search box and filter above a
+   three-column grid; each card has a car tile (we keep no photos) with the maintenance pill, the
+   name, and odometer and maintenance in a split footer. */
+
+.wrap {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.count {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.controls {
+  display: flex;
+  flex: 1 1 420px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.search {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 420px;
+}
+
+.search input {
+  min-height: 44px;
+  padding-right: 44px;
+  border-color: var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-e1);
+}
+
+.search svg {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.filter {
+  flex: 0 1 200px;
+  min-width: 0;
+}
+
+.filter select {
+  min-height: 44px;
+  border-color: var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-e1);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li {
+  min-width: 0;
+  margin: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+  box-shadow: var(--shadow-e2);
+  transform: translateY(-2px);
+}
+
+.media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 150px;
+  background:
+    radial-gradient(
+      ellipse 60% 18% at 50% 82%,
+      color-mix(in srgb, var(--color-text) 10%, transparent),
+      transparent
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-primary) 5%, var(--color-surface-sunken)),
+      var(--color-surface-sunken)
+    );
+  color: color-mix(in srgb, var(--color-text) 70%, var(--color-surface-sunken));
+}
+
+.pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.pill :global(.badge) {
+  padding: 5px 12px;
+  font-size: 13px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.body {
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px 14px;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.detail svg {
+  flex: none;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+}
+
+.facts p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 16px 16px 20px;
+  color: var(--color-text-muted);
+}
+
+.facts p + p {
+  border-left: 1px solid var(--color-border);
+}
+
+.facts p svg {
+  flex: none;
+}
+
+.facts p > span {
+  display: grid;
+  min-width: 0;
+}
+
+.factLabel {
+  font-size: 13px;
+}
+
+.factValue {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.ok {
+  color: var(--color-verified);
+}
+
+.due {
+  color: var(--color-caution);
+}

@@ -11,13 +11,36 @@ import { useLoad } from "@/lib/use-load";
 
 import { Button } from "./button";
 import { ConfirmAction } from "./confirm-action";
-import { Checkbox } from "./field";
 import { ErrorNotice, Loading, Notice } from "./feedback";
-import { Card } from "./layout";
+import { Icon } from "./icon";
+import styles from "./privacy-panel.module.css";
+
+const t = copy.web.privacy;
+
+const cls = (name: string): string => styles[name] ?? "";
+
+/** A download tray, for the data export. */
+function Download() {
+  return (
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height={24}
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.8"
+      viewBox="0 0 24 24"
+      width={24}
+    >
+      <path d="M12 4v11M7 10l5 5 5-5M4 19h16" />
+    </svg>
+  );
+}
 
 /**
- * Privacy rights in the account page (Prompt 27): optional consents, a copy of your data,
- * and deleting the account.
+ * Privacy rights in the account page (Prompt 27): optional consents as switches, a copy of your
+ * data, and deleting the account.
  */
 export function PrivacyPanel() {
   const { api, signOut } = useSession();
@@ -35,7 +58,7 @@ export function PrivacyPanel() {
           granted,
         }),
       );
-      setMessage({ ok: true, text: "Saved." });
+      setMessage({ ok: true, text: copy.web.app.account.saved });
     } catch (failure) {
       setMessage({ ok: false, text: errorMessage(failure) });
     }
@@ -54,7 +77,7 @@ export function PrivacyPanel() {
       link.download = "fleettrust-data.json";
       link.click();
       URL.revokeObjectURL(url);
-      setMessage({ ok: true, text: copy.web.privacy.downloading });
+      setMessage({ ok: true, text: t.downloading });
     } catch (failure) {
       setMessage({ ok: false, text: errorMessage(failure) });
     } finally {
@@ -62,56 +85,100 @@ export function PrivacyPanel() {
     }
   }
 
+  const optional = consents.status === "ready" ? consents.data.filter((c) => !c.required) : [];
+
   return (
-    <Card title={copy.web.privacy.title}>
+    <section className={cls("panel")} aria-labelledby="privacy-title">
+      <div className={cls("head")}>
+        <span className={cls("disc")} aria-hidden="true">
+          <Icon name="shield" size={24} />
+        </span>
+        <h2 id="privacy-title">{t.title}</h2>
+      </div>
+
       {message ? (
         <Notice tone={message.ok ? "success" : "danger"} live="polite">
           <p>{message.text}</p>
         </Notice>
       ) : null}
-      <h3>{copy.web.privacy.choicesTitle}</h3>
-      {consents.status === "loading" ? <Loading /> : null}
-      {consents.status === "error" ? (
-        <ErrorNotice error={consents.error} onRetry={consents.reload} />
-      ) : null}
-      {consents.status === "ready"
-        ? consents.data
-            .filter((c) => !c.required)
-            .map((choice) => (
-              <Checkbox
-                key={choice.purpose}
-                label={CONSENT_LABELS[choice.purpose]}
-                hint={
-                  choice.recordedAt
-                    ? fill(copy.web.privacy.lastChanged, {
-                        time: formatDateTime(choice.recordedAt),
-                      })
-                    : copy.web.privacy.offByDefault
-                }
-                checked={choice.granted === true}
-                onChange={(event) => void setChoice(choice, event.target.checked)}
-              />
-            ))
-        : null}
-      <h3>{copy.web.privacy.copyTitle}</h3>
-      <p className="small">{copy.web.privacy.copyBody}</p>
-      <div>
-        <Button variant="secondary" busy={busy} onClick={() => void download()}>
-          {copy.web.privacy.download}
-        </Button>
+
+      <div className={cls("choices")}>
+        <h3>{t.choicesTitle}</h3>
+        {consents.status === "loading" ? <Loading /> : null}
+        {consents.status === "error" ? (
+          <ErrorNotice error={consents.error} onRetry={consents.reload} />
+        ) : null}
+        {optional.length > 0 ? (
+          <ul className={cls("switches")}>
+            {optional.map((choice) => {
+              const id = `consent-${choice.purpose}`;
+              const on = choice.granted === true;
+              return (
+                <li key={choice.purpose}>
+                  <span className={cls("switchText")}>
+                    <label htmlFor={id}>{CONSENT_LABELS[choice.purpose]}</label>
+                    <span id={`${id}-hint`}>
+                      {choice.recordedAt
+                        ? fill(t.lastChanged, { time: formatDateTime(choice.recordedAt) })
+                        : t.offByDefault}
+                    </span>
+                  </span>
+                  <span className={cls("switch")}>
+                    <input
+                      id={id}
+                      type="checkbox"
+                      role="switch"
+                      checked={on}
+                      aria-describedby={`${id}-hint`}
+                      onChange={(event) => void setChoice(choice, event.target.checked)}
+                    />
+                    <span className={cls("state")} aria-hidden="true">
+                      {on ? t.on : t.off}
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
       </div>
-      <h3>{copy.web.privacy.deleteTitle}</h3>
-      <p className="small">{copy.web.privacy.deleteBody}</p>
-      <ConfirmAction
-        label={copy.web.privacy.deleteButton}
-        phrase={copy.web.privacy.deletePhrase}
-        consequence={copy.web.privacy.deleteConsequence}
-        onConfirm={async () => {
-          await api.deleteAccount("account.delete");
-          leaveSignedInAreaTo("/");
-          await signOut();
-        }}
-      />
-    </Card>
+
+      <div className={cls("pair")}>
+        <div className={cls("box")}>
+          <span className={cls("boxIcon")} aria-hidden="true">
+            <Download />
+          </span>
+          <div className={cls("boxBody")}>
+            <h3>{t.copyTitle}</h3>
+            <p>{t.copyBody}</p>
+            <div>
+              <Button variant="secondary" busy={busy} onClick={() => void download()}>
+                <Download />
+                {t.download}
+              </Button>
+            </div>
+          </div>
+        </div>
+        <div className={cls("box")}>
+          <span className={cls("boxIcon")} aria-hidden="true">
+            <Icon name="user" size={24} />
+          </span>
+          <div className={cls("boxBody")}>
+            <h3>{t.deleteTitle}</h3>
+            <p>{t.deleteBody}</p>
+            <ConfirmAction
+              label={t.deleteButton}
+              phrase={t.deletePhrase}
+              consequence={t.deleteConsequence}
+              onConfirm={async () => {
+                await api.deleteAccount("account.delete");
+                leaveSignedInAreaTo("/");
+                await signOut();
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

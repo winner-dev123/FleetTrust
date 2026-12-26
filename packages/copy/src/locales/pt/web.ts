@@ -193,6 +193,8 @@ export const web: WebMessages = {
     deletePhrase: "ELIMINAR",
     deleteConsequence:
       "A sua conta FleetTrust e os seus dados pessoais são apagados e a sessão é terminada.",
+    on: "Ativado",
+    off: "Desativado",
   },
 
   map: {
@@ -719,5 +721,22 @@ export const web: WebMessages = {
     dueSoon: "{count} para breve",
     noneDue: "Sem manutenção pendente",
     driver: "Condutor: {name}",
+    search: "Pesquisar veículos",
+    filterLabel: "Manutenção",
+    filterAll: "Todos os veículos",
+    filterOverdue: "Manutenção em atraso",
+    filterDueSoon: "Manutenção para breve",
+    count: {
+      one: "{count} veículo",
+      other: "{count} veículos",
+    },
+    noMatch: "Nenhum veículo corresponde.",
+    odometer: "Conta-quilómetros",
+    odometerKm: "{km} km",
+    notRecorded: "Não registado",
+    maintenance: "Manutenção",
+    vin: "VIN",
+    odometerField: "Conta-quilómetros (km)",
+    odometerInvalid: "Introduza o conta-quilómetros em quilómetros inteiros (0 a 5 000 000).",
   },
 };

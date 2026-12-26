@@ -194,6 +194,8 @@ export const web: WebMessages = {
     deletePhrase: "ELIMINA",
     deleteConsequence:
       "Il tuo account FleetTrust e i tuoi dati personali vengono cancellati e vieni disconnesso.",
+    on: "Attivo",
+    off: "Disattivo",
   },
 
   map: {
@@ -718,5 +720,22 @@ export const web: WebMessages = {
     dueSoon: "{count} in scadenza",
     noneDue: "Nessuna manutenzione in scadenza",
     driver: "Conducente: {name}",
+    search: "Cerca veicoli",
+    filterLabel: "Manutenzione",
+    filterAll: "Tutti i veicoli",
+    filterOverdue: "Manutenzione scaduta",
+    filterDueSoon: "Manutenzione in scadenza",
+    count: {
+      one: "{count} veicolo",
+      other: "{count} veicoli",
+    },
+    noMatch: "Nessun veicolo corrisponde.",
+    odometer: "Contachilometri",
+    odometerKm: "{km} km",
+    notRecorded: "Non registrato",
+    maintenance: "Manutenzione",
+    vin: "Numero di telaio",
+    odometerField: "Contachilometri (km)",
+    odometerInvalid: "Inserisci il contachilometri in chilometri interi (da 0 a 5.000.000).",
   },
 };

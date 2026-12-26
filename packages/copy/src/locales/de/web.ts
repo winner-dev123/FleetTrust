@@ -195,6 +195,8 @@ export const web: WebMessages = {
     deletePhrase: "LÖSCHEN",
     deleteConsequence:
       "Ihr FleetTrust-Konto und Ihre personenbezogenen Daten werden gelöscht und Sie werden abgemeldet.",
+    on: "An",
+    off: "Aus",
   },
 
   map: {
@@ -734,5 +736,22 @@ export const web: WebMessages = {
     dueSoon: "{count} bald fällig",
     noneDue: "Keine Wartung fällig",
     driver: "Fahrer: {name}",
+    search: "Fahrzeuge durchsuchen",
+    filterLabel: "Wartung",
+    filterAll: "Alle Fahrzeuge",
+    filterOverdue: "Wartung überfällig",
+    filterDueSoon: "Wartung bald fällig",
+    count: {
+      one: "{count} Fahrzeug",
+      other: "{count} Fahrzeuge",
+    },
+    noMatch: "Keine passenden Fahrzeuge.",
+    odometer: "Kilometerstand",
+    odometerKm: "{km} km",
+    notRecorded: "Nicht erfasst",
+    maintenance: "Wartung",
+    vin: "FIN",
+    odometerField: "Kilometerstand (km)",
+    odometerInvalid: "Geben Sie den Kilometerstand in ganzen Kilometern ein (0 bis 5.000.000).",
   },
 };

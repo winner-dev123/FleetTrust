@@ -85,6 +85,12 @@ export const webApp: WebAppMessages = {
     emptyBody:
       "Schreiben Sie einem Anbieter aus einer Ihrer Anfragen oder einem Freund aus der Community.",
     unread: "{count} ungelesen",
+    show: "Anzeigen",
+    all: "Alle",
+    unreadOnly: "Ungelesen",
+    search: "Unterhaltungen durchsuchen",
+    noMatch: "Keine passenden Unterhaltungen.",
+    muted: "Stummgeschaltet",
   },
 
   requests: {
@@ -96,10 +102,16 @@ export const webApp: WebAppMessages = {
     emptyBody:
       "Beschreiben Sie, was Sie brauchen, und Anbieter in der Nähe können Ihnen Angebote senden.",
     requestQuote: "Angebot anfragen",
-    summary: {
-      one: "{count} aktives Angebot · gesendet am {date}",
-      other: "{count} aktive Angebote · gesendet am {date}",
+    count: {
+      one: "{count} Anfrage",
+      other: "{count} Anfragen",
     },
+    filterLabel: "Anzeigen",
+    filterAll: "Alle Anfragen",
+    noMatch: "Keine Anfragen mit diesem Status.",
+    sentOn: "Gesendet am {date}",
+    quotes: "Angebote",
+    received: "erhalten",
   },
 
   notifications: {
@@ -109,6 +121,11 @@ export const webApp: WebAppMessages = {
     newMark: "Neu",
     open: "Öffnen",
     markRead: "Als gelesen markieren",
+    description: "Angebote, Erinnerungen, Nachrichten und Neuigkeiten zu Ihrem Konto.",
+    show: "Anzeigen",
+    all: "Alle",
+    unread: "Ungelesen ({count})",
+    caughtUp: "Sie sind auf dem neuesten Stand.",
   },
 
   account: {
@@ -143,6 +160,12 @@ export const webApp: WebAppMessages = {
     notYet: "Noch nicht",
     claim: "Power User beantragen",
     claimHint: "Sie können ihn beantragen, sobald alle Regeln erfüllt sind.",
+    sections: "Kontobereiche",
+    email: "E-Mail-Adresse",
+    timeZone: "Zeitzone",
+    memberSince: "Mitglied seit",
+    sessionsBody:
+      "Melden Sie sich auf diesem Gerät ab oder auf allen Geräten, auf denen Sie angemeldet sind.",
   },
 
   appeals: {
@@ -241,6 +264,8 @@ export const webApp: WebAppMessages = {
     message: "Nachricht",
     send: "Senden",
     cannotSend: "Sie können in dieser Unterhaltung keine Nachrichten senden.",
+    back: "Zurück zu den Nachrichten",
+    placeholder: "Nachricht schreiben…",
   },
 
   onboarding: {
@@ -281,30 +306,35 @@ export const webApp: WebAppMessages = {
     statusDueSoon: "Bald fällig",
     statusOverdue: "Überfällig",
     statusUnknown: "Nicht genug Daten",
-    details: "Details",
     type: "Typ",
     makeModel: "Marke und Modell",
-    year: "Baujahr",
     registration: "Kennzeichen",
     odometer: "Kilometerstand",
-    odometerValue: "{km} km ({date})",
     driver: "Fahrer",
     maintenance: "Wartung",
     noReminders: "Keine Erinnerungen eingerichtet",
     schedule: "Wartungsplan",
     item: "Position",
     nextDue: "Nächste Fälligkeit",
-    status: "Status",
     km: "{km} km",
     or: "oder",
     history: "Servicehistorie",
     noHistory: "Noch keine Serviceeinträge.",
     cost: "{currency} {amount} (wie eingegeben)",
+    vin: "FIN",
+    odometerUpdated: "Aktualisiert am {date}",
+    newReading: "Neuer Stand (km)",
+    saveReading: "Stand speichern",
+    readingSaved: "Stand gespeichert.",
+    lastDone: "Zuletzt erledigt: {when}",
+    date: "Datum",
+    category: "Kategorie",
+    source: "Quelle",
+    costHeading: "Kosten",
   },
 
   request: {
     title: "Anfrage: {category}",
-    description: "Gesendet {sent} · Angebote bis {until}",
     reasonTooShort: "Geben Sie einen kurzen Grund an (mindestens 3 Zeichen).",
     cancelled: "Anfrage abgebrochen.",
     details: "Details",
@@ -313,7 +343,6 @@ export const webApp: WebAppMessages = {
     providersAndQuotes: "Anbieter und Angebote",
     noProviders: "Noch keine passenden Anbieter.",
     viewProfile: "Profil ansehen",
-    indicative: "(unverbindlich)",
     accepted: "Angenommen",
     validUntil: "Gültig bis {date}",
     canStart: "Beginn ab {time}",
@@ -327,6 +356,26 @@ export const webApp: WebAppMessages = {
     cancelTitle: "Diese Anfrage abbrechen",
     reason: "Grund",
     cancelRequest: "Anfrage abbrechen",
+    sentOn: "Gesendet am {date}",
+    openUntil: "Angebote bis {date}",
+    urgency: "Dringlichkeit: {urgency}",
+    service: "Leistung",
+    neededBy: "Benötigt bis",
+    vehicle: "Fahrzeug",
+    vehicleType: "Art",
+    makeModel: "Marke und Modell",
+    registration: "Kennzeichen",
+    openVehicle: "Dieses Fahrzeug öffnen",
+    location: "Standort",
+    viewOnMap: "Auf der Karte ansehen",
+    newTab: "(öffnet in einem neuen Tab)",
+    quotesSummary: {
+      one: "{count} Anbieter hat ein Angebot gesendet. Preise sind unverbindlich: Bestätigen Sie den Endpreis mit dem Anbieter.",
+      other:
+        "{count} Anbieter haben Angebote gesendet. Preise sind unverbindlich: Bestätigen Sie den Endpreis mit dem Anbieter.",
+    },
+    noQuoteYet: "Noch kein Angebot",
+    indicativePrice: "Unverbindlicher Preis",
   },
 
   newRequest: {
@@ -356,6 +405,18 @@ export const webApp: WebAppMessages = {
     km: "{km} km",
     sending: "Wird gesendet…",
     send: "Anfrage senden",
+    steps: "Schritte",
+    stepsTitle: "Ihre Anfrage",
+    stepsLede: "Vier kurze Schritte.",
+    vehicleStep: "Welches Fahrzeug Hilfe braucht",
+    whereStep: "Wo das Fahrzeug jetzt steht",
+    whatStep: "Das Problem und wie dringend",
+    serviceStep: "Wer sie erhalten soll",
+    required: "Pflichtangabe",
+    savedVehicle: "Ihre Fahrzeuge",
+    otherVehicle: "Ein anderes Fahrzeug (Angaben eingeben)",
+    locationNote: "Straße oder Orientierungspunkt",
+    locationNoteHint: "Nur für den Anbieter sichtbar, dessen Angebot Sie annehmen.",
   },
 
   emergency: {

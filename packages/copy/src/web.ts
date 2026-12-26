@@ -198,6 +198,8 @@ export const web = {
     deletePhrase: "DELETE",
     deleteConsequence:
       "Your FleetTrust account and personal data are erased and you are signed out.",
+    on: "On",
+    off: "Off",
   },
 
   map: {
@@ -709,6 +711,23 @@ export const web = {
     dueSoon: "{count} due soon",
     noneDue: "No maintenance due",
     driver: "Driver: {name}",
+    search: "Search vehicles",
+    filterLabel: "Maintenance",
+    filterAll: "All vehicles",
+    filterOverdue: "Maintenance overdue",
+    filterDueSoon: "Maintenance due soon",
+    count: {
+      one: "{count} vehicle",
+      other: "{count} vehicles",
+    },
+    noMatch: "No vehicles match.",
+    odometer: "Odometer",
+    odometerKm: "{km} km",
+    notRecorded: "Not recorded",
+    maintenance: "Maintenance",
+    vin: "VIN",
+    odometerField: "Odometer (km)",
+    odometerInvalid: "Enter the odometer in whole kilometres (0 to 5,000,000).",
   },
 
   /** Signed-in pages (src/app/app). */

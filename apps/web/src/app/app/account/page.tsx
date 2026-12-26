@@ -1,22 +1,57 @@
 "use client";
 
 import { copy, fill } from "@fleettrust/copy";
+import { errorMessage } from "@fleettrust/sdk";
+import { formatDate } from "@fleettrust/types";
 import Link from "next/link";
-import { type SubmitEvent, useState } from "react";
+import { type ReactNode, type SubmitEvent, useState } from "react";
 
 import { Button } from "@/components/button";
 import { TextField } from "@/components/field";
 import { Badge, ErrorNotice, Loading, Notice } from "@/components/feedback";
-import { Card, PageHeader } from "@/components/layout";
+import { Icon, type IconName } from "@/components/icon";
+import { PageHeader } from "@/components/layout";
 import { PrivacyPanel } from "@/components/privacy-panel";
 import { UsagePanel } from "@/components/usage-panel";
 import { useAccount } from "@/lib/account";
-import { errorMessage } from "@fleettrust/sdk";
-import { formatDate } from "@fleettrust/types";
 import { useSession } from "@/lib/session";
 import { useLoad } from "@/lib/use-load";
 
+import styles from "./account.module.css";
+
 const t = copy.web.app.account;
+
+const cls = (name: string): string => styles[name] ?? "";
+
+/** A settings card: a soft icon disc beside the title, an optional action on the right. */
+function SettingsCard({
+  id,
+  icon,
+  title,
+  action,
+  children,
+}: {
+  id: string;
+  icon: IconName;
+  title: string;
+  action?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section className={cls("card")} id={id} aria-labelledby={`${id}-title`}>
+      <span className={cls("disc")} aria-hidden="true">
+        <Icon name={icon} size={24} />
+      </span>
+      <div className={cls("cardBody")}>
+        <div className={cls("cardHead")}>
+          <h2 id={`${id}-title`}>{title}</h2>
+          {action}
+        </div>
+        {children}
+      </div>
+    </section>
+  );
+}
 
 function PowerUserCard() {
   const { api } = useSession();
@@ -47,14 +82,20 @@ function PowerUserCard() {
   }
 
   return (
-    <Card title={t.powerUser}>
-      <p>{data.meaning}</p>
-      {data.status === "active" ? (
-        <p>
-          <Badge tone="verified">{fill(t.powerUserSince, { date: formatDate(data.since) })}</Badge>{" "}
-          {data.shown ? "" : t.notShown}
-        </p>
-      ) : null}
+    <SettingsCard
+      id="power-user"
+      icon="shield"
+      title={t.powerUser}
+      action={
+        data.status === "active" ? (
+          <Badge tone="verified">{fill(t.powerUserSince, { date: formatDate(data.since) })}</Badge>
+        ) : null
+      }
+    >
+      <p className={cls("lede")}>
+        {data.meaning}
+        {data.status === "active" && !data.shown ? ` ${t.notShown}` : ""}
+      </p>
       {data.status === "revoked" ? (
         <Notice tone="caution">
           <p>
@@ -65,31 +106,28 @@ function PowerUserCard() {
           {data.appeal ? null : <Link href="/app/appeals">{t.appealDecision}</Link>}
         </Notice>
       ) : null}
-      <ul className="list-plain">
+      <ul className={cls("criteria")}>
         {criteria.map(([label, criterion]) => (
-          <li key={label}>
+          <li key={label} className={criterion.met ? cls("met") : undefined}>
+            <span className={cls("criterionIcon")} aria-hidden="true">
+              <Icon name={criterion.met ? "check" : "clock"} size={18} />
+            </span>
+            <span className={cls("criterionText")}>
+              <strong>{label}</strong>
+              <span>{criterion.detail}</span>
+            </span>
             <Badge tone={criterion.met ? "verified" : "neutral"}>
               {criterion.met ? t.met : t.notYet}
-            </Badge>{" "}
-            <strong>{label}</strong>
-            <span className="small muted" style={{ display: "block" }}>
-              {criterion.detail}
-            </span>
+            </Badge>
           </li>
         ))}
       </ul>
       {data.status !== "active" ? (
-        <div className="stack" style={{ marginTop: 12 }}>
-          <div>
-            <Button onClick={() => void claim()} disabled={!data.eligibility.eligible} busy={busy}>
-              {t.claim}
-            </Button>
-          </div>
-          {!data.eligibility.eligible ? (
-            <p className="small muted" style={{ margin: 0 }}>
-              {t.claimHint}
-            </p>
-          ) : null}
+        <div className={cls("claim")}>
+          <Button onClick={() => void claim()} disabled={!data.eligibility.eligible} busy={busy}>
+            {t.claim}
+          </Button>
+          {!data.eligibility.eligible ? <p className={cls("hint")}>{t.claimHint}</p> : null}
         </div>
       ) : null}
       {message ? (
@@ -97,11 +135,20 @@ function PowerUserCard() {
           <p>{message}</p>
         </Notice>
       ) : null}
-    </Card>
+    </SettingsCard>
   );
 }
 
-/** Profile, sign-out, plan usage and Power User status. */
+const SECTIONS: readonly { id: string; icon: IconName; label: () => string }[] = [
+  { id: "profile", icon: "user", label: () => t.profile },
+  { id: "usage", icon: "chart", label: () => t.planAndUsage },
+  { id: "power-user", icon: "shield", label: () => t.powerUser },
+  { id: "privacy", icon: "file", label: () => copy.web.privacy.title },
+  { id: "moderation", icon: "flag", label: () => t.moderation },
+  { id: "sessions", icon: "logout", label: () => t.sessions },
+];
+
+/** Account settings: profile, plan usage, Power User, privacy, moderation and sessions. */
 export default function AccountPage() {
   const { api, signOut } = useSession();
   const { me, refresh } = useAccount();
@@ -131,55 +178,102 @@ export default function AccountPage() {
   return (
     <>
       <PageHeader title={t.title} description={fill(t.signedInAs, { email: me.email ?? t.you })} />
-      <Card title={t.profile}>
-        <form className="stack" onSubmit={(event) => void saveName(event)}>
-          <TextField
-            label={t.displayName}
-            hint={t.displayNameHint}
-            maxLength={50}
-            value={name}
-            onChange={(event) => {
-              setName(event.target.value);
-            }}
-          />
-          <div>
-            <Button type="submit">{t.save}</Button>
+      <div className={cls("layout")}>
+        <aside className={cls("aside")}>
+          <nav aria-label={t.sections}>
+            <ul className={cls("sections")}>
+              {SECTIONS.map((section) => (
+                <li key={section.id}>
+                  <a href={`#${section.id}`}>
+                    <Icon name={section.icon} size={22} />
+                    {section.label()}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <Link className={cls("help")} href="/how-it-works">
+            <Icon name="shield" size={24} />
+            <span>
+              <strong>{copy.web.shell.helpTitle}</strong>
+              <span>{copy.web.shell.helpLink}</span>
+            </span>
+          </Link>
+        </aside>
+
+        <div className={cls("main")}>
+          <SettingsCard id="profile" icon="user" title={t.profile}>
+            <form className={cls("profile")} onSubmit={(event) => void saveName(event)}>
+              <TextField
+                label={t.displayName}
+                hint={t.displayNameHint}
+                maxLength={50}
+                value={name}
+                onChange={(event) => {
+                  setName(event.target.value);
+                }}
+              />
+              <Button type="submit" variant="secondary">
+                {t.save}
+              </Button>
+            </form>
+            {message ? (
+              <Notice tone={message.ok ? "success" : "danger"} live="polite">
+                <p>{message.text}</p>
+              </Notice>
+            ) : null}
+            <dl className={cls("facts")}>
+              <div>
+                <dt>{t.email}</dt>
+                <dd>{me.email ?? "—"}</dd>
+              </div>
+              <div>
+                <dt>{t.timeZone}</dt>
+                <dd>{me.timeZone}</dd>
+              </div>
+              <div>
+                <dt>{t.memberSince}</dt>
+                <dd>{formatDate(me.createdAt)}</dd>
+              </div>
+            </dl>
+          </SettingsCard>
+
+          <SettingsCard id="usage" icon="chart" title={t.planAndUsage}>
+            <div className={cls("usage")}>
+              {usage.status === "loading" ? <Loading /> : null}
+              {usage.status === "error" ? <ErrorNotice error={usage.error} /> : null}
+              {usage.status === "ready" ? <UsagePanel usage={usage.data} /> : null}
+            </div>
+          </SettingsCard>
+
+          <PowerUserCard />
+
+          <div id="privacy" className={cls("anchor")}>
+            <PrivacyPanel />
           </div>
-          {message ? (
-            <Notice tone={message.ok ? "success" : "danger"} live="polite">
-              <p>{message.text}</p>
-            </Notice>
-          ) : null}
-        </form>
-      </Card>
 
-      <section aria-labelledby="usage-heading" className="stack">
-        <h2 id="usage-heading">{t.planAndUsage}</h2>
-        {usage.status === "loading" ? <Loading /> : null}
-        {usage.status === "error" ? <ErrorNotice error={usage.error} /> : null}
-        {usage.status === "ready" ? <UsagePanel usage={usage.data} /> : null}
-      </section>
+          <div className={cls("pair")}>
+            <SettingsCard id="moderation" icon="flag" title={t.moderation}>
+              <p className={cls("lede")}>
+                {t.moderationBefore} <Link href="/app/appeals">{t.moderationLink}</Link>.
+              </p>
+            </SettingsCard>
 
-      <PowerUserCard />
-
-      <Card title={t.moderation}>
-        <p style={{ margin: 0 }}>
-          {t.moderationBefore} <Link href="/app/appeals">{t.moderationLink}</Link>.
-        </p>
-      </Card>
-
-      <Card title={t.sessions}>
-        <div className="cluster">
-          <Button variant="ghost" onClick={() => void signOut()}>
-            {t.signOut}
-          </Button>
-          <Button variant="ghost" onClick={() => void signOutEverywhere()}>
-            {t.signOutEverywhere}
-          </Button>
+            <SettingsCard id="sessions" icon="logout" title={t.sessions}>
+              <p className={cls("lede")}>{t.sessionsBody}</p>
+              <div className={cls("buttons")}>
+                <Button onClick={() => void signOut()}>
+                  <Icon name="logout" size={18} />
+                  {t.signOut}
+                </Button>
+                <Button variant="secondary" onClick={() => void signOutEverywhere()}>
+                  {t.signOutEverywhere}
+                </Button>
+              </div>
+            </SettingsCard>
+          </div>
         </div>
-      </Card>
-
-      <PrivacyPanel />
+      </div>
     </>
   );
 }

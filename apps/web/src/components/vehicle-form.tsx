@@ -9,8 +9,14 @@ import { errorMessage } from "@fleettrust/sdk";
 import { Button } from "./button";
 import { SelectField, TextField } from "./field";
 import { Notice } from "./feedback";
+import { Icon } from "./icon";
+import styles from "./vehicle-form.module.css";
 
 type VehicleType = (typeof VEHICLE_TYPES)[number];
+
+const t = copy.web.vehicles;
+
+const cls = (name: string): string => styles[name] ?? "";
 
 /** Add a vehicle (personal or fleet): only the type is required. */
 export function VehicleForm({ onSubmit }: { onSubmit: (vehicle: CreateVehicle) => Promise<void> }) {
@@ -20,6 +26,8 @@ export function VehicleForm({ onSubmit }: { onSubmit: (vehicle: CreateVehicle) =
   const [model, setModel] = useState("");
   const [year, setYear] = useState("");
   const [registration, setRegistration] = useState("");
+  const [vin, setVin] = useState("");
+  const [odometer, setOdometer] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -30,7 +38,15 @@ export function VehicleForm({ onSubmit }: { onSubmit: (vehicle: CreateVehicle) =
       yearNumber !== null &&
       (!Number.isInteger(yearNumber) || yearNumber < 1900 || yearNumber > 2100)
     ) {
-      setError(copy.web.vehicles.yearInvalid);
+      setError(t.yearInvalid);
+      return;
+    }
+    const odometerNumber = odometer.trim() === "" ? null : Number(odometer.replace(/[\s,]/g, ""));
+    if (
+      odometerNumber !== null &&
+      (!Number.isInteger(odometerNumber) || odometerNumber < 0 || odometerNumber > 5_000_000)
+    ) {
+      setError(t.odometerInvalid);
       return;
     }
     setBusy(true);
@@ -43,12 +59,16 @@ export function VehicleForm({ onSubmit }: { onSubmit: (vehicle: CreateVehicle) =
         model: model.trim() || null,
         year: yearNumber,
         registration: registration.trim() || null,
+        vin: vin.trim() || null,
+        odometerKm: odometerNumber,
       });
       setNickname("");
       setMake("");
       setModel("");
       setYear("");
       setRegistration("");
+      setVin("");
+      setOdometer("");
     } catch (failure) {
       setError(errorMessage(failure));
     } finally {
@@ -57,10 +77,10 @@ export function VehicleForm({ onSubmit }: { onSubmit: (vehicle: CreateVehicle) =
   }
 
   return (
-    <form className="stack" onSubmit={(event) => void submit(event)} noValidate>
-      <div className="grid">
+    <form className={cls("form")} onSubmit={(event) => void submit(event)} noValidate>
+      <div className={cls("fields")}>
         <SelectField
-          label={copy.web.vehicles.type}
+          label={t.type}
           required
           value={vehicleType}
           onChange={(event) => {
@@ -69,7 +89,7 @@ export function VehicleForm({ onSubmit }: { onSubmit: (vehicle: CreateVehicle) =
           options={VEHICLE_TYPES.map((value) => ({ value, label: VEHICLE_TYPE_LABELS[value] }))}
         />
         <TextField
-          label={copy.web.vehicles.nickname}
+          label={t.nickname}
           maxLength={60}
           value={nickname}
           onChange={(event) => {
@@ -77,7 +97,7 @@ export function VehicleForm({ onSubmit }: { onSubmit: (vehicle: CreateVehicle) =
           }}
         />
         <TextField
-          label={copy.web.vehicles.make}
+          label={t.make}
           maxLength={60}
           value={make}
           onChange={(event) => {
@@ -85,7 +105,7 @@ export function VehicleForm({ onSubmit }: { onSubmit: (vehicle: CreateVehicle) =
           }}
         />
         <TextField
-          label={copy.web.vehicles.model}
+          label={t.model}
           maxLength={60}
           value={model}
           onChange={(event) => {
@@ -93,7 +113,7 @@ export function VehicleForm({ onSubmit }: { onSubmit: (vehicle: CreateVehicle) =
           }}
         />
         <TextField
-          label={copy.web.vehicles.year}
+          label={t.year}
           inputMode="numeric"
           maxLength={4}
           value={year}
@@ -102,11 +122,29 @@ export function VehicleForm({ onSubmit }: { onSubmit: (vehicle: CreateVehicle) =
           }}
         />
         <TextField
-          label={copy.web.vehicles.registration}
+          label={t.registration}
           maxLength={15}
           value={registration}
           onChange={(event) => {
             setRegistration(event.target.value);
+          }}
+        />
+        <TextField
+          label={t.vin}
+          maxLength={17}
+          autoCapitalize="characters"
+          value={vin}
+          onChange={(event) => {
+            setVin(event.target.value);
+          }}
+        />
+        <TextField
+          label={t.odometerField}
+          inputMode="numeric"
+          maxLength={9}
+          value={odometer}
+          onChange={(event) => {
+            setOdometer(event.target.value);
           }}
         />
       </div>
@@ -115,9 +153,10 @@ export function VehicleForm({ onSubmit }: { onSubmit: (vehicle: CreateVehicle) =
           <p>{error}</p>
         </Notice>
       ) : null}
-      <div>
+      <div className={cls("actions")}>
         <Button type="submit" busy={busy}>
-          {copy.web.vehicles.add}
+          <Icon name="plus" size={18} />
+          {t.add}
         </Button>
       </div>
     </form>
