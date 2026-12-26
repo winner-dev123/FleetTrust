@@ -121,10 +121,16 @@ test("a visitor signs in with Google in a popup", async ({ page }) => {
   const popupOpened = page.waitForEvent("popup");
   await page.getByRole("button", { name: "Continue with Google" }).click();
   const popup = await popupOpened;
-  // The Auth emulator stands in for Google's account chooser.
-  await popup.getByText("Add new account").click();
-  await popup.getByText("Auto-generate user information").click();
-  await popup.getByText("Sign in with Google.com").click();
+  // The Auth emulator stands in for Google's account chooser. Its form opens only once the
+  // page script has loaded, so retry "Add new account" until the form shows.
+  await popup.waitForLoadState();
+  const autogen = popup.locator("#autogen-button");
+  await expect(async () => {
+    if (!(await autogen.isVisible())) await popup.locator("#add-account-button").click();
+    await expect(autogen).toBeVisible({ timeout: 1_000 });
+  }).toPass();
+  await autogen.click();
+  await popup.locator("#sign-in").click();
   await expect(page).toHaveURL(/\/app(\/|$)/);
 });
 
