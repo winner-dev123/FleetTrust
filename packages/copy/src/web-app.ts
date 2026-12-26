@@ -218,6 +218,9 @@ export const webApp = {
     sortOldest: "Oldest",
     sortTitle: "Title (A–Z)",
     noMatches: "No articles match your search.",
+    heldForReview:
+      "Your article was sent. Because your account is new, a moderator checks it before it appears in the Knowledge hub. Until then it is listed below, marked as waiting for moderation.",
+    draftSaved: "Draft saved. It is listed below; only you can see it.",
   },
 
   write: {

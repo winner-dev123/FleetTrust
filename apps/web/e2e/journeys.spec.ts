@@ -133,6 +133,17 @@ test("a visitor signs in with Google in a popup", async ({ page }) => {
   await expect(page).toHaveURL(/\/app(\/|$)/);
 });
 
+test("a new member's article waits for a moderator, and the page says so", async ({ page }) => {
+  await signIn(page, uniqueEmail("writer"));
+  await page.goto("/app/community/write");
+  await page.getByLabel("Title").fill("Checking tyres before a long trip");
+  await page.getByLabel("Article", { exact: true }).fill("Look at the tread and the pressure.");
+  await page.getByRole("button", { name: "Publish" }).click();
+  await expect(page).toHaveURL(/\/app\/community\?posted=review$/);
+  await expect(page.getByText(/a moderator checks it before it appears/)).toBeVisible();
+  await expect(page.getByText("Checking tyres before a long trip")).toBeVisible();
+});
+
 test("a new member sets up, requests a quote and accepts it", async ({ page }) => {
   await signIn(page, uniqueEmail("driver"));
   await expect(page).toHaveURL(/\/app$/);

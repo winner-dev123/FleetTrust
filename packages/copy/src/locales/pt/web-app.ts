@@ -222,6 +222,9 @@ export const webApp: WebAppMessages = {
     sortOldest: "Mais antigos",
     sortTitle: "Título (A–Z)",
     noMatches: "Nenhum artigo corresponde à sua pesquisa.",
+    heldForReview:
+      "O seu artigo foi enviado. Como a sua conta é nova, um moderador verifica-o antes de aparecer no centro de conhecimento. Até lá, aparece abaixo, marcado como pendente.",
+    draftSaved: "Rascunho guardado. Aparece abaixo; só você o pode ver.",
   },
 
   write: {

@@ -10,7 +10,8 @@ import {
 } from "@fleettrust/types";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 
 import { Button, ButtonLink } from "@/components/button";
 import { Badge, ErrorNotice, Loading, Notice } from "@/components/feedback";
@@ -83,6 +84,17 @@ function ArticleCard({ article }: { article: MyArticle }) {
   );
 }
 
+/** After writing (write/page.tsx), `?posted=` says where the article went. */
+function PostedNotice() {
+  const posted = useSearchParams().get("posted");
+  if (posted !== "review" && posted !== "draft") return null;
+  return (
+    <Notice tone="success" live="polite">
+      <p>{posted === "review" ? t.heldForReview : t.draftSaved}</p>
+    </Notice>
+  );
+}
+
 /** Community: your articles as a card grid, then friend requests, groups and friends. */
 export default function CommunityPage() {
   const { api } = useSession();
@@ -147,6 +159,9 @@ export default function CommunityPage() {
           </>
         }
       />
+      <Suspense fallback={null}>
+        <PostedNotice />
+      </Suspense>
       {message ? (
         <Notice tone={message.ok ? "success" : "danger"} live="polite">
           <p>{message.text}</p>

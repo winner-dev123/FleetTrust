@@ -29,6 +29,7 @@ import {
   placeSuggestionsSchema,
   serviceSuggestionsSchema,
   inboxSchema,
+  myArticleSchema,
   incidentSchema,
   INCIDENT_CATEGORY_LABELS,
   INDICATIVE_PRICE_DISCLAIMER,
@@ -62,6 +63,7 @@ import {
   vehicleSchema,
   verificationCaseSchema,
   type IncidentDto,
+  type MyArticle,
   type MyOrganization,
   type OfferingDto,
   type ProviderProfileDto,
@@ -307,6 +309,8 @@ interface UserState {
   displayName: string | null;
   createdAt: string;
   organizations: MyOrganization[];
+  /** Community articles; publishing holds them for a moderator, as for a new account. */
+  articles: MyArticle[];
   profiles: Map<string, ProviderProfileDto>;
   offerings: Map<string, OfferingDto[]>;
   requests: ServiceRequestDto[];
@@ -340,6 +344,7 @@ function userFor(req: IncomingMessage): UserState | null {
     displayName: null,
     createdAt: "2026-01-15T08:00:00.000Z",
     organizations: [],
+    articles: [],
     profiles: new Map(),
     offerings: new Map(),
     requests: [],
@@ -1085,7 +1090,43 @@ route("GET", "/v1/me/inbox", true, () => ({
   body: { notifications: [], unreadNotifications: 0, unreadConversations: 0, unreadMessages: 0 },
 }));
 route("GET", "/v1/conversations", true, () => ({ schema: z.array(conversationSchema), body: [] }));
-route("GET", "/v1/me/articles", true, () => ({ schema: z.array(z.unknown()), body: [] }));
+route("GET", "/v1/me/articles", true, ({ user }) => ({
+  schema: z.array(myArticleSchema),
+  body: user?.articles ?? [],
+}));
+route("POST", "/v1/me/articles", true, ({ user, body }) => {
+  if (!user) return notFound;
+  const title = text(body["title"], "Untitled");
+  const article: MyArticle = {
+    id: newId(),
+    slug: title.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    status: "draft",
+    title,
+    summary: typeof body["summary"] === "string" ? body["summary"] : null,
+    body: body["body"] as MyArticle["body"],
+    html: "",
+    category: myArticleSchema.shape.category.parse(body["category"]),
+    tags: z.array(z.string()).parse(body["tags"] ?? []),
+    coverImage: null,
+    commentsEnabled: true,
+    organizationId: null,
+    moderationNote: null,
+    publishedAt: null,
+    editedAt: null,
+    createdAt: NOW,
+    updatedAt: NOW,
+    label: COMMUNITY_CONTENT_LABEL,
+  };
+  user.articles.push(article);
+  return { status: 201, schema: myArticleSchema, body: article };
+});
+route("POST", "/v1/me/articles/:id/publish", true, ({ user, params }) => {
+  const article = user?.articles.find((a) => a.id === params[0]);
+  if (!article) return notFound;
+  // Like the API for accounts younger than NEW_ACCOUNT_DAYS: held for pre-moderation.
+  article.status = "pending_moderation";
+  return { schema: myArticleSchema, body: article };
+});
 route("GET", "/v1/me/groups", true, () => ({ schema: z.array(groupSchema), body: [] }));
 route("GET", "/v1/me/friends", true, () => ({ schema: z.array(z.unknown()), body: [] }));
 route("GET", "/v1/me/friend-requests", true, () => ({ schema: z.array(z.unknown()), body: [] }));

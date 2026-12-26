@@ -162,12 +162,15 @@ export default function WriteArticlePage() {
         body: textToDocument(body),
       });
       if (!publish) {
-        router.push("/app/community");
+        router.push("/app/community?posted=draft");
         return;
       }
+      // New accounts' articles wait for a moderator (pending_moderation): say so on Community.
       const published = await api.publishArticle(draft.id);
       router.push(
-        published.status === "published" ? `/articles/${published.slug}` : "/app/community",
+        published.status === "published"
+          ? `/articles/${published.slug}`
+          : "/app/community?posted=review",
       );
     } catch (failure) {
       setError(errorMessage(failure));
