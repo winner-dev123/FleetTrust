@@ -15,6 +15,10 @@ import {
   visibleTiles,
 } from "@fleettrust/ui";
 
+import styles from "./provider-map.module.css";
+
+const cls = (name: string): string => styles[name] ?? "";
+
 export interface MapPin {
   id: string;
   /** Number shown on the pin; matches the numbered results list. */
@@ -27,8 +31,9 @@ const PAN_STEP = 120;
 
 /**
  * Results map. It repeats the results list (the list is the accessible primary view): each
- * pin is a numbered button that selects the matching list entry. Pan with the arrow buttons or
- * by dragging; zoom with + and −. Without a configured tile source it draws a plain grid.
+ * pin is a numbered terracotta marker (a button) that selects the matching list entry. Pan with
+ * the direction buttons or by dragging; zoom with + and − (stacked in the corner, as in the
+ * search mockup). Without a configured tile source it draws a soft grid.
  */
 export function ProviderMap({
   pins,
@@ -98,10 +103,10 @@ export function ProviderMap({
   const template = config?.tileUrl ?? null;
 
   return (
-    <section aria-label={copy.web.map.label} className="stack" style={{ gap: 4 }}>
+    <section aria-label={copy.web.map.label} className={cls("wrap")}>
       <div
         ref={frame}
-        className="map"
+        className={cls("map")}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -115,7 +120,7 @@ export function ProviderMap({
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={tile.key}
-                className="map__tile"
+                className={cls("tile")}
                 src={src}
                 alt=""
                 style={{ left: tile.left, top: tile.top }}
@@ -124,7 +129,7 @@ export function ProviderMap({
             ) : null;
           })
         ) : (
-          <div className="map__grid" aria-hidden="true" />
+          <div className={cls("grid")} aria-hidden="true" />
         )}
 
         {pins.map((pin) => {
@@ -134,7 +139,7 @@ export function ProviderMap({
             <button
               key={pin.id}
               type="button"
-              className="map__pin"
+              className={cls("pin")}
               style={{ left: x, top: y }}
               aria-pressed={pin.id === selectedId}
               aria-label={`${String(pin.number)}. ${pin.label}`}
@@ -142,15 +147,15 @@ export function ProviderMap({
                 onSelect(pin.id);
               }}
             >
-              {pin.number}
+              <span className={cls("pinHead")}>{pin.number}</span>
             </button>
           );
         })}
 
-        <div className="map__controls">
+        <div className={cls("controls")}>
           <button
             type="button"
-            className="btn btn--ghost"
+            className={cls("zoom")}
             onClick={() => {
               zoom(1);
             }}
@@ -160,7 +165,7 @@ export function ProviderMap({
           </button>
           <button
             type="button"
-            className="btn btn--ghost"
+            className={cls("zoom")}
             onClick={() => {
               zoom(-1);
             }}
@@ -170,13 +175,13 @@ export function ProviderMap({
           </button>
         </div>
         {config?.attribution && template ? (
-          <span className="map__attribution">{config.attribution}</span>
+          <span className={cls("attribution")}>{config.attribution}</span>
         ) : null}
       </div>
-      <div className="cluster" role="group" aria-label={copy.web.map.move}>
+      <div className={cls("pan")} role="group" aria-label={copy.web.map.move}>
         <button
           type="button"
-          className="btn btn--ghost"
+          className={cls("panButton")}
           onClick={() => {
             move(0, -PAN_STEP);
           }}
@@ -185,7 +190,7 @@ export function ProviderMap({
         </button>
         <button
           type="button"
-          className="btn btn--ghost"
+          className={cls("panButton")}
           onClick={() => {
             move(0, PAN_STEP);
           }}
@@ -194,7 +199,7 @@ export function ProviderMap({
         </button>
         <button
           type="button"
-          className="btn btn--ghost"
+          className={cls("panButton")}
           onClick={() => {
             move(-PAN_STEP, 0);
           }}
@@ -203,7 +208,7 @@ export function ProviderMap({
         </button>
         <button
           type="button"
-          className="btn btn--ghost"
+          className={cls("panButton")}
           onClick={() => {
             move(PAN_STEP, 0);
           }}
@@ -212,7 +217,7 @@ export function ProviderMap({
         </button>
         <button
           type="button"
-          className="btn btn--ghost"
+          className={cls("panButton")}
           onClick={() => {
             setView(null);
           }}
@@ -220,7 +225,7 @@ export function ProviderMap({
           {copy.web.map.showAll}
         </button>
       </div>
-      {!template ? <p className="small muted">{copy.web.map.noBackground}</p> : null}
+      {!template ? <p className={cls("note")}>{copy.web.map.noBackground}</p> : null}
     </section>
   );
 }

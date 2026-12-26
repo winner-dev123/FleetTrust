@@ -1,0 +1,144 @@
+/* Sign-in, finish sign-in and invitation: a centred card on a soft, blurred photo. */
+
+.page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: min(88vh, 900px);
+  padding: clamp(28px, 6vw, 80px) 16px;
+  overflow: hidden;
+}
+
+.backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: -40px;
+  filter: blur(18px) saturate(0.8);
+  opacity: 0.55;
+}
+
+.backdrop img {
+  object-fit: cover;
+}
+
+/* A cream veil keeps the photo soft and the card the only thing in focus. */
+.page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-background) 62%, transparent);
+}
+
+.card {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 560px);
+  padding: clamp(28px, 5vw, 52px) clamp(20px, 5vw, 60px);
+  border: 1px solid var(--color-border);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  box-shadow:
+    0 2px 6px rgb(43 30 20 / 6%),
+    0 40px 80px -40px rgb(43 30 20 / 40%);
+  text-align: center;
+}
+
+.wide {
+  width: min(100%, 760px);
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+}
+
+.logo :global(.brand) {
+  font-size: 30px;
+}
+
+.title {
+  margin: 4px 0 0;
+  font-size: clamp(2.2rem, 1.7rem + 1.8vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.lede {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+  text-align: left;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 4px 0;
+  color: var(--color-text-muted);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--color-border);
+}
+
+.socials {
+  display: grid;
+  gap: 12px;
+}
+
+.socials :global(.btn) {
+  min-height: 56px;
+  gap: 12px;
+  font-size: 17px;
+}
+
+.note {
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.left {
+  text-align: left;
+}
+
+/* Invitation: the role line with a round icon. */
+.role {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-block: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.roleIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+}
+
+.role p {
+  margin: 0;
+}
+
+/* Long button labels wrap inside the card instead of running out of it on small phones. */
+.card :global(.btn) {
+  white-space: normal;
+  text-align: center;
+}

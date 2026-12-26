@@ -5,11 +5,18 @@ import type { PublicProviderProfile } from "@fleettrust/types";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { Icon } from "@/components/icon";
 import { useSession } from "@/lib/session";
+
+import { SiteIcon } from "../../site-icons";
+import stylesModule from "./provider.module.css";
+import { moduleClasses } from "../../module-classes";
+
+const styles = moduleClasses(stylesModule);
 
 /**
  * Contact details are shown to signed-in people only (OQ-11): the profile is fetched again with
- * the person's token in the browser.
+ * the person's token in the browser. Part of the request-a-quote card.
  */
 export function ContactDetails({ slug }: { slug: string }) {
   const { api, status } = useSession();
@@ -30,45 +37,54 @@ export function ContactDetails({ slug }: { slug: string }) {
   }, [api, slug, status]);
 
   return (
-    <section aria-labelledby="contact-heading" className="card card--muted">
-      <h2 id="contact-heading" className="card__title">
-        {copy.web.providerContact.title}
-      </h2>
+    <section aria-labelledby="contact-heading" className={styles("contact")}>
+      <h3 id="contact-heading">{copy.web.providerContact.title}</h3>
       {status !== "signed-in" ? (
-        <p style={{ margin: 0 }}>
-          <Link href="/sign-in">{copy.web.providerContact.signIn}</Link>{" "}
-          {copy.web.providerContact.signInToSee}
+        <p className={styles("contactRow")}>
+          <SiteIcon name="lock" size={20} />
+          <span>
+            <Link href="/sign-in">{copy.web.providerContact.signIn}</Link>{" "}
+            {copy.web.providerContact.signInToSee}
+          </span>
         </p>
       ) : contact ? (
-        <ul className="list-plain">
+        <ul className={styles("contactList")}>
           {contact.phone ? (
-            <li>
-              {copy.web.providerContact.phone}{" "}
-              <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>{contact.phone}</a>
+            <li className={styles("contactRow")}>
+              <SiteIcon name="phone" size={20} />
+              <span>
+                {copy.web.providerContact.phone}{" "}
+                <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>{contact.phone}</a>
+              </span>
             </li>
           ) : null}
           {contact.email ? (
-            <li>
-              {copy.web.providerContact.email}{" "}
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <li className={styles("contactRow")}>
+              <SiteIcon name="mail" size={20} />
+              <span>
+                {copy.web.providerContact.email}{" "}
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </span>
             </li>
           ) : null}
           {contact.website ? (
-            <li>
-              {copy.web.providerContact.website}{" "}
-              <a href={contact.website} rel="nofollow noopener noreferrer" target="_blank">
-                {contact.website}
-              </a>
+            <li className={styles("contactRow")}>
+              <Icon name="globe" size={20} />
+              <span>
+                {copy.web.providerContact.website}{" "}
+                <a href={contact.website} rel="nofollow noopener noreferrer" target="_blank">
+                  {contact.website}
+                </a>
+              </span>
             </li>
           ) : null}
         </ul>
       ) : (
-        <p style={{ margin: 0 }} className="muted">
-          {copy.web.providerContact.none}
-        </p>
+        <p className={styles("contactRow")}>{copy.web.providerContact.none}</p>
       )}
-      <p className="small muted" style={{ marginTop: 8, marginBottom: 0 }}>
-        {copy.web.providerContact.paymentNote}
+      <p className={styles("contactRow")}>
+        <Icon name="shield" size={20} />
+        <span>{copy.web.providerContact.paymentNote}</span>
       </p>
     </section>
   );

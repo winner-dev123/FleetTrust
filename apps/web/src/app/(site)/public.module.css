@@ -1,0 +1,238 @@
+/* Shared look of the public pages, after the website mockups: a wide content column, small
+   uppercase eyebrows, big serif headlines with a terracotta accent line, a soft lede, rows of
+   small "ticks" and white cards with a hairline edge. Page modules add their own layout. */
+
+.wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 56px);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dash::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 1.5px;
+  background: currentcolor;
+}
+
+.display {
+  margin: 0 0 18px;
+  font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.display > span {
+  display: block;
+}
+
+.accent {
+  color: var(--color-primary);
+}
+
+.lede {
+  max-width: 40rem;
+  margin: 0 0 26px;
+  color: var(--color-text-muted);
+  font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+
+/* A row of short reassurances, each with a small line icon; thin bars between them. */
+.ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 0;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text);
+  font-size: 15px;
+}
+
+.ticks > li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding-right: 18px;
+}
+
+.ticks > li + li {
+  padding-left: 18px;
+  border-left: 1px solid var(--color-border);
+}
+
+.ticks svg {
+  flex: none;
+  color: var(--color-primary);
+}
+
+@media (max-width: 640px) {
+  .ticks {
+    flex-direction: column;
+  }
+
+  .ticks > li + li {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow:
+    0 1px 2px rgb(43 30 20 / 5%),
+    0 14px 34px -22px rgb(43 30 20 / 22%);
+}
+
+/* Soft round icon "disc" (tinted terracotta). */
+.disc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 11%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.discLarge {
+  width: 72px;
+  height: 72px;
+}
+
+/* A centred section title with a short terracotta rule under it. */
+.sectionTitle {
+  margin: 0 auto 28px;
+  text-align: center;
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.sectionTitle::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin: 14px auto 0;
+  border-radius: 2px;
+  background: var(--color-primary);
+}
+
+/* Small pill labels. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 3px 12px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary) 7%, var(--color-surface));
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pillVerified {
+  border-color: color-mix(in srgb, var(--color-verified) 40%, var(--color-border));
+  background: color-mix(in srgb, var(--color-verified) 9%, var(--color-surface));
+  color: var(--color-verified);
+}
+
+.pillCaution {
+  border-color: color-mix(in srgb, var(--color-caution) 40%, var(--color-border));
+  background: color-mix(in srgb, var(--color-caution) 9%, var(--color-surface));
+  color: var(--color-caution);
+}
+
+/* A text link with an arrow. */
+.arrowLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.arrowLink:hover {
+  text-decoration: underline;
+}
+
+/* Breadcrumb trail ("Jobs → Job details"). */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+.crumbs li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.crumbs li + li::before {
+  content: "›";
+  color: var(--color-text-muted);
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  text-decoration: underline;
+}
+
+/* Photos fade into the cream canvas on the side that meets the text. */
+.photoFade {
+  mask-image: linear-gradient(90deg, transparent 0, #000 22%);
+}
+
+@media (max-width: 900px) {
+  .photoFade {
+    mask-image: linear-gradient(180deg, #000 70%, transparent);
+  }
+}
+
+.photo {
+  filter: var(--photo-dim);
+}

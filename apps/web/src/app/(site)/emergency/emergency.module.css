@@ -1,0 +1,256 @@
+/* Public emergency page, after the emergency mockups: serif title with a short crimson rule,
+   a faded road photo top right, then stacked cards. Crimson is used here only. */
+
+.page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: clamp(32px, 5vw, 64px);
+}
+
+.backdrop {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 52%;
+  height: 420px;
+  opacity: 0.55;
+  mask-image:
+    linear-gradient(90deg, transparent 0, #000 45%), linear-gradient(180deg, #000 40%, transparent);
+  mask-composite: intersect;
+}
+
+.backdrop img {
+  object-fit: cover;
+}
+
+/* Narrower screens: no photo behind the title, so the text never sits on it. */
+@media (max-width: 1100px) {
+  .backdrop {
+    display: none;
+  }
+}
+
+.inner {
+  display: grid;
+  gap: 18px;
+  max-width: 1240px;
+  padding-top: clamp(32px, 5vw, 64px);
+}
+
+.header {
+  margin-bottom: 14px;
+}
+
+.title {
+  max-width: 14ch;
+  margin: 0 0 22px;
+  font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.4rem);
+  line-height: 1.05;
+}
+
+.title::after {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 3px;
+  margin-top: 22px;
+  border-radius: 2px;
+  background: var(--color-danger);
+}
+
+.lede {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1.15rem;
+}
+
+/* --- Cards ----------------------------------------------------------------------------- */
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 32px);
+  padding: clamp(20px, 3vw, 30px) clamp(20px, 3vw, 34px);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: 0 14px 34px -24px rgb(43 30 20 / 28%);
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+  line-height: 1.2;
+}
+
+.cardText {
+  flex: 1;
+  min-width: 0;
+}
+
+.cardText p {
+  margin: 0 0 6px;
+  color: var(--color-text-muted);
+}
+
+/* Calling the local emergency number comes first and stands out. */
+.danger {
+  border-color: color-mix(in srgb, var(--color-danger) 45%, var(--color-border));
+  border-left: 6px solid var(--color-danger);
+  background: color-mix(in srgb, var(--color-danger) 5%, var(--color-surface));
+}
+
+.danger h2 {
+  color: var(--color-danger);
+}
+
+.danger .first {
+  color: var(--color-text);
+  font-size: 1.1rem;
+}
+
+.callDisc,
+.bellDisc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+}
+
+.callDisc {
+  background: color-mix(in srgb, var(--color-danger) 12%, var(--color-surface));
+  color: var(--color-danger);
+}
+
+.bellDisc {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-danger);
+}
+
+.alert {
+  background: color-mix(in srgb, var(--color-danger) 3%, var(--color-surface));
+}
+
+.never {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text) !important;
+  font-weight: 600;
+}
+
+.never svg {
+  flex: none;
+  color: var(--color-verified);
+}
+
+.cardActions {
+  display: grid;
+  flex: none;
+  gap: 10px;
+  justify-items: stretch;
+  width: min(100%, 320px);
+}
+
+.small {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .card {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .callDisc,
+  .bellDisc {
+    width: 64px;
+    height: 64px;
+  }
+
+  .cardActions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .card :global(.btn) {
+    white-space: normal;
+  }
+}
+
+/* --- While you wait: rows like the contacts list ---------------------------------------- */
+
+.wait {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+}
+
+.waitHead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px clamp(20px, 3vw, 34px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.waitHead h2 {
+  margin: 0;
+}
+
+.waitIcon {
+  color: var(--color-text-muted);
+}
+
+.waitList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.waitList li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 14px clamp(20px, 3vw, 34px);
+}
+
+.waitList li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.waitList p {
+  margin: 0;
+  font-size: 17px;
+}
+
+.waitDisc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.waitNumber {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,18 @@
+/* Public header and footer across the wide page column (the public pages use up to 1440 px). */
+
+.header .inner {
+  max-width: 1440px;
+  min-height: 80px;
+  padding-inline: clamp(16px, 4vw, 56px);
+}
+
+.header :global(.nav__link) {
+  font-size: 16px;
+}
+
+.footer :global(.site-footer__help),
+.footer :global(.site-footer__grid),
+.footer :global(.site-footer__legal),
+.footer :global(.site-footer__bottom) {
+  width: min(1328px, calc(100% - 32px));
+}

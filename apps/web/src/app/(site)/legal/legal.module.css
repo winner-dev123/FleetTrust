@@ -1,0 +1,117 @@
+/*
+ * Document pages (privacy notice, terms, accessibility statement), after the legal mockup: the
+ * title band (components/page-hero), then one white card where each section is a numbered row,
+ * its heading as a small uppercase label on the left and the text on the right. The documents
+ * are whole texts per language (content/*.tsx), so the layout is applied from here.
+ */
+
+.doc {
+  padding-bottom: clamp(32px, 5vw, 64px);
+}
+
+.doc > :global(.container) {
+  max-width: 1440px;
+  padding-inline: clamp(16px, 4vw, 56px);
+  counter-reset: doc-section;
+}
+
+/* The card: sections and the draft note inside one white panel. */
+.doc > :global(.container) {
+  gap: 0;
+}
+
+.doc > :global(.container) > * {
+  margin: 0;
+  padding: clamp(18px, 2.4vw, 28px) clamp(18px, 3vw, 44px);
+  border-inline: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.doc > :global(.container) > :first-child {
+  border-top: 1px solid var(--color-border);
+  border-radius: 18px 18px 0 0;
+}
+
+.doc > :global(.container) > :last-child {
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 24px 40px -32px rgb(43 30 20 / 30%);
+}
+
+.doc > :global(.container) > :only-child {
+  border-radius: 18px;
+}
+
+.doc > :global(.container) > section {
+  display: grid;
+  grid-template-columns: minmax(200px, 320px) minmax(0, 1fr);
+  column-gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+  counter-increment: doc-section;
+}
+
+.doc > :global(.container) > section + section {
+  position: relative;
+}
+
+/* Hairline between rows, inset like the mockup. */
+.doc > :global(.container) > section + section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: clamp(18px, 3vw, 44px);
+  left: clamp(18px, 3vw, 44px);
+  border-top: 1px solid var(--color-border);
+}
+
+.doc > :global(.container) > section > h2 {
+  grid-row: 1 / span 20;
+  grid-column: 1;
+  margin: 4px 0 12px;
+  color: var(--color-primary);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700 !important;
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.doc > :global(.container) > section > h2::before {
+  content: counter(doc-section) ". ";
+}
+
+.doc > :global(.container) > section > :not(h2) {
+  grid-column: 2;
+  margin: 0 0 10px;
+  max-width: 62rem;
+}
+
+.doc > :global(.container) > section > :last-child {
+  margin-bottom: 0;
+}
+
+.doc > :global(.container) > section ul {
+  padding-left: 22px;
+}
+
+.doc > :global(.container) > section li + li {
+  margin-top: 6px;
+}
+
+/* The "Draft" note at the top of the card. */
+.doc > :global(.container) > header {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .doc > :global(.container) > section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc > :global(.container) > section > h2,
+  .doc > :global(.container) > section > :not(h2) {
+    grid-row: auto;
+    grid-column: 1;
+  }
+}

@@ -1,8 +1,13 @@
 import type { ReactNode } from "react";
 
+import styles from "./page-hero.module.css";
+
+const cls = (name: string): string => styles[name] ?? "";
+
 /**
- * Full-width page banner from the Figma Make design (sub-pages): a soft gradient band with a
- * kicker, the page's h1 and an intro. "emergency" uses the warm emergency tone.
+ * Page title band for document pages (legal notices, accessibility statement), after the legal
+ * mockup: a big serif title, a quiet kicker, a short accent rule and an intro line.
+ * "emergency" uses the crimson rule.
  */
 export function PageHero({
   kicker,
@@ -18,11 +23,14 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className={`page-hero page-hero--${tone}`} aria-label={title}>
-      <div className="page-hero__inner">
-        {kicker ? <p className="page-hero__kicker">{kicker}</p> : null}
-        <h1>{title}</h1>
-        {intro ? <div className="page-hero__intro">{intro}</div> : null}
+    <section
+      className={tone === "emergency" ? `${cls("hero")} ${cls("emergency")}` : cls("hero")}
+      aria-label={title}
+    >
+      <div className={cls("inner")}>
+        {kicker ? <p className={cls("kicker")}>{kicker}</p> : null}
+        <h1 className={cls("title")}>{title}</h1>
+        {intro ? <div className={cls("intro")}>{intro}</div> : null}
         {children}
       </div>
     </section>

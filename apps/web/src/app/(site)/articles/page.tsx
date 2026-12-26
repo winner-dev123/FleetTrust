@@ -4,12 +4,20 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { Badge, EmptyState, Notice } from "@/components/feedback";
+import { EmptyState } from "@/components/feedback";
 import { formatDate, titleCase } from "@fleettrust/types";
 import { publicApi } from "@/lib/public-api";
 import { Icon } from "@/components/icon";
 import { ARTICLE_COVERS, PHOTOS } from "@/lib/photos";
 import { serverLocale } from "@/lib/locale-server";
+
+import uiModule from "../public.module.css";
+import stylesModule from "./articles.module.css";
+import { initial, TOPIC_ICONS } from "./topics";
+import { moduleClasses } from "../module-classes";
+
+const ui = moduleClasses(uiModule);
+const styles = moduleClasses(stylesModule);
 
 export const dynamic = "force-dynamic";
 // Room for an API cold start (25 s client timeout, ADR-0037).
@@ -26,9 +34,14 @@ export async function generateMetadata(): Promise<Metadata> {
 const isCategory = (value: unknown): value is ArticleCategory =>
   typeof value === "string" && (ARTICLE_CATEGORIES as readonly string[]).includes(value);
 
-/** Community articles. The search form is a plain GET form, so it works without JavaScript. */
+/**
+ * Community articles, after the articles mockup: a big serif title, topic pills and a search
+ * box in one row, then cards with a cover, a topic label, the title, a summary and the author.
+ * The search form is a plain GET form, so it works without JavaScript.
+ */
 export default async function ArticlesPage(props: PageProps<"/articles">) {
   await serverLocale();
+  const t = copy.web.articles;
   const params = await props.searchParams;
   const q = typeof params["q"] === "string" ? params["q"].trim().slice(0, 200) : "";
   const category = isCategory(params["category"]) ? params["category"] : undefined;
@@ -48,30 +61,15 @@ export default async function ArticlesPage(props: PageProps<"/articles">) {
   if (page.nextCursor) next.set("cursor", page.nextCursor);
 
   return (
-    <>
-      <section className="feature-hero feature-hero--ribbons" aria-labelledby="articles-title">
-        <div className="feature-hero__grid">
-          <div>
-            <p className="page-hero__kicker">{copy.web.nav.knowledgeHub}</p>
-            <h1 id="articles-title">{copy.web.articles.title}</h1>
-            <p className="feature-hero__intro">{copy.web.articles.intro}</p>
-          </div>
-          <div className="knowledge-visual">
-            <Image
-              className="knowledge-photo"
-              src={PHOTOS.coastalDriver}
-              alt={copy.web.articles.heroImageAlt}
-              sizes="(max-width: 900px) 100vw, 45vw"
-              priority
-            />
-            <span className="knowledge-visual__badge">
-              <Icon name="shield" size={20} /> {copy.web.articles.photoBadge}
-            </span>
-          </div>
-        </div>
-      </section>
-      <div className="container stack stack--lg">
-        <nav className="topic-pills" aria-label={copy.web.articles.topic}>
+    <div className={`${ui("wrap")} ${styles("page")}`}>
+      <header className={styles("head")}>
+        <p className={ui("eyebrow")}>{copy.web.nav.knowledgeHub}</p>
+        <h1 className={styles("title")}>{t.title}</h1>
+        <p className={styles("intro")}>{t.intro}</p>
+      </header>
+
+      <div className={styles("toolbar")}>
+        <nav className={styles("topics")} aria-label={t.topic}>
           {[undefined, ...ARTICLE_CATEGORIES].map((value) => {
             const href = new URLSearchParams();
             if (q) href.set("q", q);
@@ -80,93 +78,125 @@ export default async function ArticlesPage(props: PageProps<"/articles">) {
             return (
               <Link
                 key={value ?? "all"}
-                className="topic-pill"
+                className={styles("topic")}
                 href={query ? `/articles?${query}` : "/articles"}
                 aria-current={value === category ? "page" : undefined}
               >
-                {value ? titleCase(value) : copy.web.articles.allTopics}
+                <Icon name={value ? TOPIC_ICONS[value] : "shield"} size={18} />
+                {value ? titleCase(value) : t.allTopics}
               </Link>
             );
           })}
         </nav>
-        <Notice tone="caution">
-          <p>
-            <strong>{localizeFixed(page.label)}.</strong> {copy.web.articles.disclaimer}
-          </p>
-        </Notice>
-        {hubEmpty ? (
-          <section className="first-post" aria-labelledby="first-post-title">
-            <div className="first-post__photos" aria-hidden="true">
-              {[PHOTOS.tyrePressure, PHOTOS.roadsideKit, PHOTOS.safePullout].map((photo) => (
-                <Image key={photo.src} src={photo} alt="" sizes="(max-width: 760px) 33vw, 180px" />
-              ))}
-            </div>
-            <div className="first-post__text">
-              <p className="page-hero__kicker">{copy.web.articles.startKicker}</p>
-              <h2 id="first-post-title">{copy.web.articles.startTitle}</h2>
-              <p className="muted">{copy.web.articles.startBody}</p>
-              <p>
-                <Link className="btn btn--primary" href="/app/community/write">
-                  {copy.web.articles.startCta} <Icon name="arrow" size={16} />
-                </Link>
-              </p>
-            </div>
-          </section>
-        ) : null}
         {hubEmpty ? null : (
-          <form className="card cluster" role="search" action="/articles" method="get">
-            <div className="field" style={{ flex: "1 1 220px" }}>
-              <label className="field__label" htmlFor="article-q">
-                {copy.web.articles.searchLabel}
-              </label>
-              <input id="article-q" name="q" className="input" defaultValue={q} maxLength={200} />
-            </div>
+          <form className={styles("search")} role="search" action="/articles" method="get">
+            <label className="visually-hidden" htmlFor="article-q">
+              {t.searchLabel}
+            </label>
+            <span className={styles("searchBox")}>
+              <Icon name="search" size={20} />
+              <input
+                id="article-q"
+                name="q"
+                type="search"
+                defaultValue={q}
+                maxLength={200}
+                placeholder={t.searchLabel}
+              />
+            </span>
             {category ? <input type="hidden" name="category" value={category} /> : null}
-            <button type="submit" className="btn btn--primary" style={{ alignSelf: "flex-end" }}>
-              {copy.web.articles.search}
+            <button type="submit" className="btn btn--primary">
+              {t.search}
             </button>
           </form>
         )}
+      </div>
 
-        {hubEmpty ? null : page.items.length === 0 ? (
-          <EmptyState title={copy.web.articles.emptyTitle}>
-            <p>{copy.web.articles.emptyBody}</p>
-          </EmptyState>
-        ) : (
-          <ul className="list-plain article-grid">
-            {page.items.map((article) => (
-              <li key={article.id}>
-                <article className="card list-card article-card">
+      <p className={styles("disclaimer")}>
+        <Icon name="alert" size={18} />
+        <span>
+          <strong>{localizeFixed(page.label)}.</strong> {t.disclaimer}
+        </span>
+      </p>
+
+      {hubEmpty ? (
+        <section className={styles("firstPost")} aria-labelledby="first-post-title">
+          <div className={styles("firstPhotos")} aria-hidden="true">
+            {[PHOTOS.tyrePressure, PHOTOS.roadsideKit, PHOTOS.safePullout].map((photo) => (
+              <Image
+                key={photo.src}
+                className={ui("photo")}
+                src={photo}
+                alt=""
+                sizes="(max-width: 760px) 33vw, 220px"
+              />
+            ))}
+          </div>
+          <div>
+            <p className={ui("eyebrow")}>{t.startKicker}</p>
+            <h2 id="first-post-title">{t.startTitle}</h2>
+            <p className={styles("muted")}>{t.startBody}</p>
+            <Link className="btn btn--primary" href="/app/community/write">
+              {t.startCta} <Icon name="arrow" size={16} />
+            </Link>
+          </div>
+        </section>
+      ) : page.items.length === 0 ? (
+        <EmptyState title={t.emptyTitle}>
+          <p>{t.emptyBody}</p>
+        </EmptyState>
+      ) : (
+        <ul className={styles("grid")}>
+          {page.items.map((article) => (
+            <li key={article.id}>
+              <article className={styles("card")}>
+                <div className={styles("cover")}>
                   <Image
-                    className="article-card__cover"
+                    className={ui("photo")}
                     src={ARTICLE_COVERS[article.category]}
                     alt=""
+                    fill
                     sizes="(max-width: 760px) 100vw, 33vw"
                   />
-                  <h2 className="card__title">
+                  <span className={styles("label")}>
+                    <Icon name={TOPIC_ICONS[article.category]} size={16} />
+                    {titleCase(article.category)}
+                  </span>
+                </div>
+                <div className={styles("cardBody")}>
+                  <h2 className={styles("cardTitle")}>
                     <Link href={`/articles/${article.slug}`}>{article.title}</Link>
                   </h2>
-                  <p className="small muted">
-                    {article.author.displayName}
-                    {article.author.organization
-                      ? ` · ${article.author.organization.name}`
-                      : ""} · {formatDate(article.publishedAt)} · {titleCase(article.category)}
+                  <p className={styles("summary")}>{article.summary ?? article.excerpt}</p>
+                  <p className={styles("byline")}>
+                    <span className={styles("avatar")} aria-hidden="true">
+                      {initial(article.author.displayName)}
+                    </span>
+                    <span>
+                      {article.author.displayName}
+                      {article.author.organization
+                        ? ` · ${article.author.organization.name}`
+                        : ""}{" "}
+                      • {formatDate(article.publishedAt)}
+                    </span>
                   </p>
-                  <p>{article.summary ?? article.excerpt}</p>
-                  <Badge>{plural(article.commentCount, copy.web.articles.comments)}</Badge>
-                </article>
-              </li>
-            ))}
-          </ul>
-        )}
-        {page.nextCursor ? (
-          <p>
-            <Link className="btn btn--secondary" href={`/articles?${next.toString()}`}>
-              {copy.web.articles.more}
-            </Link>
-          </p>
-        ) : null}
-      </div>
-    </>
+                  <p className={styles("comments")}>
+                    <Icon name="message" size={16} />
+                    {plural(article.commentCount, t.comments)}
+                  </p>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      )}
+      {page.nextCursor ? (
+        <p className={styles("more")}>
+          <Link className="btn btn--secondary" href={`/articles?${next.toString()}`}>
+            {t.more}
+          </Link>
+        </p>
+      ) : null}
+    </div>
   );
 }

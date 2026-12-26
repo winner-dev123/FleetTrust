@@ -10,10 +10,12 @@ import { type Suggestion, SuggestInput } from "@/components/suggest-input";
 import { CATEGORY_ICONS } from "@/lib/category-icons";
 import { useSession } from "@/lib/session";
 
-import styles from "./home.module.css";
+import stylesModule from "./home.module.css";
+import { moduleClasses } from "./module-classes";
+
+const cls = moduleClasses(stylesModule);
 
 const t = copy.web.home;
-const cls = (name: string): string => styles[name] ?? "";
 
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
