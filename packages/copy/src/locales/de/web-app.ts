@@ -225,6 +225,9 @@ export const webApp: WebAppMessages = {
     sortOldest: "Älteste",
     sortTitle: "Titel (A–Z)",
     noMatches: "Keine Artikel passen zu Ihrer Suche.",
+    heldForReview:
+      "Ihr Artikel wurde gesendet. Da Ihr Konto neu ist, prüft ihn ein Moderator, bevor er im Wissensbereich erscheint. Bis dahin steht er unten, als wartend markiert.",
+    draftSaved: "Entwurf gespeichert. Er steht unten; nur Sie können ihn sehen.",
   },
 
   write: {

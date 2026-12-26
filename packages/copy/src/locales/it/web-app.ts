@@ -219,6 +219,9 @@ export const webApp: WebAppMessages = {
     sortOldest: "Meno recenti",
     sortTitle: "Titolo (A–Z)",
     noMatches: "Nessun articolo corrisponde alla ricerca.",
+    heldForReview:
+      "Il tuo articolo è stato inviato. Poiché il tuo account è nuovo, un moderatore lo controlla prima che compaia nella sezione conoscenze. Fino ad allora è elencato qui sotto, segnato come in attesa.",
+    draftSaved: "Bozza salvata. È elencata qui sotto; solo tu puoi vederla.",
   },
 
   write: {
