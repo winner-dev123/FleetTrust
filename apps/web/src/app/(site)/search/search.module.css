@@ -1,19 +1,34 @@
-/* Provider search, after the search mockup: title, search bar, a filter row of chips and
-   selects, then the results list on the left and the map on the right. */
+/* Provider search, after the search mockup: a title with the result count, a one-line search
+   bar, a row of filter boxes, then the results list on the left and a tall map on the right. */
 
 .page {
-  padding-top: clamp(24px, 4vw, 44px);
+  padding-top: clamp(20px, 3vw, 36px);
   padding-bottom: clamp(32px, 5vw, 64px);
 }
 
 .head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
   margin-bottom: 20px;
 }
 
 .title {
-  margin: 0 0 8px;
-  font-size: clamp(2.1rem, 1.4rem + 2.4vw, 3.4rem);
+  margin: 0 0 6px;
+  font-size: clamp(2.1rem, 1.4rem + 2.4vw, 3.2rem);
   line-height: 1.08;
+}
+
+.count {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 18px;
+}
+
+.count:empty {
+  display: none;
 }
 
 .intro {
@@ -22,29 +37,91 @@
   color: var(--color-text-muted);
 }
 
-/* --- Search bar ------------------------------------------------------------------------ */
+.sorted {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 26rem;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.sorted svg {
+  flex: none;
+  color: var(--color-primary);
+}
+
+/* --- Search bar: one line, two boxed fields and the button ------------------------------- */
 
 .searchBar {
-  padding: 18px 20px 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px;
   border: 1px solid var(--color-border);
   border-radius: 18px;
   background: var(--color-surface);
   box-shadow: 0 14px 34px -24px rgb(43 30 20 / 28%);
 }
 
-.searchFields {
+.searchBox {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 4px 16px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 12px;
 }
 
-.searchFields > :global(.btn) {
-  margin-top: 30px;
+.searchBox + .searchBox {
+  border-left: 1px solid var(--color-border);
+  border-radius: 0 12px 12px 0;
 }
 
-.searchFields :global(.field) {
+.searchBox:focus-within {
+  background: var(--color-surface-sunken);
+}
+
+.boxIcon {
+  display: inline-flex;
+  color: var(--color-primary);
+}
+
+.searchBox :global(.field) {
+  gap: 0;
   margin: 0;
+}
+
+.searchBox :global(.field__label) {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.searchBox :global(.input) {
+  min-height: 34px;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 17px;
+}
+
+.searchBox :global(.input:focus-visible) {
+  outline: none;
+}
+
+.searchBox:has(:global(.input:focus-visible)) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.searchBar > :global(.btn) {
+  align-self: center;
+  margin-right: 4px;
 }
 
 .searchExtra {
@@ -52,7 +129,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 12px;
-  margin-top: 4px;
+  margin: 6px 0 18px;
 }
 
 .searchExtra p {
@@ -61,8 +138,8 @@
   font-size: 14px;
 }
 
-.hint {
-  margin: 0;
+.searchExtra .hint {
+  flex-basis: 100%;
   color: var(--color-primary);
   font-weight: 600;
 }
@@ -71,128 +148,117 @@
   display: none;
 }
 
-@media (max-width: 760px) {
-  .searchFields {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .searchFields > :global(.btn) {
-    margin-top: 6px;
-  }
-}
-
-/* --- Filters ----------------------------------------------------------------------------- */
+/* --- Filter boxes ------------------------------------------------------------------------ */
 
 .filters {
-  display: grid;
-  gap: 14px;
-  margin-top: 18px;
-}
-
-.categories {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.filterLabel {
-  margin-bottom: 8px;
-  padding: 0;
-  color: var(--color-text-muted);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chip {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 1px 2px rgb(43 30 20 / 5%);
-}
-
-.chip input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.chip svg {
-  color: var(--color-primary);
-}
-
-.chip:hover {
-  border-color: var(--color-border-strong);
-}
-
-.chip:has(input:checked) {
-  border-color: var(--fill-primary);
-  background: var(--fill-primary);
-  color: var(--on-fill-primary);
-}
-
-.chip:has(input:checked) svg {
-  color: currentcolor;
-}
-
-.chip:has(input:focus-visible) {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  margin-bottom: 24px;
 }
 
 .filterRow {
   display: flex;
   flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.filterBox {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 12px;
   align-items: center;
-  gap: 12px 24px;
-  padding: 12px 18px;
+  min-width: 210px;
+  padding: 10px 44px 10px 16px;
   border: 1px solid var(--color-border);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--color-primary) 3%, var(--color-surface));
+  background: var(--color-surface);
+  box-shadow: 0 10px 26px -22px rgb(43 30 20 / 30%);
 }
 
-.distance {
-  min-width: 200px;
+.filterBox:focus-within {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
-.distance :global(.field) {
-  display: flex;
-  align-items: center;
+.filterBox .boxIcon {
+  grid-row: 1 / 3;
+  color: var(--color-text);
+}
+
+.filterBox label {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.filterBox select {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  appearance: none;
+  cursor: pointer;
+}
+
+.filterBox select:focus-visible {
+  outline: none;
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  display: inline-flex;
+  color: var(--color-text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.moreButton {
+  position: relative;
+  align-self: center;
   gap: 10px;
-  margin: 0;
 }
 
-.distance :global(.field__label) {
-  margin: 0;
-  white-space: nowrap;
+.moreCount {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.moreFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+.moreFilters[hidden] {
+  display: none;
 }
 
 .toggles {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 22px;
+  gap: 8px 24px;
 }
 
 .toggles :global(.checkbox) {
@@ -202,7 +268,6 @@
 .means {
   display: flex;
   flex: 1 1 320px;
-  align-items: flex-start;
   gap: 8px;
   margin: 0;
   color: var(--color-text-muted);
@@ -224,21 +289,20 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: 14px;
+  margin-bottom: 18px;
 }
 
-/* --- Results and map ------------------------------------------------------------------- */
+/* --- Results and map --------------------------------------------------------------------- */
 
 .results,
 .resultsSingle {
-  margin-top: 24px;
+  display: grid;
+  gap: 24px;
 }
 
 .results {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
-  gap: 28px;
 }
 
 .listColumn {
@@ -247,36 +311,11 @@
   min-width: 0;
 }
 
-.resultsHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 16px;
-}
-
-.resultsHead h2 {
-  margin: 0;
-  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
-}
-
-.count {
-  margin: 0;
-  color: var(--color-text-muted);
-}
-
-.count:empty {
-  display: none;
-}
-
-.resultsHead > :global(.btn) {
-  margin-left: auto;
-}
-
 .disclaimer {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 12px 16px;
+  padding: 10px 14px;
   border: 1px solid var(--color-border);
   border-radius: 12px;
   background: var(--color-surface);
@@ -290,12 +329,21 @@
   color: var(--color-primary);
 }
 
+.disclaimer > div {
+  flex: 1;
+}
+
 .disclaimer p {
   margin: 0;
 }
 
 .disclaimer p + p {
-  margin-top: 4px;
+  margin-top: 2px;
+}
+
+.disclaimer > :global(.btn) {
+  flex: none;
+  align-self: center;
 }
 
 .list {
@@ -312,8 +360,8 @@
 
 .result {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) auto;
-  gap: 18px;
+  grid-template-columns: 180px minmax(0, 1fr) auto;
+  gap: 20px;
   padding: 12px;
   border: 1px solid var(--color-border);
   border-radius: 16px;
@@ -332,7 +380,7 @@
   display: grid;
   overflow: hidden;
   place-items: center;
-  min-height: 120px;
+  min-height: 140px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
   color: var(--color-primary);
@@ -403,7 +451,8 @@
 
 .badges li {
   margin: 0;
-  font-size: 13px;
+  padding: 3px 10px;
+  font-size: 12.5px;
 }
 
 .prices {
@@ -425,7 +474,11 @@
 
 .prices svg {
   flex: none;
-  color: var(--color-primary);
+  box-sizing: content-box;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--fill-primary);
+  color: var(--on-fill-primary);
 }
 
 .side {
@@ -441,6 +494,7 @@
 .open {
   margin: 0;
   color: var(--color-text-muted);
+  font-size: 17px;
   font-weight: 600;
 }
 
@@ -471,84 +525,102 @@
 
 .mapColumn {
   position: sticky;
-  top: 96px;
-  display: grid;
-  gap: 10px;
+  top: 20px;
   min-width: 0;
 }
 
-.mapHead {
-  display: flex;
-  justify-content: flex-end;
-}
+.mapCard {
+  --map-height-lg: min(680px, calc(100vh - 150px));
 
-/* Until the map is opened: a soft map-like card with numbered pins and the button to open it. */
-.mapTeaser {
-  position: relative;
   display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 14px;
-  min-height: 420px;
-  padding: 28px;
-  overflow: hidden;
+  gap: 10px;
+  padding: 10px;
   border: 1px solid var(--color-border);
-  border-radius: 18px;
-  background:
-    radial-gradient(
-      circle at 50% 45%,
-      color-mix(in srgb, var(--color-primary) 16%, transparent) 0 22%,
-      transparent 23%
-    ),
-    linear-gradient(color-mix(in srgb, var(--color-border) 80%, transparent) 1px, transparent 1px) 0
-      0 / 56px 56px,
-    linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--color-border) 80%, transparent) 1px,
-        transparent 1px
-      )
-      0 0 / 56px 56px,
-    color-mix(in srgb, var(--color-accent) 6%, var(--color-surface-sunken));
-  text-align: center;
+  border-radius: 22px;
+  background: var(--color-surface);
+  box-shadow: 0 18px 40px -28px rgb(43 30 20 / 34%);
 }
 
-.mapTeaser p {
-  max-width: 24rem;
+.mapPlace,
+.mapLegend,
+.mapHide {
+  position: absolute;
+  z-index: 3;
   margin: 0;
-  padding: 6px 14px;
-  border-radius: 10px;
+}
+
+.mapPlace,
+.mapLegend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
   background: var(--color-surface);
-  color: var(--color-text);
+  box-shadow: 0 10px 24px -16px rgb(43 30 20 / 40%);
   font-weight: 600;
 }
 
-.teaserArt {
-  display: flex;
-  gap: 18px;
+.mapPlace {
+  top: 14px;
+  left: 14px;
+  max-width: calc(100% - 200px);
+  font-size: 16px;
 }
 
-.teaserPin {
-  display: grid;
+.mapPlace span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mapPlace svg {
+  flex: none;
+  color: var(--color-primary);
+}
+
+.mapHide {
+  top: 14px;
+  right: 14px;
+}
+
+.mapLegend {
+  bottom: 14px;
+  left: 14px;
+  max-width: calc(100% - 90px);
+  font-size: 14px;
+}
+
+.legendPin {
+  display: inline-grid;
+  flex: none;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 26px;
+  height: 26px;
   border: 2px solid #fff;
-  border-radius: 50% 50% 50% 0;
+  border-radius: 50%;
   background: var(--fill-primary);
   color: var(--on-fill-primary);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  transform: rotate(-45deg);
 }
 
-.teaserPin:nth-child(even) {
-  margin-top: 28px;
+.mapInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text-muted);
+  font-size: 14px;
 }
 
-@media (min-width: 1024px) {
-  .mapTeaser {
-    min-height: 600px;
-  }
+.mapInfo svg {
+  flex: none;
+  color: var(--color-primary);
 }
 
 @media (max-width: 1100px) {
@@ -556,19 +628,30 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* The map (or the button that opens it) comes before the list on smaller screens. */
   .mapColumn {
     position: static;
-    order: -1;
+  }
+}
+
+@media (max-width: 860px) {
+  .searchBar {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .mapTeaser {
-    min-height: 0;
-    padding: 18px;
+  .searchBox + .searchBox {
+    border-top: 1px solid var(--color-border);
+    border-left: 0;
+    border-radius: 0;
   }
 
-  .teaserArt {
-    display: none;
+  .searchBar > :global(.btn) {
+    justify-self: stretch;
+    margin: 0;
+  }
+
+  .filterBox {
+    flex: 1 1 200px;
+    min-width: 0;
   }
 }
 
@@ -596,5 +679,13 @@
   .view {
     margin-top: 0;
     margin-left: auto;
+  }
+
+  .mapPlace {
+    max-width: calc(100% - 170px);
+  }
+
+  .mapLegend {
+    display: none;
   }
 }

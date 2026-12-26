@@ -61,8 +61,9 @@ export async function generateMetadata(props: PageProps<"/providers/[slug]">): P
 
 /**
  * Public provider profile, after the provider mockup: a header with the evidence FleetTrust
- * checked, a request-a-quote card on the right, then cards for services and indicative prices,
- * branches and photos. No star ratings: only what was checked and what the provider published.
+ * checked, a request-a-quote card on the right, then three panels side by side (services and
+ * indicative prices, branches, photos) and a trust strip. No star ratings: only what was checked
+ * and what the provider published.
  */
 export default async function ProviderPage(props: PageProps<"/providers/[slug]">) {
   await serverLocale();
@@ -198,6 +199,26 @@ export default async function ProviderPage(props: PageProps<"/providers/[slug]">
           <ButtonLink large block href={requestHref}>
             <Icon name="arrow" size={18} /> {t.requestQuote}
           </ButtonLink>
+          <p className={styles("free")}>
+            <SiteIcon name="lock" size={16} />
+            {t.freeToAsk}
+          </p>
+          <ul className={styles("benefits")}>
+            <li>
+              <Icon name="users" size={26} />
+              <span>
+                <strong>{t.onlyThemTitle}</strong>
+                {t.onlyThemBody}
+              </span>
+            </li>
+            <li>
+              <Icon name="shield" size={26} />
+              <span>
+                <strong>{t.choiceTitle}</strong>
+                {t.choiceBody}
+              </span>
+            </li>
+          </ul>
           <ContactDetails slug={profile.slug} />
         </aside>
       </div>
@@ -310,14 +331,14 @@ export default async function ProviderPage(props: PageProps<"/providers/[slug]">
           </ul>
         </section>
 
-        {gallery.length > 0 ? (
-          <section
-            aria-labelledby="photos-heading"
-            className={`${ui("card")} ${styles("panel")} ${styles("photos")}`}
-          >
-            <h2 id="photos-heading" className={styles("panelTitle")}>
-              <SiteIcon name="camera" size={24} /> {t.photos}
-            </h2>
+        <section
+          aria-labelledby="photos-heading"
+          className={`${ui("card")} ${styles("panel")} ${styles("photos")}`}
+        >
+          <h2 id="photos-heading" className={styles("panelTitle")}>
+            <SiteIcon name="camera" size={24} /> {t.photos}
+          </h2>
+          {gallery.length > 0 ? (
             <ul className={styles("gallery")}>
               {gallery.map((photo) => (
                 <li key={photo.url}>
@@ -327,16 +348,26 @@ export default async function ProviderPage(props: PageProps<"/providers/[slug]">
                 </li>
               ))}
             </ul>
-          </section>
-        ) : null}
+          ) : (
+            <p className={styles("noPhotos")}>
+              <SiteIcon name="camera" size={30} />
+              {t.noPhotos}
+            </p>
+          )}
+        </section>
       </div>
 
       <footer className={styles("trust")}>
-        <p>
+        <p className={styles("trustNote")}>
           <Icon name="shield" size={22} />
           {t.verificationNote}
         </p>
         <p>{fill(t.published, { date: formatDate(profile.publishedAt) })}</p>
+        <Link className={styles("trustLink")} href="/how-it-works">
+          <Icon name="shield" size={20} />
+          {t.howVerification}
+          <Icon name="arrow" size={16} />
+        </Link>
       </footer>
     </div>
   );

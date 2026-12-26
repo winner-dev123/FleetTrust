@@ -9,6 +9,8 @@ import {
   PROVIDER_CATEGORIES,
   type ProviderCategory,
   type ProviderSearchResult,
+  VEHICLE_TYPE_LABELS,
+  VEHICLE_TYPES,
   verificationLabel,
   localizeFixed,
 } from "@fleettrust/types";
@@ -18,7 +20,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type SubmitEvent, useEffect, useState } from "react";
 
 import { Button } from "@/components/button";
-import { Checkbox, SelectField, TextField } from "@/components/field";
+import { Checkbox, TextField } from "@/components/field";
 import { EmptyState, ErrorNotice, Loading } from "@/components/feedback";
 import { ProviderMap } from "@/components/provider-map";
 import { errorMessage } from "@fleettrust/sdk";
@@ -31,7 +33,7 @@ import {
   toApiQuery,
 } from "@/lib/search-query";
 import { useSession } from "@/lib/session";
-import { Icon } from "@/components/icon";
+import { Icon, type IconName } from "@/components/icon";
 import { CATEGORY_ICONS } from "@/lib/category-icons";
 
 import serviceFuelPhoto from "../../../../public/images/service-fuel.webp";
@@ -169,9 +171,9 @@ function ResultCard({
 }
 
 /**
- * Provider search, after the search mockup: title, a search bar and a row of filters, then the
- * numbered results on the left and the map on the right. The list is the primary view; the map
- * repeats it and opens on request.
+ * Provider search, after the search mockup: a title with the result count, a one-line search
+ * bar and a row of filter boxes, then the numbered results on the left and the map on the right.
+ * The list is the primary view; the map repeats it and can be hidden.
  */
 export function SearchView() {
   const params = useSearchParams();
@@ -190,6 +192,7 @@ export function SearchView() {
   const [selected, setSelected] = useState<string | null>(null);
   const [mapConfig, setMapConfig] = useState<MapConfig | null>(null);
   const [locating, setLocating] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(() => state.openNow || state.verifiedOnly);
 
   const queryKey = params.toString();
   const signedIn = sessionStatus === "signed-in";
@@ -334,9 +337,13 @@ export function SearchView() {
     }
   }
 
+  const t = copy.web.search;
   const resultCount = results.status === "ready" ? results.items.length : 0;
-  const showMap = state.view === "map" && state.lat !== null && state.lng !== null;
+  const located = state.lat !== null && state.lng !== null;
+  const showMap = state.view === "map" && located;
   const hasResults = results.status === "ready" && results.items.length > 0;
+  const place = state.where || t.chosenPoint;
+  const extraFilters = Number(draft.openNow) + Number(draft.verifiedOnly);
 
   // Filters apply at once, as soon as a place has been chosen.
   const applyFilter = (next: SearchState) => {
@@ -344,43 +351,64 @@ export function SearchView() {
     else setDraft(next);
   };
 
-  const mapToggle =
-    state.lat !== null ? (
-      <Button
-        variant={state.view === "map" ? "secondary" : "primary"}
-        aria-pressed={state.view === "map"}
-        onClick={() => {
-          navigate({ ...state, view: state.view === "map" ? "list" : "map" });
-        }}
-      >
-        <Icon name="pin" size={18} />{" "}
-        {state.view === "map" ? copy.web.search.hideMap : copy.web.search.showMap}
-      </Button>
-    ) : null;
+  const mapToggle = located ? (
+    <Button
+      variant="secondary"
+      aria-pressed={state.view === "map"}
+      onClick={() => {
+        navigate({ ...state, view: state.view === "map" ? "list" : "map" });
+      }}
+    >
+      <Icon name="pin" size={18} /> {state.view === "map" ? t.hideMap : t.showMap}
+    </Button>
+  ) : null;
 
   return (
     <div className={`${ui("wrap")} ${styles("page")}`}>
       <header className={styles("head")}>
-        <p className={ui("eyebrow")}>{copy.web.search.heroKicker}</p>
-        <h1 className={styles("title")}>{copy.web.search.heroTitle}</h1>
-        <p className={styles("intro")}>{copy.web.search.intro}</p>
+        <div>
+          {located ? null : <p className={ui("eyebrow")}>{t.heroKicker}</p>}
+          <h1 className={styles("title")}>
+            {located ? fill(t.resultsNear, { place }) : t.heroTitle}
+          </h1>
+          <p role="status" aria-live="polite" className={styles("count")}>
+            {results.status === "ready"
+              ? plural(resultCount, results.nextCursor ? t.resultCountSoFar : t.resultCount)
+              : ""}
+          </p>
+          {located ? null : <p className={styles("intro")}>{t.intro}</p>}
+        </div>
+        {located ? (
+          <p className={styles("sorted")}>
+            <SiteIcon name="info" size={18} />
+            {t.sortedBy}
+          </p>
+        ) : null}
       </header>
 
       <form className={styles("searchBar")} onSubmit={(event) => void submit(event)} role="search">
-        <div className={styles("searchFields")}>
+        <div className={styles("searchBox")}>
+          <span className={styles("boxIcon")} aria-hidden="true">
+            <Icon name="search" size={22} />
+          </span>
           <TextField
-            label={copy.web.search.whatLabel}
-            hint={copy.web.search.whatHint}
+            label={t.whatLabel}
+            placeholder={t.whatHint}
             value={draft.q}
             maxLength={100}
             onChange={(event) => {
               setDraft({ ...draft, q: event.target.value });
             }}
           />
+        </div>
+        <div className={styles("searchBox")}>
+          <span className={styles("boxIcon")} aria-hidden="true">
+            <Icon name="pin" size={22} />
+          </span>
           <TextField
             id="search-where"
-            label={copy.web.search.whereLabel}
-            hint={copy.web.search.whereHint}
+            label={t.whereLabel}
+            placeholder={t.whereHint}
             required
             value={draft.where}
             maxLength={100}
@@ -390,77 +418,95 @@ export function SearchView() {
               setDraft({ ...draft, where: event.target.value, lat: null, lng: null });
             }}
           />
-          <Button type="submit" large>
-            <Icon name="search" size={18} /> {copy.web.search.search}
-          </Button>
         </div>
-        <div className={styles("searchExtra")}>
-          <Button variant="ghost" onClick={useMyLocation} busy={locating}>
-            <Icon name="pin" size={18} />{" "}
-            {locating ? copy.web.search.finding : copy.web.search.useLocation}
-          </Button>
-          <p>{copy.web.search.locationNote}</p>
-        </div>
-        <p className={styles("hint")} role="status">
-          {chooseHint && draft.category && !draft.where ? copy.web.search.chooseWhere : ""}
-        </p>
+        <Button type="submit" large>
+          <Icon name="search" size={18} /> {t.search}
+        </Button>
       </form>
+      <div className={styles("searchExtra")}>
+        <Button variant="ghost" onClick={useMyLocation} busy={locating}>
+          <Icon name="pin" size={18} /> {locating ? t.finding : t.useLocation}
+        </Button>
+        <p>{t.locationNote}</p>
+        <p className={styles("hint")} role="status">
+          {chooseHint && draft.category && !draft.where ? t.chooseWhere : ""}
+        </p>
+      </div>
 
-      <section className={styles("filters")} aria-label={copy.web.search.filters}>
-        <fieldset className={styles("categories")}>
-          <legend className={styles("filterLabel")}>{copy.web.search.category}</legend>
-          <div className={styles("chips")}>
-            {[
-              { value: "", label: copy.web.search.anyCategory },
+      <section className={styles("filters")} aria-label={t.filters}>
+        <div className={styles("filterRow")}>
+          <FilterSelect
+            id="filter-category"
+            icon="tools"
+            label={t.category}
+            value={draft.category ?? ""}
+            options={[
+              { value: "", label: t.anyCategory },
               ...PROVIDER_CATEGORIES.map((category) => ({
                 value: category,
                 label: CATEGORY_LABELS[category],
               })),
-            ].map((option) => {
-              const category = PROVIDER_CATEGORIES.find((c) => c === option.value);
-              return (
-                <label key={option.value || "any"} className={styles("chip")}>
-                  <input
-                    type="radio"
-                    name="category"
-                    value={option.value}
-                    checked={(draft.category ?? "") === option.value}
-                    onChange={() => {
-                      applyFilter({ ...draft, category: category ?? null });
-                    }}
-                  />
-                  <Icon name={category ? CATEGORY_ICONS[category] : "sliders"} size={17} />
-                  <span>{option.label}</span>
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
-        <div className={styles("filterRow")}>
-          <div className={styles("distance")}>
-            <SelectField
-              label={copy.web.search.distanceLabel}
-              required
-              value={String(draft.radiusKm)}
-              onChange={(event) => {
-                applyFilter({ ...draft, radiusKm: Number(event.target.value) });
-              }}
-              options={RADIUS_OPTIONS.map((km) => ({
-                value: String(km),
-                label: fill(copy.web.search.within, { km }),
-              }))}
-            />
-          </div>
+            ]}
+            onChange={(value) => {
+              applyFilter({
+                ...draft,
+                category: PROVIDER_CATEGORIES.find((c) => c === value) ?? null,
+              });
+            }}
+          />
+          <FilterSelect
+            id="filter-vehicle"
+            icon="car"
+            label={t.vehicleType}
+            value={draft.vehicleType ?? ""}
+            options={[
+              { value: "", label: t.anyVehicle },
+              ...VEHICLE_TYPES.map((type) => ({ value: type, label: VEHICLE_TYPE_LABELS[type] })),
+            ]}
+            onChange={(value) => {
+              applyFilter({
+                ...draft,
+                vehicleType: VEHICLE_TYPES.find((type) => type === value) ?? null,
+              });
+            }}
+          />
+          <FilterSelect
+            id="filter-distance"
+            icon="pin"
+            label={t.distanceLabel}
+            value={String(draft.radiusKm)}
+            options={RADIUS_OPTIONS.map((km) => ({
+              value: String(km),
+              label: fill(t.within, { km }),
+            }))}
+            onChange={(value) => {
+              applyFilter({ ...draft, radiusKm: Number(value) });
+            }}
+          />
+          <Button
+            large
+            className={styles("moreButton")}
+            aria-expanded={moreOpen}
+            aria-controls="more-filters"
+            onClick={() => {
+              setMoreOpen(!moreOpen);
+            }}
+          >
+            <Icon name="sliders" size={20} /> {t.moreFilters}
+            {extraFilters > 0 ? <span className={styles("moreCount")}>{extraFilters}</span> : null}
+          </Button>
+        </div>
+        <div id="more-filters" className={styles("moreFilters")} hidden={!moreOpen}>
           <div className={styles("toggles")}>
             <Checkbox
-              label={copy.web.search.openNow}
+              label={t.openNow}
               checked={draft.openNow}
               onChange={(event) => {
                 applyFilter({ ...draft, openNow: event.target.checked });
               }}
             />
             <Checkbox
-              label={copy.web.search.verifiedOnly}
+              label={t.verifiedOnly}
               checked={draft.verifiedOnly}
               onChange={(event) => {
                 applyFilter({ ...draft, verifiedOnly: event.target.checked });
@@ -470,71 +516,48 @@ export function SearchView() {
           <p className={styles("means")}>
             <Icon name="shield" size={18} />
             <span>
-              <strong>{copy.web.search.verificationMeansTitle}</strong>{" "}
-              {copy.web.search.verificationMeansBody}
+              <strong>{t.verificationMeansTitle}</strong> {t.verificationMeansBody}
             </span>
           </p>
         </div>
       </section>
 
       {places.length > 0 ? (
-        <nav aria-label={copy.web.search.otherPlaces} className={styles("places")}>
-          <span>{copy.web.search.didYouMean}</span>
-          {places.map((place) => (
+        <nav aria-label={t.otherPlaces} className={styles("places")}>
+          <span>{t.didYouMean}</span>
+          {places.map((option) => (
             <button
-              key={`${place.label}-${String(place.location.lat)}`}
+              key={`${option.label}-${String(option.location.lat)}`}
               type="button"
               className="btn btn--ghost"
               onClick={() => {
                 setPlaces([]);
                 navigate({
                   ...state,
-                  where: place.label,
-                  lat: place.location.lat,
-                  lng: place.location.lng,
+                  where: option.label,
+                  lat: option.location.lat,
+                  lng: option.location.lng,
                 });
               }}
             >
-              {place.label}
+              {option.label}
             </button>
           ))}
         </nav>
       ) : null}
 
       <section
-        aria-labelledby="results-heading"
-        className={hasResults ? styles("results") : styles("resultsSingle")}
+        aria-label={t.results}
+        className={hasResults && showMap ? styles("results") : styles("resultsSingle")}
       >
         <div className={styles("listColumn")}>
-          <div className={styles("resultsHead")}>
-            <h2 id="results-heading">
-              {state.lat === null
-                ? copy.web.search.results
-                : fill(copy.web.search.resultsNear, {
-                    place: state.where || copy.web.search.chosenPoint,
-                  })}
-            </h2>
-            <p role="status" aria-live="polite" className={styles("count")}>
-              {results.status === "ready"
-                ? plural(
-                    resultCount,
-                    results.nextCursor
-                      ? copy.web.search.resultCountSoFar
-                      : copy.web.search.resultCount,
-                  )
-                : ""}
-            </p>
-            {/* Without results the map toggle stays here; with results it heads the map column. */}
-            {hasResults ? null : mapToggle}
-          </div>
-
           {results.status === "idle" && state.lat === null && state.where && !formError ? (
-            <Loading label={copy.web.search.findingPlace} />
+            <Loading label={t.findingPlace} />
           ) : null}
           {results.status === "idle" && (state.lat === null ? !state.where || formError : false) ? (
             <>
-              <EmptyState title={copy.web.search.whereTitle}>
-                <p>{copy.web.search.whereBody}</p>
+              <EmptyState title={t.whereTitle}>
+                <p>{t.whereBody}</p>
               </EmptyState>
               <ServiceVideos
                 selected={draft.category}
@@ -551,7 +574,7 @@ export function SearchView() {
               />
             </>
           ) : null}
-          {results.status === "loading" ? <Loading label={copy.web.search.searching} /> : null}
+          {results.status === "loading" ? <Loading label={t.searching} /> : null}
           {results.status === "error" ? <ErrorNotice error={results.error} /> : null}
           {results.status === "ready" ? (
             <>
@@ -561,18 +584,18 @@ export function SearchView() {
                   <p>{localizeFixed(results.disclaimer)}</p>
                   {!signedIn ? (
                     <p>
-                      {copy.web.search.approximateBefore}{" "}
-                      <Link href="/sign-in">{copy.web.search.approximateLink}</Link>.
+                      {t.approximateBefore} <Link href="/sign-in">{t.approximateLink}</Link>.
                     </p>
                   ) : null}
                 </div>
+                {hasResults && !showMap ? mapToggle : null}
               </div>
               {results.items.length === 0 ? (
-                <EmptyState title={copy.web.search.noneTitle}>
-                  <p>{copy.web.search.noneBody}</p>
+                <EmptyState title={t.noneTitle}>
+                  <p>{t.noneBody}</p>
                 </EmptyState>
               ) : (
-                <ol className={styles("list")} aria-label={copy.web.search.providers}>
+                <ol className={styles("list")} aria-label={t.providers}>
                   {results.items.map((result, index) => (
                     <li key={result.branchId}>
                       <ResultCard
@@ -587,12 +610,11 @@ export function SearchView() {
               {results.nextCursor ? (
                 <div className={styles("more")}>
                   <Button
-                    variant="secondary"
+                    variant="ghost"
                     busy={results.loadingMore}
                     onClick={() => void loadMore()}
                   >
-                    {results.loadingMore ? copy.web.search.loading : copy.web.search.showMore}{" "}
-                    <Icon name="arrow" size={16} />
+                    {results.loadingMore ? t.loading : t.showMore} <Icon name="arrow" size={16} />
                   </Button>
                 </div>
               ) : null}
@@ -600,48 +622,95 @@ export function SearchView() {
           ) : null}
         </div>
 
-        {hasResults ? (
+        {hasResults && showMap && state.lat !== null && state.lng !== null ? (
           <div className={styles("mapColumn")}>
-            {showMap && state.lat !== null && state.lng !== null ? (
-              <>
-                <div className={styles("mapHead")}>{mapToggle}</div>
-                <ProviderMap
-                  center={{ lat: state.lat, lng: state.lng }}
-                  config={mapConfig}
-                  selectedId={selected}
-                  onSelect={(id) => {
-                    setSelected(id);
-                    document
-                      .getElementById(`result-${id}`)
-                      ?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-                  }}
-                  pins={results.items.map((result, index) => ({
-                    id: result.branchId,
-                    number: index + 1,
-                    label: fill(copy.web.search.pinLabel, {
-                      name: result.tradingName,
-                      distance: formatDistance(result.distanceKm * 1000),
-                    }),
-                    location: result.location,
-                  }))}
-                />
-              </>
-            ) : (
-              <div className={styles("mapTeaser")}>
-                <span className={styles("teaserArt")} aria-hidden="true">
-                  {results.items.slice(0, 5).map((result, index) => (
-                    <span key={result.branchId} className={styles("teaserPin")}>
-                      {index + 1}
-                    </span>
-                  ))}
-                </span>
-                <p>{copy.web.search.mapTeaser}</p>
-                {mapToggle}
-              </div>
-            )}
+            <div className={styles("mapCard")}>
+              <ProviderMap
+                center={{ lat: state.lat, lng: state.lng }}
+                radiusKm={state.radiusKm}
+                config={mapConfig}
+                selectedId={selected}
+                onSelect={(id) => {
+                  setSelected(id);
+                  document
+                    .getElementById(`result-${id}`)
+                    ?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+                }}
+                pins={results.items.map((result, index) => ({
+                  id: result.branchId,
+                  number: index + 1,
+                  label: fill(t.pinLabel, {
+                    name: result.tradingName,
+                    distance: formatDistance(result.distanceKm * 1000),
+                  }),
+                  location: result.location,
+                }))}
+              >
+                <p className={styles("mapPlace")}>
+                  <Icon name="pin" size={18} />
+                  <span>{place}</span>
+                </p>
+                <div className={styles("mapHide")}>{mapToggle}</div>
+                <p className={styles("mapLegend")}>
+                  <span className={styles("legendPin")} aria-hidden="true">
+                    1
+                  </span>
+                  {t.mapLegend}
+                </p>
+              </ProviderMap>
+              <p className={styles("mapInfo")}>
+                <SiteIcon name="info" size={18} />
+                {fill(t.mapRadius, { km: state.radiusKm, place })}
+              </p>
+            </div>
           </div>
         ) : null}
       </section>
+    </div>
+  );
+}
+
+/**
+ * A filter box after the search mockup: an icon, a small label and the current choice. It is a
+ * native select underneath, so keyboard and screen reader use stays standard.
+ */
+function FilterSelect({
+  id,
+  icon,
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  id: string;
+  icon: IconName;
+  label: string;
+  value: string;
+  options: readonly { value: string; label: string }[];
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div className={styles("filterBox")}>
+      <span className={styles("boxIcon")} aria-hidden="true">
+        <Icon name={icon} size={24} />
+      </span>
+      <label htmlFor={id}>{label}</label>
+      <select
+        id={id}
+        value={value}
+        onChange={(event) => {
+          onChange(event.target.value);
+        }}
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+      <span className={styles("chevron")} aria-hidden="true">
+        <Icon name="chevron" size={18} />
+      </span>
     </div>
   );
 }

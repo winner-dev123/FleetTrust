@@ -480,8 +480,7 @@ export const web = {
     verificationNote:
       "Verification means FleetTrust checked documents for that item. It isn't an endorsement or a quality rating, and plans can't buy it.",
     requestQuote: "Request a quote",
-    quoteIntro:
-      "Tell this provider what you need. Only they receive your request, and you decide whether to accept a quote.",
+    quoteIntro: "Tell this provider what you need.",
     backToSearch: "Back to search",
     vehicles: "Vehicles: {types}",
     services: "Services and indicative prices",
@@ -501,6 +500,13 @@ export const web = {
     verifiedTitle: "What FleetTrust verified",
     today: "Today",
     photos: "Photos",
+    freeToAsk: "Free to ask, and you don't have to accept.",
+    onlyThemTitle: "Only this provider",
+    onlyThemBody: "Your request goes to them and no one else.",
+    choiceTitle: "You stay in control",
+    choiceBody: "Compare the quote, then accept it or not.",
+    noPhotos: "No photos added yet.",
+    howVerification: "How verification works",
     days: {
       mon: "Monday",
       tue: "Tuesday",
@@ -623,7 +629,6 @@ export const web = {
     chosenPoint: "the chosen point",
     hideMap: "Hide map",
     showMap: "Show map",
-    mapTeaser: "See these results on a map. The numbers match the list.",
     resultCount: { one: "{count} result.", other: "{count} results." },
     resultCountSoFar: { one: "{count} result so far.", other: "{count} results so far." },
     findingPlace: "Finding that place…",
@@ -638,6 +643,12 @@ export const web = {
     pinLabel: "{name}, {distance}",
     loading: "Loading…",
     showMore: "Show more results",
+    vehicleType: "Vehicle type",
+    anyVehicle: "All vehicles",
+    moreFilters: "More filters",
+    sortedBy: "Sorted by relevance. Plans never change the order.",
+    mapLegend: "Pin numbers match the list",
+    mapRadius: "Showing providers within {km} km of {place}.",
   },
 
   searchPage: {
