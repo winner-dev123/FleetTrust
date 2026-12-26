@@ -65,7 +65,7 @@ Constraints already in place:
    - **Sign-in is real:** email link through the Firebase Auth emulator.
    - **The API is a mock (`e2e/mock-api.ts`):** every response is validated against the `@fleettrust/types` schema. A mismatch fails the run, so the mock can't drift from the contract.
    - A new CI job runs the browser tests.
-7. **Realtime on the web.** Conversations and active emergency alerts refresh by polling (10 and 15 seconds). The WebSocket channel (ADR-0024) can replace polling later without changing the screens.
+7. **Realtime on the web.** Active emergency alerts refresh by polling (15 seconds). Conversations use the WebSocket channel (ADR-0024) through the shared `RealtimeClient` in `@fleettrust/sdk`, for new messages and "typing"; while the socket isn't live (blocked, offline, reconnecting) they poll every 10 seconds. The socket is open only while a conversation is on screen, because an open connection keeps a Cloud Run instance billed (ADR-0037). The unread badges on the messages and bell icons poll the inbox once a minute while the tab is visible, and on every page change.
 
 ## Consequences
 

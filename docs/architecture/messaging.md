@@ -58,8 +58,14 @@ JSON text frames. **The first frame must be `auth`.** Never put the token in the
 ← { "type": "message_updated", "conversationId": "…", "message": { "status": "hidden", "body": null, … } }
 ← { "type": "inbox", "conversationId": "…", "lastSeq": 44 }
 ← { "type": "notification", "notification": { … } }
+→ { "type": "typing", "conversationId": "…" }
+← { "type": "typing", "conversationId": "…", "name": null }
 → { "type": "ping" }   ← { "type": "pong" }
 ```
+
+**Typing:** send `typing` while the person types in a conversation you are subscribed to (the shared client sends it at most every 3 s; the server passes on at most one every 2 s per socket, and only if the person may send there). The others subscribed get `typing`; `name` is set in groups and null otherwise (the conversation title names the other side). Never stored, never echoed to the sender, and dropped for blocked senders in groups. Show it for a few seconds after the last one.
+
+**Clients:** `RealtimeClient` in `@fleettrust/sdk` is shared by the mobile app and the website; each passes its own socket factory.
 
 **Reconnecting:** keep the highest `seq` you have per conversation. After reconnecting, subscribe with `after` set to it; the missed messages arrive first, in order, then live ones. If you get `replay_truncated`, page the rest over REST with `after=nextAfter`.
 
@@ -78,7 +84,7 @@ The server pings every 30 s. A connection lasts at most 60 minutes on Cloud Run;
 
 | Method & path                                                              | Notes                                                                                                                                         |
 | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GET /v1/me/inbox`                                                         | `{ notifications (latest 50), unreadNotifications, unreadConversations }`                                                                     |
+| `GET /v1/me/inbox`                                                         | `{ notifications (latest 50), unreadNotifications, unreadConversations, unreadMessages }`                                                     |
 | `POST /v1/me/notifications/:id/read`, `POST /v1/me/notifications/read-all` |                                                                                                                                               |
 | `GET` / `PATCH /v1/me/messaging-preferences`                               | See below                                                                                                                                     |
 | `PUT /v1/me/devices`                                                       | `{ fid, platform: ios \| android \| web }`. The Firebase Installation ID of the app. Re-registering on a new sign-in moves it to the new user |
