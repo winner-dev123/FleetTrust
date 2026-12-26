@@ -121,6 +121,7 @@ Set these on the `staging` and `production` environments. The `terraform output 
 | `GCP_JOBS_SERVICE_ACCOUNT`       | `jobs_service_account`                                                                                 |
 | `PUBLIC_API_URL`                 | `https://api.<domain>` (or the `run.app` URL before DNS)                                               |
 | `WEB_URL`                        | `https://<website domain>` (also the allowed CORS origin)                                              |
+| `CORS_ORIGINS`                   | Optional: comma-separated website origins when there are several domains; defaults to `WEB_URL`        |
 | `APP_HOSTING_BACKEND`            | Leave empty: Vercel deploys the website from Git                                                       |
 | `STAGING_REGISTRY`               | Production only: staging's `registry` output                                                           |
 
