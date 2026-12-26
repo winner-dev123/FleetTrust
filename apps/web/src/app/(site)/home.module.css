@@ -1,1277 +1,220 @@
-/*
- * Home page from the FleetTrust Figma Make design (Nov 2026). Values follow the Make CSS; colours
- * use the design tokens (globals/theme) so dark mode and contrast checks keep working.
- */
+/* Home page, after the website mockup: headline left, a wide photo on the right with a soft
+   curved edge, the search bar floating over the photo's lower edge, then a row of services and
+   three value cards. */
 
 .home {
-  --home-accent-tint: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
-  --home-shadow: 0 18px 55px rgb(64 40 24 / 13%);
-  overflow: hidden;
-}
-
-.container {
-  width: min(1180px, calc(100% - 48px));
-  margin-inline: auto;
+  padding-bottom: clamp(32px, 5vw, 64px);
 }
 
 /* --- Hero ------------------------------------------------------------------------------ */
 
 .hero {
   position: relative;
-  background: linear-gradient(
-    115deg,
-    color-mix(in srgb, rgb(var(--deco-warm)) 14%, var(--color-background)) 0%,
-    var(--color-background) 47%,
-    color-mix(in srgb, var(--color-primary) 12%, var(--color-background)) 100%
-  );
-  padding: 74px 0 80px;
+  isolation: isolate;
 }
 
-.heroGlow {
+/* The warm band behind the hero; it stops half-way down the search bar. */
+.band {
   position: absolute;
-  width: 430px;
-  height: 430px;
-  left: -180px;
-  bottom: -240px;
-  border-radius: 50%;
-  background: rgb(var(--deco-warm));
-  filter: blur(80px);
-  opacity: 0.24;
-  pointer-events: none;
+  z-index: -1;
+  inset: 0 0 52px;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 90% at 0% 0%, rgb(var(--deco-warm) / 16%), transparent 70%),
+    color-mix(in srgb, var(--color-primary) 4%, var(--color-background));
+}
+
+.photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 54%;
+  overflow: hidden;
+  border-bottom-left-radius: 46% 34%;
+  mask-image: linear-gradient(90deg, transparent 0, #000 30%);
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: 40% 30%;
 }
 
 .heroGrid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  min-height: 565px;
-  align-items: center;
-  gap: 52px;
+  grid-template-columns: minmax(0, 46rem);
+  padding-top: clamp(40px, 6vw, 84px);
+  padding-bottom: 34px;
 }
 
+/* The text keeps to the left half, clear of the photo. */
 .heroCopy {
+  max-width: min(44rem, 46vw);
+}
+
+.phonePhoto {
+  display: none;
+}
+
+.dock {
   position: relative;
   z-index: 2;
-  padding-top: 6px;
 }
 
-.eyebrow,
-.kicker {
-  color: var(--color-primary);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 12px;
+@media (max-width: 900px) {
+  .band {
+    bottom: 0;
+  }
+
+  .photo {
+    display: none;
+  }
+
+  .heroCopy {
+    max-width: 44rem;
+  }
+
+  .phonePhoto {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 28px;
+    border-radius: 20px;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+  }
+
+  .heroGrid {
+    padding-bottom: 24px;
+  }
+
+  .dock {
+    padding-bottom: 28px;
+  }
 }
 
-.eyebrow {
-  /* Darker terracotta on the tinted pill keeps 4.5:1 (WCAG 1.4.3). */
-  color: color-mix(in srgb, var(--color-primary) 72%, var(--color-text));
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 7px 11px 7px 7px;
-  background: var(--home-accent-tint);
-  border-radius: 999px;
-}
-
-.eyebrow span {
-  width: 23px;
-  height: 23px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--color-on-primary);
-  background: var(--color-primary);
-}
-
-.heroCopy h1 {
-  font-size: clamp(46px, 5.1vw, 73px);
-  line-height: 1.03;
-  letter-spacing: -0.02em;
-  max-width: 690px;
-  margin: 24px 0 20px;
-  color: var(--color-text);
-}
-
-.heroCopy h1 em {
-  color: var(--color-primary);
-  font-style: normal;
-  position: relative;
-}
-
-.heroCopy h1 em::after {
-  content: "";
-  position: absolute;
-  height: 8px;
-  left: 2px;
-  right: 0;
-  bottom: -4px;
-  border-radius: 50%;
-  border-top: 3px solid #f0a54a;
-  transform: rotate(-1deg);
-}
-
-.lead {
-  font-size: 18px;
-  line-height: 1.65;
-  max-width: 590px;
-  color: var(--color-text-muted);
-  margin: 0 0 28px;
-}
+/* --- Search bar (home-search.tsx) ------------------------------------------------------ */
 
 .searchPanel {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--home-shadow);
-  border-radius: 18px;
-  padding: 11px;
   display: flex;
   align-items: center;
-  max-width: 710px;
+  gap: 8px;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 14px 14px 14px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-surface);
+  box-shadow:
+    0 2px 4px rgb(43 30 20 / 5%),
+    0 26px 50px -26px rgb(43 30 20 / 32%);
 }
 
 .searchField {
-  flex: 1.2;
-  padding: 2px 10px;
+  position: relative;
+  flex: 1.4;
+  min-width: 0;
+  padding: 4px 12px;
+  border-radius: 14px;
 }
 
 .searchField.location {
-  flex: 0.85;
+  flex: 1;
+}
+
+.searchField:focus-within {
+  background: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
 }
 
 .searchField label {
   display: block;
-  font-size: 11px;
-  font-weight: 600;
+  margin: 0 0 2px 32px;
   color: var(--color-text-muted);
-  margin: 0 0 1px 30px;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .inputWrap {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   color: var(--color-primary);
 }
 
 .inputWrap input {
-  min-width: 0;
   width: 100%;
-  min-height: 36px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 4px 0;
   border: 0;
   outline: 0;
-  color: var(--color-text);
   background: transparent;
-  padding: 5px 0;
+  color: var(--color-text);
   font: inherit;
-  font-size: 15px;
-}
-
-/*
- * Focus inside the search panel: no box around the field. The active field gets a soft tint,
- * an accent-coloured label and a short accent line under it, and the whole panel glows (.searchPanel
- * :focus-within), so keyboard users still see where they are (WCAG 2.4.7).
- */
-.searchField {
-  position: relative;
-  border-radius: 12px;
-  transition: background-color 0.2s ease;
-}
-
-.searchField::after {
-  content: "";
-  position: absolute;
-  left: 40px;
-  right: 14px;
-  bottom: 2px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--color-primary);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.searchField:focus-within {
-  background: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface));
-}
-
-.searchField:focus-within::after {
-  transform: scaleX(1);
-}
-
-.searchField:focus-within label {
-  color: color-mix(in srgb, var(--color-primary) 72%, var(--color-text));
-}
-
-.searchField label {
-  transition: color 0.2s ease;
+  font-size: 19px;
 }
 
 .inputWrap input::placeholder {
   color: var(--color-text-muted);
+  opacity: 1;
 }
 
 .divider {
+  flex: none;
+  align-self: stretch;
   width: 1px;
-  height: 40px;
+  margin-block: 6px;
   background: var(--color-border);
 }
 
-.searchButton,
-.bannerButton,
-.helpButton {
-  border: 0;
+.searchButton {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  font: inherit;
-  font-weight: 600;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 28px;
+  border: 0;
   border-radius: 12px;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color 0.2s,
-    transform 0.2s;
-}
-
-.searchButton {
   background: var(--fill-primary);
   color: var(--on-fill-primary);
-  padding: 17px 20px;
-}
-
-.searchButton:hover,
-.bannerButton:hover,
-.helpButton:hover {
-  transform: translateY(-1px);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgb(43 30 20 / 14%);
 }
 
 .searchButton:hover {
-  background: var(--fill-primary-hover);
+  background: var(--fill-primary-hover-end);
 }
 
-.trustRow {
-  margin-top: 23px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.badges {
-  display: flex;
-}
-
-.badges span {
-  width: 34px;
-  height: 34px;
-  border: 3px solid var(--color-background);
-  background: #f8e3d8;
-  color: #9a3a22;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  margin-left: -7px;
-}
-
-.badges span:first-child {
-  margin-left: 0;
-  background: #ffd8a4;
-  color: #8a4b10;
-}
-
-.badges span:last-child {
-  background: #d4e9c6;
-  color: #2f6b3c;
-}
-
-.trustRow > span:last-child {
-  display: flex;
-  flex-direction: column;
-  font-size: 13px;
-}
-
-.trustRow small {
-  color: var(--color-text-muted);
-}
-
-.heroVisual {
-  height: 560px;
-  position: relative;
-}
-
-.heroImage {
-  position: absolute;
-  width: 94%;
-  height: 94%;
-  right: -8%;
-  bottom: 0;
-  object-fit: cover;
-  object-position: 62% center;
-  border-radius: 48% 48% 18% 46%;
-  box-shadow: 0 25px 70px rgb(64 40 24 / 18%);
-}
-
-.heroShape {
-  position: absolute;
-  width: 95%;
-  height: 91%;
-  border-radius: 45% 55% 48% 42%;
-  right: -1%;
-  top: -2%;
-  background: color-mix(in srgb, var(--color-primary) 28%, var(--color-background));
-  transform: rotate(5deg);
-}
-
-.floatingCard {
-  position: absolute;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 13px 15px;
-  border-radius: 14px;
-  background: var(--color-surface);
-  color: var(--color-text);
-  box-shadow: 0 12px 35px rgb(36 24 17 / 16%);
-}
-
-.floatingCard > span:last-child {
-  display: flex;
-  flex-direction: column;
-}
-
-.floatingCard strong {
-  font-family: var(--font-display), Georgia, "Times New Roman", serif;
-  font-weight: 600;
-  font-size: 13px;
-}
-
-.floatingCard small {
-  color: var(--color-text-muted);
-  font-size: 11px;
-  margin-top: 2px;
-}
-
-.floatingIcon {
-  width: 39px;
-  height: 39px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  color: var(--color-primary);
-  background: var(--home-accent-tint);
-}
-
-.verifiedCard {
-  left: -25px;
-  bottom: 84px;
-}
-
-.alertsCard {
-  right: -12px;
-  top: 64px;
-}
-
-.statusDot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #35a46a;
-  box-shadow: 0 0 0 5px #e3f5eb;
-}
-
-/* --- Sections -------------------------------------------------------------------------- */
-
-.services {
-  padding: 92px 0 105px;
-}
-
-.sectionHeading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  margin-bottom: 32px;
-}
-
-.sectionHeading h2,
-.howCopy h2,
-.roadsideCopy h2,
-.providerBanner h2 {
-  font-size: clamp(32px, 4vw, 48px);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  margin: 8px 0 0;
-}
-
-.sectionHeading > a {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  color: var(--color-primary);
-  font-weight: 600;
-  font-size: 14px;
-  text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
-  padding-bottom: 3px;
-}
-
-.serviceGrid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 14px;
-}
-
-.serviceCard {
-  position: relative;
-  display: block;
-  height: 100%;
-  text-decoration: none;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  border-radius: 18px;
-  padding: 23px 18px 19px;
-  min-height: 170px;
-  color: var(--color-text);
-  transition: 0.25s ease;
-}
-
-.serviceCard:hover {
-  transform: translateY(-5px);
-  border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
-  box-shadow: 0 16px 35px rgb(64 40 24 / 10%);
-}
-
-.serviceIcon {
-  width: 50px;
-  height: 50px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  color: var(--color-primary);
-  background: var(--home-accent-tint);
-  margin-bottom: 20px;
-}
-
-.serviceGrid li:nth-child(2) .serviceIcon {
-  background: #fff0df;
-  color: #a2561a;
-}
-
-.serviceGrid li:nth-child(3) .serviceIcon {
-  background: #e8f6e4;
-  color: #2f6b3c;
-}
-
-.serviceGrid li:nth-child(4) .serviceIcon {
-  background: #fff5d8;
-  color: #85600f;
-}
-
-.serviceGrid li:nth-child(5) .serviceIcon {
-  background: #f2eafe;
-  color: #6a48a8;
-}
-
-.serviceCard > span:nth-child(3) {
-  display: flex;
-  flex-direction: column;
-}
-
-.serviceCard strong {
-  font-family: var(--font-display), Georgia, "Times New Roman", serif;
-  font-weight: 600;
-  font-size: 16px;
-}
-
-.serviceCard small {
-  margin-top: 4px;
-  color: var(--color-text-muted);
-}
-
-.roundArrow {
-  position: absolute;
-  right: 14px;
-  bottom: 16px;
-  width: 29px;
-  height: 29px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--color-surface-sunken);
-  color: var(--color-primary);
-}
-
-.howSection {
-  background: color-mix(in srgb, var(--color-primary) 7%, var(--color-background));
-  padding: 105px 0;
-  position: relative;
-}
-
-.howSection::after {
-  content: "";
-  position: absolute;
-  width: 230px;
-  height: 230px;
-  right: -80px;
-  top: -70px;
-  border: 34px solid rgb(var(--deco-warm) / 18%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.howGrid {
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 100px;
-  align-items: center;
-}
-
-.photoStack {
-  position: relative;
-  min-height: 525px;
-}
-
-.mechanicPhoto {
-  width: 90%;
-  height: 500px;
-  object-fit: cover;
-  border-radius: 34px;
-  box-shadow: 0 26px 55px rgb(64 40 24 / 18%);
-}
-
-.experienceCard {
-  position: absolute;
-  right: 0;
-  bottom: -16px;
-  background: #2b2420;
-  color: #fff;
-  padding: 20px 23px;
-  border-radius: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  box-shadow: 0 15px 40px rgb(36 24 17 / 25%);
-}
-
-.experienceCard strong {
-  font-family: var(--font-display), Georgia, "Times New Roman", serif;
-  font-weight: 600;
-  font-size: 17px;
-  margin-bottom: 3px;
-}
-
-.experienceCard span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #eadfd5;
-  font-size: 13px;
-}
-
-.experienceCard svg {
-  color: #9ccb93;
-}
-
-.howCopy > p {
-  color: var(--color-text-muted);
-  font-size: 17px;
-  line-height: 1.7;
-  max-width: 530px;
-  margin: 19px 0 30px;
-}
-
-.steps {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 22px;
-}
-
-.steps li {
-  display: flex;
-  gap: 18px;
-  align-items: flex-start;
-}
-
-.steps li > span {
-  flex: 0 0 44px;
-  height: 44px;
-  border-radius: 13px;
-  background: var(--color-surface);
-  display: grid;
-  place-items: center;
-  color: var(--color-primary);
-  font-weight: 600;
-  box-shadow: 0 7px 20px rgb(64 40 24 / 8%);
-}
-
-.steps strong {
-  font-family: var(--font-display), Georgia, "Times New Roman", serif;
-  font-weight: 600;
-  font-size: 16px;
-}
-
-.steps p {
-  color: var(--color-text-muted);
-  margin: 4px 0 0;
-  font-size: 14px;
-}
-
-.roadside {
-  margin-top: 110px;
-  margin-bottom: 110px;
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  background: #fff0e1;
-  color: #2b2420;
-  border-radius: 30px;
-  overflow: hidden;
-  min-height: 440px;
-}
-
-.roadsideImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.roadsideCopy h2 {
-  /* The band stays light in dark mode, so its heading stays dark. */
-  color: #2b2420;
-}
-
-.roadsideCopy {
-  padding: 56px 60px;
-  align-self: center;
-}
-
-.roadsideCopy .kicker {
-  color: #a24f1b;
-}
-
-.roadsideCopy > p {
-  color: #5f524d;
-  font-size: 16px;
-  line-height: 1.7;
-  max-width: 570px;
-  margin: 18px 0 25px;
-}
-
-.roadsideActions {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  margin-bottom: 23px;
-}
-
-.helpButton {
-  background: var(--fill-danger);
-  color: var(--on-fill-danger);
-  padding: 15px 19px;
-}
-
-.roadsideActions > span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #6a5348;
-  font-weight: 600;
-  font-size: 13px;
-}
-
-.roadsideCopy > small {
-  display: block;
-  border-top: 1px solid #e8cbb2;
-  padding-top: 16px;
-  color: #6f5649;
-  line-height: 1.5;
-}
-
-.stories {
-  padding-bottom: 110px;
-}
-
-.storyGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.storyGrid article {
-  border: 1px solid var(--color-border);
-  border-radius: 20px;
-  overflow: hidden;
-  background: var(--color-surface);
-}
-
-/* Guide card photos (Figma Make: editorial photos instead of icon art). */
-.storyPhoto {
-  display: block;
-  width: 100%;
-  height: clamp(165px, 17vw, 220px);
-  object-fit: cover;
-  background: var(--color-surface-sunken);
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.storyGrid article:hover .storyPhoto {
-  transform: scale(1.04);
-}
-
-.storyGrid article > div {
-  padding: 22px;
-}
-
-.storyGrid small {
-  color: var(--color-text-muted);
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-}
-
-.storyGrid h3 {
-  font-size: 20px;
-  letter-spacing: -0.02em;
-  margin: 8px 0 19px;
-}
-
-.storyGrid a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--color-primary);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.providerBanner {
-  background: var(--fill-primary);
-  color: #fff;
-  border-radius: 28px;
-  padding: 55px 60px;
-  margin-bottom: 110px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  position: relative;
-  overflow: hidden;
-}
-
-.providerBanner::after {
-  content: "";
-  position: absolute;
-  width: 280px;
-  height: 280px;
-  right: -70px;
-  top: -130px;
-  border: 45px solid rgb(255 255 255 / 10%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.providerBanner > div {
-  position: relative;
-  z-index: 1;
-  max-width: 700px;
-}
-
-.providerBanner .kicker {
-  color: #fff;
-}
-
-.providerBanner h2 {
-  font-size: 36px;
-  color: #fff;
-}
-
-.providerBanner p {
-  color: #fff;
-  margin: 12px 0 0;
-}
-
-.bannerButton {
-  position: relative;
-  z-index: 1;
-  white-space: nowrap;
-  background: #fff;
-  color: #9a3a22;
-  padding: 17px 20px;
-}
-
-.bannerButton:hover {
-  background: #fdf1ea;
-}
-
-.envNote {
-  margin-bottom: 32px;
-  color: var(--color-text-muted);
-  font-size: 13px;
-}
-
-/* --- Responsive (from the Make breakpoints) -------------------------------------------- */
-
-@media (max-width: 1000px) {
-  .hero {
-    padding-top: 55px;
-  }
-
-  .heroGrid {
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-
-  .heroVisual {
-    height: 480px;
-  }
-
-  .searchPanel {
-    flex-wrap: wrap;
-  }
-
-  .searchButton {
-    width: 100%;
-    margin-top: 8px;
-  }
-
-  .serviceGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .howGrid {
-    gap: 55px;
-  }
-
-  .roadsideCopy {
-    padding: 40px;
-  }
-}
-
-@media (max-width: 760px) {
-  .container {
-    width: min(100% - 32px, 600px);
-  }
-
-  .hero {
-    padding: 48px 0 60px;
-  }
-
-  .heroGrid {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .heroCopy h1 {
-    font-size: 46px;
-  }
-
-  .lead {
-    font-size: 16px;
-  }
-
-  .searchPanel {
-    display: block;
-    padding: 12px;
-  }
-
-  .searchField {
-    padding: 8px 8px 12px;
-  }
-
-  .searchField.location {
-    border-top: 1px solid var(--color-border);
-    padding-top: 13px;
-  }
-
-  .divider {
-    display: none;
-  }
-
-  .heroVisual {
-    width: 100%;
-    height: 440px;
-    margin-top: 25px;
-  }
-
-  .heroImage {
-    right: 0;
-    width: 96%;
-  }
-
-  .heroShape {
-    right: 1%;
-    width: 96%;
-  }
-
-  .verifiedCard {
-    left: 0;
-    bottom: 42px;
-  }
-
-  .alertsCard {
-    right: 0;
-    top: 28px;
-  }
-
-  .services {
-    padding: 70px 0;
-  }
-
-  .sectionHeading {
-    align-items: flex-start;
-    gap: 20px;
-  }
-
-  .sectionHeading > a {
-    display: none;
-  }
-
-  .serviceGrid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .serviceGrid li:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .howSection {
-    padding: 75px 0;
-  }
-
-  .howGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .photoStack {
-    min-height: 470px;
-  }
-
-  .mechanicPhoto {
-    height: 440px;
-  }
-
-  .howCopy {
-    order: -1;
-  }
-
-  .roadside {
-    margin-top: 75px;
-    margin-bottom: 75px;
-    grid-template-columns: 1fr;
-  }
-
-  .roadsideImage {
-    height: 330px;
-  }
-
-  .roadsideCopy {
-    padding: 36px 28px;
-  }
-
-  .storyGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .storyGrid article {
-    display: grid;
-    grid-template-columns: 140px 1fr;
-  }
-
-  .storyPhoto {
-    height: 100%;
-    min-height: 180px;
-  }
-
-  .providerBanner {
-    margin-bottom: 75px;
-    padding: 38px 30px;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-@media (max-width: 460px) {
-  .heroCopy h1 {
-    font-size: 40px;
-  }
-
-  .heroVisual {
-    height: 370px;
-  }
-
-  .floatingCard {
-    padding: 10px;
-  }
-
-  .alertsCard {
-    display: none;
-  }
-
-  .serviceGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .serviceGrid li:last-child {
-    grid-column: auto;
-  }
-
-  .serviceCard {
-    min-height: 135px;
-  }
-
-  .photoStack {
-    min-height: 405px;
-  }
-
-  .mechanicPhoto {
-    width: 100%;
-    height: 370px;
-  }
-
-  .experienceCard {
-    right: -6px;
-  }
-
-  .roadsideActions {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .storyGrid article {
-    grid-template-columns: 1fr;
-  }
-
-  .storyPhoto {
-    height: 150px;
-    min-height: 0;
-  }
-}
-
-/* --- Entrance and hover motion (runs once; "reduce motion" switches it off) ------------- */
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes imageIn {
-  from {
-    opacity: 0;
-    transform: scale(1.05);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes shapeIn {
-  from {
-    opacity: 0;
-    transform: rotate(-6deg) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: rotate(5deg);
-  }
-}
-
-@keyframes cardIn {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes pulse {
-  0% {
-    box-shadow:
-      0 0 0 5px #e3f5eb,
-      0 0 0 5px rgb(64 40 24 / 45%);
-  }
-  100% {
-    box-shadow:
-      0 0 0 5px #e3f5eb,
-      0 0 0 16px rgb(64 40 24 / 0%);
-  }
-}
-
-.heroCopy > * {
-  animation: rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-}
-
-.heroCopy > :nth-child(2) {
-  animation-delay: 0.08s;
-}
-
-.heroCopy > :nth-child(3) {
-  animation-delay: 0.16s;
-}
-
-.heroCopy > :nth-child(4) {
-  animation-delay: 0.24s;
-}
-
-.heroCopy > :nth-child(5) {
-  animation-delay: 0.32s;
-}
-
-.heroShape {
-  animation: shapeIn 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-}
-
-.heroImage {
-  animation: imageIn 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards;
-}
-
-.verifiedCard {
-  animation: cardIn 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) 0.55s backwards;
-}
-
-.alertsCard {
-  animation: cardIn 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) 0.75s backwards;
-}
-
-/* Three pulses, then still (WCAG 2.2.2: stops within five seconds). */
-.statusDot {
-  animation: pulse 1.4s ease-out 1.2s 3;
-}
-
-.floatingCard {
-  transition:
-    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.4s ease;
-}
-
-.floatingCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 22px 45px rgb(36 24 17 / 22%);
-}
-
-.heroGlow {
-  animation: rise 1.6s ease-out backwards;
-}
-
-.searchPanel {
-  transition:
-    box-shadow 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s ease;
-}
-
-.searchPanel:focus-within {
-  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--color-primary) 12%, transparent),
-    0 24px 50px -24px rgb(36 24 17 / 35%);
-}
-
-.searchButton,
-.bannerButton,
-.helpButton {
-  position: relative;
-  overflow: hidden;
-}
-
-.searchButton svg,
-.bannerButton svg,
-.helpButton svg,
-.sectionHeading > a svg {
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.searchButton:hover svg,
-.bannerButton:hover svg,
-.helpButton:hover svg,
-.sectionHeading > a:hover svg {
-  transform: translateX(4px);
-}
-
-.serviceIcon {
-  transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
-}
-
-.serviceCard:hover .serviceIcon {
-  transform: rotate(-6deg) scale(1.08);
-}
-
-.mechanicPhoto,
-.roadsideImage {
-  transition:
-    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.6s ease;
-}
-
-.mechanicPhoto:hover,
-.roadsideImage:hover {
-  transform: translateY(-4px);
-}
-
-/* Make art direction: soft colour behind the supporting sections. */
-.services,
-.stories {
-  position: relative;
-  isolation: isolate;
-}
-
-.services::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 40px;
-  left: -330px;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  background: rgb(var(--deco-warm) / 20%);
-  filter: blur(8px);
-}
-
-.stories::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -55px calc(50% - 50vw);
-  background:
-    radial-gradient(
-      circle at 88% 18%,
-      color-mix(in srgb, var(--color-primary) 16%, transparent),
-      transparent 19rem
-    ),
-    linear-gradient(
-      180deg,
-      var(--color-background),
-      color-mix(in srgb, var(--color-primary) 3%, var(--color-background))
-    );
+.searchButton:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
+  outline-offset: 2px;
 }
 
 /*
- * Narrow screens: the search button sits under the fields, so a floating suggestion list would
- * cover it. The list opens in the flow instead and pushes the button down.
+ * Narrow screens: the fields stack and the button sits under them, so a floating suggestion list
+ * would cover it. The list opens in the flow instead and pushes the button down.
  */
 @media (max-width: 1000px) {
+  .searchPanel {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+  }
+
+  .divider {
+    width: auto;
+    height: 1px;
+    margin: 2px 12px;
+  }
+
   .inputWrap {
     flex-wrap: wrap;
   }
@@ -1279,6 +222,7 @@
   .inputWrap input {
     flex: 1 1 0;
     width: auto;
+    font-size: 17px;
   }
 
   .inputWrap :global(.suggest-popover) {
@@ -1292,587 +236,147 @@
   }
 }
 
-/* --- Full-bleed hero photo ----------------------------------------------------------------- */
+/* --- Services we offer ----------------------------------------------------------------- */
 
-.hero {
-  isolation: isolate;
-  overflow: hidden;
+.services {
+  margin-top: clamp(36px, 5vw, 56px);
 }
 
-.heroImage {
-  z-index: -2;
-  object-fit: cover;
-  /* Keep the driver's face (upper right of the photo) in frame when wide screens crop it. */
-  object-position: 68% 28%;
-  border-radius: 0;
-  box-shadow: none;
-  animation: heroIn 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+.servicesTitle {
+  justify-content: center;
+  margin-bottom: 26px;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.3;
 }
 
-@keyframes heroIn {
-  from {
-    opacity: 0;
-    transform: scale(1.04);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Strong on the text side, clear over the driver and the car. */
-.heroVeil {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--color-background) 96%, transparent) 0%,
-    color-mix(in srgb, var(--color-background) 90%, transparent) 36%,
-    color-mix(in srgb, var(--color-background) 45%, transparent) 54%,
-    transparent 72%
-  );
-}
-
-.heroGlow {
-  z-index: -1;
-}
-
-@media (max-width: 1000px) {
-  .heroImage {
-    object-position: 70% 24%;
-  }
-
-  .heroVeil {
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--color-background) 95%, transparent) 0%,
-      color-mix(in srgb, var(--color-background) 88%, transparent) 55%,
-      color-mix(in srgb, var(--color-background) 20%, transparent) 78%,
-      transparent 100%
-    );
-  }
-}
-
-/* Dark theme: dim the photo a little so it sits with the dark page instead of glaring. */
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme="light"])) .heroImage {
-    filter: brightness(0.72) saturate(0.95);
-  }
-}
-
-:global(:root[data-theme="dark"]) .heroImage {
-  filter: brightness(0.72) saturate(0.95);
-}
-
-/* --- Polish: service cards in their own colour, a photo banner, real dark bands ---------- */
-
-/* Each service keeps one colour: the icon tile, the hover glow and the arrow use it. */
-.serviceGrid li {
-  --ink: var(--color-primary);
-  --ink-dark: var(--color-primary);
-  --tile: var(--home-accent-tint);
-}
-
-.serviceGrid li:nth-child(2) {
-  --ink: #a2561a;
-  --ink-dark: #f2a966;
-  --tile: #fff0df;
-}
-
-.serviceGrid li:nth-child(3) {
-  --ink: #2f6b3c;
-  --ink-dark: #86d095;
-  --tile: #e8f6e4;
-}
-
-.serviceGrid li:nth-child(4) {
-  --ink: #85600f;
-  --ink-dark: #e9c55f;
-  --tile: #fff5d8;
-}
-
-.serviceGrid li:nth-child(5) {
-  --ink: #6a48a8;
-  --ink-dark: #bb9df2;
-  --tile: #f2eafe;
-}
-
-.serviceGrid li:nth-child(n) .serviceIcon {
-  background: var(--tile);
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
-}
-
-.serviceCard {
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 20px;
-  padding: 24px 20px 20px;
-  min-height: 184px;
-  transition:
-    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-    border-color 0.25s ease,
-    box-shadow 0.35s ease;
-}
-
-.serviceCard::before {
+.servicesTitle::before,
+.servicesTitle::after {
   content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(
-    130% 90% at 0% 0%,
-    color-mix(in srgb, var(--ink) 13%, transparent),
-    transparent 62%
-  );
-  opacity: 0;
-  transition: opacity 0.35s ease;
+  width: 18px;
+  height: 1.5px;
+  background: currentcolor;
 }
 
-.serviceCard:hover,
-.serviceCard:focus-visible {
-  border-color: color-mix(in srgb, var(--ink) 45%, var(--color-border));
-  box-shadow: 0 22px 44px -22px color-mix(in srgb, var(--ink) 55%, transparent);
+.serviceRow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.serviceCard:hover::before,
-.serviceCard:focus-visible::before {
-  opacity: 1;
+.serviceRow > li {
+  margin: 0;
 }
 
-.roundArrow {
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+.serviceRow > li + li {
+  border-left: 1px solid var(--color-border);
 }
 
-.serviceCard:hover .roundArrow,
-.serviceCard:focus-visible .roundArrow {
-  background: var(--ink);
-  color: var(--color-surface);
-  transform: translateX(3px);
-}
-
-/* The soft colour behind "Helpful reads" fades out instead of ending in a hard line. */
-.stories::before {
-  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent);
-}
-
-/* Provider banner: a deep terracotta band with a workshop photo melting in from the right. */
-.providerBanner {
-  isolation: isolate;
-  min-height: 250px;
-  background: linear-gradient(115deg, #8e3520 0%, #b5462c 58%, #c65a3a 100%);
-  box-shadow: 0 30px 60px -34px rgb(64 40 24 / 70%);
-}
-
-.providerBanner > div {
-  max-width: 600px;
-}
-
-.bannerPhoto {
-  z-index: -1;
-  left: auto !important;
-  width: min(44%, 540px) !important;
-  object-fit: cover;
-  object-position: 45% 28%;
-  mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 65%) 42%, #000 75%);
-}
-
-.bannerButton {
-  box-shadow: 0 14px 30px -14px rgb(36 24 17 / 70%);
-}
-
-/* Not shown in production: a small tag instead of loose text. */
-.envNote span {
-  display: inline-flex;
+.service {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  border: 1px dashed var(--color-border-strong);
-  border-radius: 999px;
-  background: var(--color-surface);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.envNote span::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #e39a2d;
-}
-
-@media (max-width: 760px) {
-  .bannerPhoto {
-    width: 100% !important;
-    opacity: 0.22;
-    mask-image: none;
-  }
-}
-
-/* Dark theme: the bands and decorations get their own dark colours. */
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme="light"])) .serviceGrid li {
-    --ink: var(--ink-dark);
-    --tile: color-mix(in srgb, var(--ink-dark) 15%, var(--color-surface));
-  }
-
-  :global(:root:not([data-theme="light"])) .services::before {
-    background: color-mix(in srgb, var(--color-primary) 12%, transparent);
-    filter: blur(40px);
-  }
-
-  :global(:root:not([data-theme="light"])) .howSection::after {
-    border-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
-  }
-
-  :global(:root:not([data-theme="light"])) .roadside {
-    background: linear-gradient(135deg, #2b1d15, #1c1613);
-    color: var(--color-text);
-    box-shadow: inset 0 0 0 1px rgb(242 169 102 / 16%);
-  }
-
-  :global(:root:not([data-theme="light"])) .roadsideCopy h2 {
-    color: var(--color-text);
-  }
-
-  :global(:root:not([data-theme="light"])) .roadsideCopy .kicker {
-    color: #f2a966;
-  }
-
-  :global(:root:not([data-theme="light"])) .roadsideCopy > p {
-    color: #dccbbf;
-  }
-
-  :global(:root:not([data-theme="light"])) .roadsideActions > span,
-  :global(:root:not([data-theme="light"])) .roadsideCopy > small {
-    color: #cdb7a8;
-    border-top-color: rgb(242 169 102 / 22%);
-  }
-}
-
-:global(:root[data-theme="dark"]) .serviceGrid li {
-  --ink: var(--ink-dark);
-  --tile: color-mix(in srgb, var(--ink-dark) 15%, var(--color-surface));
-}
-
-:global(:root[data-theme="dark"]) .services::before {
-  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
-  filter: blur(40px);
-}
-
-:global(:root[data-theme="dark"]) .howSection::after {
-  border-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
-}
-
-:global(:root[data-theme="dark"]) .roadside {
-  background: linear-gradient(135deg, #2b1d15, #1c1613);
+  gap: 14px;
+  height: 100%;
+  padding: 8px 16px;
+  border-radius: 14px;
   color: var(--color-text);
-  box-shadow: inset 0 0 0 1px rgb(242 169 102 / 16%);
+  text-decoration: none;
 }
 
-:global(:root[data-theme="dark"]) .roadsideCopy h2 {
-  color: var(--color-text);
+.service:hover {
+  background: color-mix(in srgb, var(--color-primary) 5%, transparent);
 }
 
-:global(:root[data-theme="dark"]) .roadsideCopy .kicker {
-  color: #f2a966;
-}
-
-:global(:root[data-theme="dark"]) .roadsideCopy > p {
-  color: #dccbbf;
-}
-
-:global(:root[data-theme="dark"]) .roadsideActions > span,
-:global(:root[data-theme="dark"]) .roadsideCopy > small {
-  color: #cdb7a8;
-  border-top-color: rgb(242 169 102 / 22%);
-}
-
-/* --- Dark mode, round two ----------------------------------------------------------------- */
-
-.mechanicPhoto,
-.roadsideImage,
-.storyPhoto {
-  filter: var(--photo-dim);
-}
-
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme="light"])) .hero::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    z-index: -1;
-    height: 140px;
-    background: linear-gradient(180deg, transparent, var(--color-background));
-    pointer-events: none;
-  }
-
-  :global(:root:not([data-theme="light"])) .badges span {
-    background: color-mix(in srgb, #f0997a 22%, var(--color-surface));
-    color: #f4b49b;
-  }
-
-  :global(:root:not([data-theme="light"])) .badges span:first-child {
-    background: color-mix(in srgb, #f2a966 22%, var(--color-surface));
-    color: #f6bf8a;
-  }
-
-  :global(:root:not([data-theme="light"])) .badges span:last-child {
-    background: color-mix(in srgb, #86d095 22%, var(--color-surface));
-    color: #a6dfb1;
-  }
-
-  :global(:root:not([data-theme="light"])) .steps li > span {
-    background: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 30%, transparent);
-  }
-
-  :global(:root:not([data-theme="light"])) .providerBanner {
-    background: linear-gradient(115deg, #3a1a10 0%, #5c2716 60%, #7a3520 100%);
-    box-shadow:
-      inset 0 0 0 1px rgb(181 70 44 / 18%),
-      0 30px 60px -34px rgb(0 0 0 / 80%);
-  }
-
-  :global(:root:not([data-theme="light"])) .bannerPhoto {
-    opacity: 0.8;
-  }
-}
-
-:global(:root[data-theme="dark"]) .hero::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  z-index: -1;
-  height: 140px;
-  background: linear-gradient(180deg, transparent, var(--color-background));
-  pointer-events: none;
-}
-
-:global(:root[data-theme="dark"]) .badges span {
-  background: color-mix(in srgb, #f0997a 22%, var(--color-surface));
-  color: #f4b49b;
-}
-
-:global(:root[data-theme="dark"]) .badges span:first-child {
-  background: color-mix(in srgb, #f2a966 22%, var(--color-surface));
-  color: #f6bf8a;
-}
-
-:global(:root[data-theme="dark"]) .badges span:last-child {
-  background: color-mix(in srgb, #86d095 22%, var(--color-surface));
-  color: #a6dfb1;
-}
-
-:global(:root[data-theme="dark"]) .steps li > span {
-  background: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 30%, transparent);
-}
-
-:global(:root[data-theme="dark"]) .providerBanner {
-  background: linear-gradient(115deg, #3a1a10 0%, #5c2716 60%, #7a3520 100%);
-  box-shadow:
-    inset 0 0 0 1px rgb(181 70 44 / 18%),
-    0 30px 60px -34px rgb(0 0 0 / 80%);
-}
-
-:global(:root[data-theme="dark"]) .bannerPhoto {
-  opacity: 0.8;
-}
-
-/* New hero photo (close-up on the right): keep the cards off the driver's face and phone. */
-@media (min-width: 1001px) {
-  .alertsCard {
-    top: -24px;
-    right: -24px;
-  }
-
-  .verifiedCard {
-    left: auto;
-    right: -24px;
-    bottom: 36px;
-  }
-}
-
-/*
- * Phones and tablets: the photo is a visible band at the top (the driver's face and phone in
- * view), fading into the page, and the headline and search start below it.
- */
-@media (max-width: 1000px) {
-  .hero {
-    --hero-photo-h: clamp(260px, 64vw, 420px);
-    padding-top: calc(var(--hero-photo-h) - 56px);
-  }
-
-  .heroImage {
-    bottom: auto !important;
-    height: var(--hero-photo-h) !important;
-    object-position: 70% 22%;
-  }
-
-  .heroVeil {
-    background: linear-gradient(
-      180deg,
-      transparent 0,
-      transparent calc(var(--hero-photo-h) - 150px),
-      color-mix(in srgb, var(--color-background) 85%, transparent) calc(var(--hero-photo-h) - 40px),
-      var(--color-background) var(--hero-photo-h),
-      var(--color-background) 100%
-    );
-  }
-}
-
-/* With the photo as a band on top, the two cards sit in a row under the search. */
-@media (max-width: 1000px) {
-  .heroGrid {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    min-height: 0;
-    gap: 24px;
-  }
-
-  .heroVisual {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    height: auto;
-    min-height: 0;
-  }
-
-  .heroVisual .floatingCard {
-    position: static;
-    display: flex;
-    flex: 1 1 220px;
-  }
-}
-
-/* Service cards: a photo strip on top, the icon overlapping its lower edge. */
-.servicePhoto {
-  position: relative;
+.service strong {
   display: block;
-  height: 118px;
-  margin: -23px -18px 0;
-  overflow: hidden;
-  border-radius: 17px 17px 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
-.servicePhoto img {
-  object-fit: cover;
-  filter: var(--photo-dim);
-  transition: transform 0.6s var(--ease-out);
+.service small {
+  display: block;
+  margin-top: 3px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.35;
 }
 
-.servicePhoto::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 50%, rgb(36 24 17 / 28%));
-  pointer-events: none;
-}
-
-.serviceCard:hover .servicePhoto img {
-  transform: scale(1.06);
-}
-
-.serviceCard .serviceIcon {
-  position: relative;
-  z-index: 1;
-  margin-top: -25px;
-  margin-bottom: 14px;
-  box-shadow:
-    0 0 0 4px var(--color-surface),
-    0 8px 18px -10px rgb(36 24 17 / 45%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .servicePhoto img {
-    transition: none;
+@media (max-width: 1200px) {
+  .serviceRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 12px;
   }
 
-  .serviceCard:hover .servicePhoto img {
-    transform: none;
+  .serviceRow > li:nth-child(3n + 1) {
+    border-left: 0;
   }
 }
 
-/* --- Premium motion (home) ----------------------------------------------------------------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  /* The hero cards drift gently a few times after they land, then stay still (WCAG 2.2.2). */
-  .verifiedCard {
-    animation:
-      cardIn 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) 0.55s backwards,
-      drift 3.2s ease-in-out 1.6s 3 alternate;
+@media (max-width: 640px) {
+  .serviceRow {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
   }
 
-  .alertsCard {
-    animation:
-      cardIn 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) 0.75s backwards,
-      drift 3.6s ease-in-out 2s 3 alternate;
+  .serviceRow > li + li {
+    border-left: 0;
   }
 
-  /* One light sweep across "find the way" after the headline appears. */
-  .heroCopy h1 em {
-    background: linear-gradient(
-        100deg,
-        currentColor 40%,
-        color-mix(in srgb, currentColor 40%, #fff) 50%,
-        currentColor 60%
-      )
-      0 0 / 250% 100% no-repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: sweep 1.4s ease-in-out 1s both;
-  }
-
-  /* Service card icons give a small nudge on hover. */
-  .serviceCard:hover .serviceIcon {
-    animation: nudge 0.5s cubic-bezier(0.34, 1.6, 0.64, 1);
+  .service {
+    padding-inline: 4px;
   }
 }
 
-@keyframes drift {
-  to {
-    translate: 0 -7px;
+/* --- Value cards ----------------------------------------------------------------------- */
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(28px, 4vw, 44px);
+  margin-bottom: 0;
+  list-style: none;
+}
+
+.value {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 0;
+  padding: 26px 28px;
+}
+
+.value h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.value p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 1000px) {
+  .values {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@keyframes sweep {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: 0 0;
+@media (max-width: 420px) {
+  .value {
+    align-items: flex-start;
+    padding: 20px;
   }
 }
 
-@keyframes nudge {
-  40% {
-    translate: 0 -4px;
-    rotate: -6deg;
-  }
-}
-
-/*
- * Room at the bottom of the hero for the line story, which stands on the section's bottom edge
- * (hero-story.module.css). On phones the hero background meets the next section with no photo
- * edge, so a thin line marks the edge the drawing stands on.
- */
-.hero {
-  padding-bottom: 150px;
-}
-
-@media (max-width: 760px) {
-  .hero {
-    padding-bottom: 120px;
-    border-bottom: 1.5px solid color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
-  }
+.envNote {
+  margin-top: 28px;
+  margin-bottom: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
 }

@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 
 import { ButtonLink } from "@/components/button";
 import { Loading, Notice } from "@/components/feedback";
+import { Icon } from "@/components/icon";
 import { apiClient, firebaseAuth } from "@/lib/firebase";
 import {
   clearPendingInvitation,
@@ -16,6 +17,12 @@ import {
   savePendingInvitation,
   tokenFromHash,
 } from "@/lib/pending-invitation";
+
+import { AuthCard } from "../../auth-card";
+import stylesModule from "../../auth-card.module.css";
+import { moduleClasses } from "../../module-classes";
+
+const styles = moduleClasses(stylesModule);
 
 type State =
   | { kind: "working" }
@@ -93,26 +100,36 @@ export default function AcceptInvitationPage() {
   }, [router]);
 
   return (
-    <div className="container container--readable stack">
+    <AuthCard wide>
       <title>{copy.web.invitation.pageTitle}</title>
-      <h1>{copy.web.invitation.title}</h1>
+      <h1 className={styles("title")}>{copy.web.invitation.title}</h1>
+      <p className={styles("lede")}>{copy.web.invitation.intro}</p>
       {state.kind === "working" && <Loading label={copy.web.invitation.checking} />}
       {state.kind === "joined" && (
-        <Notice tone="success" live="polite">
-          <p>
-            {copy.web.invitation.joinedBefore} <strong>{state.membership.organization.name}</strong>{" "}
-            {fill(copy.web.invitation.joinedAs, { role: state.membership.role })}
-          </p>
-          <ButtonLink href={`/app/o/${state.membership.organization.id}`}>
-            {fill(copy.web.invitation.open, { name: state.membership.organization.name })}
+        <>
+          <div className={styles("role")}>
+            <span className={styles("roleIcon")} aria-hidden="true">
+              <Icon name="users" size={30} />
+            </span>
+            <p role="status">
+              {copy.web.invitation.joinedBefore}{" "}
+              <strong>{state.membership.organization.name}</strong>{" "}
+              {fill(copy.web.invitation.joinedAs, { role: state.membership.role })}
+            </p>
+          </div>
+          <ButtonLink large href={`/app/o/${state.membership.organization.id}`}>
+            {fill(copy.web.invitation.open, { name: state.membership.organization.name })}{" "}
+            <Icon name="arrow" size={18} />
           </ButtonLink>
-        </Notice>
+        </>
       )}
       {state.kind === "failed" && (
-        <Notice tone="danger" live="assertive">
-          <p>{state.message}</p>
-        </Notice>
+        <div className={styles("left")}>
+          <Notice tone="danger" live="assertive">
+            <p>{state.message}</p>
+          </Notice>
+        </div>
       )}
-    </div>
+    </AuthCard>
   );
 }

@@ -7,12 +7,14 @@ import { type SubmitEvent, useState } from "react";
 
 import { Button } from "@/components/button";
 import { TextField } from "@/components/field";
-import { Notice } from "@/components/feedback";
-import { Card, PageHeader } from "@/components/layout";
+import { Badge, Notice } from "@/components/feedback";
+import { PageHeader } from "@/components/layout";
 import { useAdmin } from "@/lib/admin-context";
 import { firebaseAuth } from "@/lib/firebase";
 import { rememberReturnPath } from "@/lib/return-path";
 import { useSession } from "@/lib/session";
+
+import { cx, Disc } from "../admin-ui";
 
 const t = copy.web.admin.security;
 
@@ -99,88 +101,130 @@ export default function SecurityPage() {
   return (
     <>
       <PageHeader title={t.title} description={t.description} />
-      {me.mfa.satisfied ? (
-        <Notice tone="success" title={t.satisfiedTitle}>
-          <p>{t.satisfiedBody}</p>
-        </Notice>
-      ) : enrolled.length > 0 ? (
-        <Notice tone="caution" title={t.againTitle}>
-          <p>{t.againBody}</p>
-          <Button onClick={() => void signInAgain()}>{t.signInAgain}</Button>
-        </Notice>
-      ) : null}
+
+      <section className={cx("settingsCard")} aria-labelledby="mfa-status">
+        <Disc
+          extra="lock"
+          size="large"
+          tone={me.mfa.satisfied ? "good" : enrolled.length > 0 ? "caution" : "primary"}
+        />
+        <div className={cx("settingsBody")}>
+          <div className={cx("settingTop")}>
+            <div className={cx("settingText")}>
+              <h2 id="mfa-status">
+                {me.mfa.satisfied
+                  ? t.satisfiedTitle
+                  : enrolled.length > 0
+                    ? t.againTitle
+                    : t.notSetUpTitle}
+              </h2>
+              <p>
+                {me.mfa.satisfied
+                  ? t.satisfiedBody
+                  : enrolled.length > 0
+                    ? t.againBody
+                    : t.notSetUpBody}
+              </p>
+            </div>
+            <Badge tone={me.mfa.satisfied ? "verified" : "caution"}>
+              {me.mfa.satisfied ? t.badgeOn : enrolled.length > 0 ? t.badgeAgain : t.badgeOff}
+            </Badge>
+          </div>
+          {!me.mfa.satisfied && enrolled.length > 0 ? (
+            <div>
+              <Button onClick={() => void signInAgain()}>{t.signInAgain}</Button>
+            </div>
+          ) : null}
+        </div>
+      </section>
 
       {enrolled.length === 0 ? (
-        <Card title={t.setUpTitle}>
-          {step.kind === "idle" ? (
-            <>
-              <p>{t.setUpBody}</p>
-              <Button busy={busy} onClick={() => void start()}>
-                {t.start}
-              </Button>
-            </>
-          ) : null}
-          {step.kind === "secret" ? (
-            <form className="stack" onSubmit={(event) => void finish(event, step.secret)}>
-              <ol>
-                <li>
-                  {t.stepKey} <code>{step.secret.secretKey}</code>
-                </li>
-                <li>
-                  {t.stepLinkBefore} <a href={step.uri}>{t.stepLink}</a> {t.stepLinkAfter}
-                </li>
-                <li>{t.stepCode}</li>
-              </ol>
-              <TextField
-                label={t.code}
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={6}
-                value={code}
-                onChange={(event) => {
-                  setCode(event.target.value);
-                }}
-              />
-              <div>
-                <Button type="submit" busy={busy}>
-                  {t.turnOn}
-                </Button>
-              </div>
-            </form>
-          ) : null}
-          {step.kind === "done" ? (
-            <Notice tone="success" live="polite" title={t.onTitle}>
-              <p>{t.onBody}</p>
-              <Button onClick={() => void signInAgain()}>{t.signInAgain}</Button>
-            </Notice>
-          ) : null}
-          {step.kind === "error" ? (
-            <Notice tone="danger" live="assertive">
-              <p>{step.message}</p>
-              <div className="cluster">
-                <Button variant="secondary" onClick={() => void signInAgain()}>
-                  {t.signInAgain}
-                </Button>
-                <Button
-                  variant="ghost"
-                  onClick={() => {
-                    setStep({ kind: "idle" });
-                  }}
-                >
-                  {t.tryAgain}
-                </Button>
-              </div>
-            </Notice>
-          ) : null}
-        </Card>
+        <section className={cx("settingsCard")} aria-labelledby="mfa-setup">
+          <Disc extra="phone" size="large" />
+          <div className={cx("settingsBody")}>
+            <h2 id="mfa-setup">{t.setUpTitle}</h2>
+            {step.kind === "idle" ? (
+              <>
+                <p>{t.setUpBody}</p>
+                <div>
+                  <Button busy={busy} onClick={() => void start()}>
+                    {t.start}
+                  </Button>
+                </div>
+              </>
+            ) : null}
+            {step.kind === "secret" ? (
+              <form className="stack" onSubmit={(event) => void finish(event, step.secret)}>
+                <ol className={cx("steps")}>
+                  <li>
+                    <span>
+                      {t.stepKey} <code>{step.secret.secretKey}</code>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      {t.stepLinkBefore} <a href={step.uri}>{t.stepLink}</a> {t.stepLinkAfter}
+                    </span>
+                  </li>
+                  <li>
+                    <span>{t.stepCode}</span>
+                  </li>
+                </ol>
+                <div className={cx("searchRow")}>
+                  <TextField
+                    label={t.code}
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    value={code}
+                    onChange={(event) => {
+                      setCode(event.target.value);
+                    }}
+                  />
+                  <Button type="submit" busy={busy}>
+                    {t.turnOn}
+                  </Button>
+                </div>
+              </form>
+            ) : null}
+            {step.kind === "done" ? (
+              <Notice tone="success" live="polite" title={t.onTitle}>
+                <p>{t.onBody}</p>
+                <Button onClick={() => void signInAgain()}>{t.signInAgain}</Button>
+              </Notice>
+            ) : null}
+            {step.kind === "error" ? (
+              <Notice tone="danger" live="assertive">
+                <p>{step.message}</p>
+                <div className="cluster">
+                  <Button variant="secondary" onClick={() => void signInAgain()}>
+                    {t.signInAgain}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    onClick={() => {
+                      setStep({ kind: "idle" });
+                    }}
+                  >
+                    {t.tryAgain}
+                  </Button>
+                </div>
+              </Notice>
+            ) : null}
+          </div>
+        </section>
       ) : (
-        <Card title={t.yourApp}>
-          <p>
-            {fill(t.enrolled, {
-              apps: enrolled.map((f) => f.displayName ?? t.appName).join(", "),
-            })}
-          </p>
-        </Card>
+        <section className={cx("settingsCard")} aria-labelledby="mfa-app">
+          <Disc extra="phone" size="large" tone="good" />
+          <div className={cx("settingsBody")}>
+            <h2 id="mfa-app">{t.yourApp}</h2>
+            <p>
+              {fill(t.enrolled, {
+                apps: enrolled.map((f) => f.displayName ?? t.appName).join(", "),
+              })}
+            </p>
+          </div>
+        </section>
       )}
     </>
   );

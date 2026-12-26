@@ -16,6 +16,12 @@ import { apiClient, firebaseAuth } from "@/lib/firebase";
 import { type PendingMfa, pendingMfa } from "@/lib/mfa";
 import { afterSignInPath } from "@/lib/pending-invitation";
 
+import { AuthCard } from "../../auth-card";
+import stylesModule from "../../auth-card.module.css";
+import { moduleClasses } from "../../module-classes";
+
+const styles = moduleClasses(stylesModule);
+
 type State =
   | { kind: "signing-in"; email: string }
   | { kind: "need-email" }
@@ -89,7 +95,7 @@ function FinishSignIn() {
       return <Loading label={copy.web.signIn.signingIn} />;
     case "need-email":
       return (
-        <form className="stack" onSubmit={submit}>
+        <form className={styles("form")} onSubmit={submit}>
           <p>{copy.web.signIn.confirmEmail}</p>
           <TextField
             label={copy.web.signIn.emailLabel}
@@ -101,9 +107,9 @@ function FinishSignIn() {
               setEmail(event.target.value);
             }}
           />
-          <div>
-            <Button type="submit">{copy.web.signIn.continue}</Button>
-          </div>
+          <Button type="submit" block large>
+            {copy.web.signIn.continue}
+          </Button>
         </form>
       );
     case "invalid":
@@ -125,15 +131,17 @@ function FinishSignIn() {
   }
 }
 
-/** Landing page for the emailed sign-in link. */
+/** Landing page for the emailed sign-in link, in the same card as the sign-in page. */
 export default function FinishSignInPage() {
   return (
-    <div className="container stack" style={{ maxWidth: 460 }}>
+    <AuthCard>
       <title>{copy.web.signIn.finishPageTitle}</title>
-      <h1>{copy.web.signIn.finishTitle}</h1>
-      <Suspense fallback={<Loading label={copy.web.signIn.oneMoment} />}>
-        <FinishSignIn />
-      </Suspense>
-    </div>
+      <h1 className={styles("title")}>{copy.web.signIn.finishTitle}</h1>
+      <div className={styles("left")}>
+        <Suspense fallback={<Loading label={copy.web.signIn.oneMoment} />}>
+          <FinishSignIn />
+        </Suspense>
+      </div>
+    </AuthCard>
   );
 }

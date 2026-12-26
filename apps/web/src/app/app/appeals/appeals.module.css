@@ -1,0 +1,224 @@
+/* Sanctions and appeals, after mockup #4: a main card to pick the sanction to appeal, the
+   appeal details form under it, and the person's previous appeals in a side card. */
+
+.layout {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  }
+}
+
+.main {
+  display: grid;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.card,
+.side {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+  padding: 24px 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.card h2,
+.side h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+@media (max-width: 599px) {
+  .card,
+  .side {
+    padding: 20px 18px;
+  }
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.cardHead p {
+  margin: 4px 0 0;
+}
+
+.disc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.choices {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.closed {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px var(--space-md);
+  padding: 14px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.choice input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.choice:has(input:checked) {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface));
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.choiceClosed {
+  cursor: default;
+  background: color-mix(in srgb, var(--color-surface-sunken) 50%, var(--color-surface));
+}
+
+.fileIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+}
+
+.sanctionText {
+  display: grid;
+  flex: 1 1 220px;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sanctionText strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.sanctionText .muted {
+  font-size: 14.5px;
+}
+
+.badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.form :global(.field) {
+  margin: 0;
+}
+
+.count {
+  margin: 0;
+  font-size: 14px;
+  text-align: right;
+  color: var(--color-text-muted);
+}
+
+.formFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.send {
+  gap: 10px;
+  min-width: 240px;
+}
+
+@media (max-width: 599px) {
+  .send {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
+.appeals {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.appeal {
+  display: grid;
+  gap: 8px;
+  padding: 16px 0;
+}
+
+.appeal + .appeal {
+  border-top: 1px solid var(--color-border);
+}
+
+.appeal:first-child {
+  padding-top: 0;
+}
+
+.appeal strong {
+  font-weight: 600;
+}
+
+.statement {
+  margin: 0;
+  font-size: 14.5px;
+  overflow-wrap: anywhere;
+}

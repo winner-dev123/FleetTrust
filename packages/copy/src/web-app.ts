@@ -82,6 +82,12 @@ export const webApp = {
     emptyTitle: "No conversations yet",
     emptyBody: "Message a provider from one of your requests, or a friend from Community.",
     unread: "{count} unread",
+    show: "Show",
+    all: "All",
+    unreadOnly: "Unread",
+    search: "Search conversations",
+    noMatch: "No conversations match.",
+    muted: "Muted",
   },
 
   requests: {
@@ -92,10 +98,16 @@ export const webApp = {
     emptyTitle: "No requests yet",
     emptyBody: "Describe what you need and nearby providers can send you quotes.",
     requestQuote: "Request a quote",
-    summary: {
-      one: "{count} active quote · sent {date}",
-      other: "{count} active quotes · sent {date}",
+    count: {
+      one: "{count} request",
+      other: "{count} requests",
     },
+    filterLabel: "Show",
+    filterAll: "All requests",
+    noMatch: "No requests with this status.",
+    sentOn: "Sent {date}",
+    quotes: "Quotes",
+    received: "received",
   },
 
   notifications: {
@@ -105,6 +117,11 @@ export const webApp = {
     newMark: "New",
     open: "Open",
     markRead: "Mark as read",
+    description: "Quotes, reminders, messages and updates about your account.",
+    show: "Show",
+    all: "All",
+    unread: "Unread ({count})",
+    caughtUp: "You're all caught up.",
   },
 
   account: {
@@ -138,6 +155,11 @@ export const webApp = {
     notYet: "Not yet",
     claim: "Claim Power User",
     claimHint: "You can claim it once every rule is met.",
+    sections: "Account sections",
+    email: "Email address",
+    timeZone: "Time zone",
+    memberSince: "Member since",
+    sessionsBody: "Sign out on this device, or on every device where you're signed in.",
   },
 
   appeals: {
@@ -162,6 +184,11 @@ export const webApp = {
     noAppeals: "No appeals yet",
     appealLine: "{kind} appeal · {date}",
     decision: "Decision: {reason}",
+    appealed: "Appealed",
+    selectHint: "Select the sanction you want to appeal.",
+    details: "Appeal details",
+    nothingToAppeal: "There's nothing left to appeal.",
+    characters: "{count} of {max} characters",
   },
 
   community: {
@@ -182,6 +209,15 @@ export const webApp = {
     waitingApproval: "waiting for approval",
     friends: "Friends",
     noFriends: "No friends yet",
+    browse: "Browse articles",
+    topicsLabel: "Filter by topic",
+    allTopics: "All topics",
+    searchLabel: "Search your articles",
+    sortLabel: "Sort by",
+    sortNewest: "Newest",
+    sortOldest: "Oldest",
+    sortTitle: "Title (A–Z)",
+    noMatches: "No articles match your search.",
   },
 
   write: {
@@ -197,6 +233,16 @@ export const webApp = {
     articleHint: "Leave a blank line between paragraphs.",
     publishing: "Publishing…",
     publish: "Publish",
+    missingTitle: "Add a title to save a draft.",
+    words: { one: "{count} word", other: "{count} words" },
+    topicHint: "Choose the topic that fits your article best.",
+    tags: "Tags",
+    tagsHint: "Up to {max} tags to help members find your article. Press Enter to add one.",
+    addTag: "Add tag",
+    removeTag: "Remove tag {tag}",
+    tagInvalid: "Use lowercase letters, digits and hyphens (up to 30 characters).",
+    saveDraft: "Save draft",
+    savingDraft: "Saving…",
   },
 
   conversation: {
@@ -208,6 +254,8 @@ export const webApp = {
     message: "Message",
     send: "Send",
     cannotSend: "You can't send messages in this conversation.",
+    back: "Back to messages",
+    placeholder: "Type a message…",
   },
 
   onboarding: {
@@ -234,6 +282,12 @@ export const webApp = {
     saving: "Saving…",
     continue: "Continue",
     skip: "Skip for now",
+    progressLabel: "Setup progress",
+    progressName: "Name",
+    progressRole: "Role",
+    progressFinish: "Finish",
+    choose: "Choose",
+    chosen: "Selected",
   },
 
   vehicle: {
@@ -241,30 +295,35 @@ export const webApp = {
     statusDueSoon: "Due soon",
     statusOverdue: "Overdue",
     statusUnknown: "Not enough data",
-    details: "Details",
     type: "Type",
     makeModel: "Make and model",
-    year: "Year",
     registration: "Registration",
     odometer: "Odometer",
-    odometerValue: "{km} km ({date})",
     driver: "Driver",
     maintenance: "Maintenance",
     noReminders: "No reminders set",
     schedule: "Maintenance schedule",
     item: "Item",
     nextDue: "Next due",
-    status: "Status",
     km: "{km} km",
     or: "or",
     history: "Service history",
     noHistory: "No service records yet.",
     cost: "{currency} {amount} (as entered)",
+    vin: "VIN",
+    odometerUpdated: "Updated {date}",
+    newReading: "New reading (km)",
+    saveReading: "Save reading",
+    readingSaved: "Reading saved.",
+    lastDone: "Last done {when}",
+    date: "Date",
+    category: "Category",
+    source: "Source",
+    costHeading: "Cost",
   },
 
   request: {
     title: "{category} request",
-    description: "Sent {sent} · quotes accepted until {until}",
     reasonTooShort: "Give a short reason (at least 3 characters).",
     cancelled: "Request cancelled.",
     details: "Details",
@@ -273,7 +332,6 @@ export const webApp = {
     providersAndQuotes: "Providers and quotes",
     noProviders: "No providers matched yet.",
     viewProfile: "View profile",
-    indicative: "(indicative)",
     accepted: "Accepted",
     validUntil: "Valid until {date}",
     canStart: "can start {time}",
@@ -286,6 +344,26 @@ export const webApp = {
     cancelTitle: "Cancel this request",
     reason: "Reason",
     cancelRequest: "Cancel request",
+    sentOn: "Sent {date}",
+    openUntil: "Quotes accepted until {date}",
+    urgency: "Urgency: {urgency}",
+    service: "Service",
+    neededBy: "Needed by",
+    vehicle: "Vehicle",
+    vehicleType: "Type",
+    makeModel: "Make and model",
+    registration: "Registration",
+    openVehicle: "Open this vehicle",
+    location: "Location",
+    viewOnMap: "View on map",
+    newTab: "(opens in a new tab)",
+    quotesSummary: {
+      one: "{count} provider has sent a quote. Prices are indicative: confirm the final price with the provider.",
+      other:
+        "{count} providers have sent quotes. Prices are indicative: confirm the final price with the provider.",
+    },
+    noQuoteYet: "No quote yet",
+    indicativePrice: "Indicative price",
   },
 
   newRequest: {
@@ -315,6 +393,18 @@ export const webApp = {
     km: "{km} km",
     sending: "Sending…",
     send: "Send request",
+    steps: "Steps",
+    stepsTitle: "Your request",
+    stepsLede: "Four short steps.",
+    vehicleStep: "Which vehicle needs help",
+    whereStep: "Where the vehicle is now",
+    whatStep: "The problem and how soon",
+    serviceStep: "Who should receive it",
+    required: "Required",
+    savedVehicle: "Your vehicles",
+    otherVehicle: "Another vehicle (enter its details)",
+    locationNote: "Street or landmark",
+    locationNoteHint: "Shared only with the provider whose quote you accept.",
   },
 
   emergency: {
@@ -369,6 +459,14 @@ export const webApp = {
     accept: "Accept",
     youDeclined: "You declined.",
     decline: "Decline",
+    step: "Step {number}",
+    heroTitle: "Here to help you reach the people you trust",
+    heroLede: "Follow these steps in an emergency. Alerts are never limited by your plan.",
+    callTitle: "Call your local emergency number first",
+    alertBody:
+      "Your alert goes to the trusted contacts you chose and, if you like, to nearby roadside providers. They may not be able to respond, so call emergency services if anyone is in danger.",
+    privacyNote:
+      "Your location is shared only with an alert you send, and erased when the alert closes.",
   },
 
   incident: {
@@ -398,5 +496,13 @@ export const webApp = {
     autoClose:
       "Alerts close by themselves at {time}. Your location is erased when the alert closes.",
     back: "Back to emergency",
+    room: "Alert details",
+    locationTitle: "Shared location",
+    accuracy: "Accurate to about {distance}",
+    locationAt: "Location updated {time}",
+    noLocation: "You didn't share a location with this alert.",
+    note: "Your note",
+    notifiedCount: "{count} notified",
+    noContacts: "No trusted contacts were alerted.",
   },
 } as const;

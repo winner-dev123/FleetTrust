@@ -81,6 +81,12 @@ export const webApp: WebAppMessages = {
     emptyTitle: "Ancora nessuna conversazione",
     emptyBody: "Scrivi a un fornitore da una delle tue richieste o a un amico dalla Community.",
     unread: "{count} non letti",
+    show: "Mostra",
+    all: "Tutte",
+    unreadOnly: "Da leggere",
+    search: "Cerca conversazioni",
+    noMatch: "Nessuna conversazione corrisponde.",
+    muted: "Silenziata",
   },
 
   requests: {
@@ -92,10 +98,16 @@ export const webApp: WebAppMessages = {
     emptyBody:
       "Descrivi di cosa hai bisogno e i fornitori nelle vicinanze potranno inviarti preventivi.",
     requestQuote: "Chiedi un preventivo",
-    summary: {
-      one: "{count} preventivo attivo · inviata il {date}",
-      other: "{count} preventivi attivi · inviata il {date}",
+    count: {
+      one: "{count} richiesta",
+      other: "{count} richieste",
     },
+    filterLabel: "Mostra",
+    filterAll: "Tutte le richieste",
+    noMatch: "Nessuna richiesta con questo stato.",
+    sentOn: "Inviata il {date}",
+    quotes: "Preventivi",
+    received: "ricevuti",
   },
 
   notifications: {
@@ -105,6 +117,11 @@ export const webApp: WebAppMessages = {
     newMark: "Nuova",
     open: "Apri",
     markRead: "Segna come letta",
+    description: "Preventivi, promemoria, messaggi e aggiornamenti sul tuo account.",
+    show: "Mostra",
+    all: "Tutte",
+    unread: "Da leggere ({count})",
+    caughtUp: "Sei in pari.",
   },
 
   account: {
@@ -138,6 +155,12 @@ export const webApp: WebAppMessages = {
     notYet: "Non ancora",
     claim: "Richiedi Power User",
     claimHint: "Puoi richiederlo quando tutti i requisiti sono soddisfatti.",
+    sections: "Sezioni dell'account",
+    email: "Indirizzo email",
+    timeZone: "Fuso orario",
+    memberSince: "Membro dal",
+    sessionsBody:
+      "Esci da questo dispositivo o da tutti i dispositivi in cui hai effettuato l'accesso.",
   },
 
   appeals: {
@@ -162,6 +185,11 @@ export const webApp: WebAppMessages = {
     noAppeals: "Ancora nessun ricorso",
     appealLine: "Ricorso ({kind}) · {date}",
     decision: "Decisione: {reason}",
+    appealed: "Ricorso presentato",
+    selectHint: "Seleziona la sanzione contro cui vuoi fare ricorso.",
+    details: "Dettagli del ricorso",
+    nothingToAppeal: "Non c'è più nulla contro cui fare ricorso.",
+    characters: "{count} di {max} caratteri",
   },
 
   community: {
@@ -182,6 +210,15 @@ export const webApp: WebAppMessages = {
     waitingApproval: "in attesa di approvazione",
     friends: "Amici",
     noFriends: "Ancora nessun amico",
+    browse: "Sfoglia gli articoli",
+    topicsLabel: "Filtra per argomento",
+    allTopics: "Tutti gli argomenti",
+    searchLabel: "Cerca nei tuoi articoli",
+    sortLabel: "Ordina per",
+    sortNewest: "Più recenti",
+    sortOldest: "Meno recenti",
+    sortTitle: "Titolo (A–Z)",
+    noMatches: "Nessun articolo corrisponde alla ricerca.",
   },
 
   write: {
@@ -198,6 +235,17 @@ export const webApp: WebAppMessages = {
     articleHint: "Lascia una riga vuota tra i paragrafi.",
     publishing: "Pubblicazione…",
     publish: "Pubblica",
+    missingTitle: "Aggiungi un titolo per salvare una bozza.",
+    words: { one: "{count} parola", other: "{count} parole" },
+    topicHint: "Scegli l'argomento più adatto al tuo articolo.",
+    tags: "Tag",
+    tagsHint:
+      "Fino a {max} tag per aiutare i membri a trovare il tuo articolo. Premi Invio per aggiungerne uno.",
+    addTag: "Aggiungi tag",
+    removeTag: "Rimuovi il tag {tag}",
+    tagInvalid: "Usa lettere minuscole, cifre e trattini (fino a 30 caratteri).",
+    saveDraft: "Salva bozza",
+    savingDraft: "Salvataggio…",
   },
 
   conversation: {
@@ -210,6 +258,8 @@ export const webApp: WebAppMessages = {
     message: "Messaggio",
     send: "Invia",
     cannotSend: "Non puoi inviare messaggi in questa conversazione.",
+    back: "Torna ai messaggi",
+    placeholder: "Scrivi un messaggio…",
   },
 
   onboarding: {
@@ -236,6 +286,12 @@ export const webApp: WebAppMessages = {
     saving: "Salvataggio…",
     continue: "Continua",
     skip: "Salta per ora",
+    progressLabel: "Avanzamento della configurazione",
+    progressName: "Nome",
+    progressRole: "Ruolo",
+    progressFinish: "Fine",
+    choose: "Scegli",
+    chosen: "Selezionato",
   },
 
   vehicle: {
@@ -243,30 +299,35 @@ export const webApp: WebAppMessages = {
     statusDueSoon: "In scadenza",
     statusOverdue: "Scaduto",
     statusUnknown: "Dati insufficienti",
-    details: "Dettagli",
     type: "Tipo",
     makeModel: "Marca e modello",
-    year: "Anno",
     registration: "Targa",
     odometer: "Contachilometri",
-    odometerValue: "{km} km ({date})",
     driver: "Conducente",
     maintenance: "Manutenzione",
     noReminders: "Nessun promemoria impostato",
     schedule: "Piano di manutenzione",
     item: "Voce",
     nextDue: "Prossima scadenza",
-    status: "Stato",
     km: "{km} km",
     or: "oppure",
     history: "Storico interventi",
     noHistory: "Ancora nessun intervento registrato.",
     cost: "{currency} {amount} (come inserito)",
+    vin: "Numero di telaio",
+    odometerUpdated: "Aggiornato il {date}",
+    newReading: "Nuova lettura (km)",
+    saveReading: "Salva lettura",
+    readingSaved: "Lettura salvata.",
+    lastDone: "Ultima volta: {when}",
+    date: "Data",
+    category: "Categoria",
+    source: "Fonte",
+    costHeading: "Costo",
   },
 
   request: {
     title: "Richiesta: {category}",
-    description: "Inviata {sent} · preventivi accettati fino al {until}",
     reasonTooShort: "Indica un breve motivo (almeno 3 caratteri).",
     cancelled: "Richiesta annullata.",
     details: "Dettagli",
@@ -275,7 +336,6 @@ export const webApp: WebAppMessages = {
     providersAndQuotes: "Fornitori e preventivi",
     noProviders: "Ancora nessun fornitore corrispondente.",
     viewProfile: "Vedi profilo",
-    indicative: "(indicativo)",
     accepted: "Accettato",
     validUntil: "Valido fino al {date}",
     canStart: "può iniziare {time}",
@@ -289,6 +349,26 @@ export const webApp: WebAppMessages = {
     cancelTitle: "Annulla questa richiesta",
     reason: "Motivo",
     cancelRequest: "Annulla richiesta",
+    sentOn: "Inviata il {date}",
+    openUntil: "Preventivi accettati fino al {date}",
+    urgency: "Urgenza: {urgency}",
+    service: "Servizio",
+    neededBy: "Serve entro",
+    vehicle: "Veicolo",
+    vehicleType: "Tipo",
+    makeModel: "Marca e modello",
+    registration: "Targa",
+    openVehicle: "Apri questo veicolo",
+    location: "Posizione",
+    viewOnMap: "Vedi sulla mappa",
+    newTab: "(si apre in una nuova scheda)",
+    quotesSummary: {
+      one: "{count} fornitore ha inviato un preventivo. I prezzi sono indicativi: conferma il prezzo finale con il fornitore.",
+      other:
+        "{count} fornitori hanno inviato preventivi. I prezzi sono indicativi: conferma il prezzo finale con il fornitore.",
+    },
+    noQuoteYet: "Ancora nessun preventivo",
+    indicativePrice: "Prezzo indicativo",
   },
 
   newRequest: {
@@ -318,6 +398,18 @@ export const webApp: WebAppMessages = {
     km: "{km} km",
     sending: "Invio in corso…",
     send: "Invia richiesta",
+    steps: "Passaggi",
+    stepsTitle: "La tua richiesta",
+    stepsLede: "Quattro brevi passaggi.",
+    vehicleStep: "Quale veicolo ha bisogno di aiuto",
+    whereStep: "Dove si trova ora il veicolo",
+    whatStep: "Il problema e quanto è urgente",
+    serviceStep: "Chi deve riceverla",
+    required: "Obbligatorio",
+    savedVehicle: "I tuoi veicoli",
+    otherVehicle: "Un altro veicolo (inserisci i dati)",
+    locationNote: "Via o punto di riferimento",
+    locationNoteHint: "Visibile solo al fornitore di cui accetti il preventivo.",
   },
 
   emergency: {
@@ -372,6 +464,14 @@ export const webApp: WebAppMessages = {
     accept: "Accetta",
     youDeclined: "Hai rifiutato.",
     decline: "Rifiuta",
+    step: "Passo {number}",
+    heroTitle: "Per aiutarti a raggiungere le persone di cui ti fidi",
+    heroLede: "Segui questi passi in un'emergenza. Gli avvisi non sono mai limitati dal tuo piano.",
+    callTitle: "Chiama prima il numero di emergenza locale",
+    alertBody:
+      "Il tuo avviso arriva ai contatti fidati che hai scelto e, se vuoi, ai fornitori di assistenza stradale vicini. Potrebbero non riuscire a rispondere, quindi chiama i servizi di emergenza se qualcuno è in pericolo.",
+    privacyNote:
+      "La tua posizione viene condivisa solo con un avviso che invii e cancellata quando l'avviso si chiude.",
   },
 
   incident: {
@@ -401,5 +501,13 @@ export const webApp: WebAppMessages = {
     autoClose:
       "Gli avvisi si chiudono da soli alle {time}. La tua posizione viene cancellata quando l'avviso si chiude.",
     back: "Torna a Emergenza",
+    room: "Dettagli dell'avviso",
+    locationTitle: "Posizione condivisa",
+    accuracy: "Precisione di circa {distance}",
+    locationAt: "Posizione aggiornata {time}",
+    noLocation: "Non hai condiviso una posizione con questo avviso.",
+    note: "La tua nota",
+    notifiedCount: "{count} avvisati",
+    noContacts: "Nessun contatto fidato è stato avvisato.",
   },
 };

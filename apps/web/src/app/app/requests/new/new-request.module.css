@@ -1,0 +1,292 @@
+/* Request a quote, after the "New Service Request" mockup: a step list on the left (each step
+   links to its section and fills in once done), numbered form sections on the right, and a
+   submit bar with a safety note beside the send button. */
+
+.layout {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+    gap: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-e1);
+  }
+}
+
+/* --- Step list ----------------------------------------------------------------------------- */
+
+.aside {
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-primary) 3%, var(--color-surface));
+}
+
+@media (min-width: 1024px) {
+  .aside {
+    position: sticky;
+    top: var(--space-lg);
+    align-self: stretch;
+    padding: 32px 28px;
+    border: 0;
+    border-right: 1px solid var(--color-border);
+    border-radius: 18px 0 0 18px;
+  }
+}
+
+.asideTitle {
+  margin: 0;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.asideLede {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.steps {
+  display: grid;
+  gap: 0;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 1023px) {
+  .steps {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: var(--space-sm);
+  }
+}
+
+.steps li {
+  position: relative;
+  margin: 0;
+}
+
+/* The dotted line joining the discs, on the wide layout. */
+@media (min-width: 1024px) {
+  .steps li + li::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 27px;
+    height: 28px;
+    border-left: 2px dotted var(--color-border-strong);
+  }
+}
+
+.steps a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+@media (min-width: 1024px) {
+  .steps a {
+    padding: 14px 0;
+  }
+}
+
+.steps a:hover strong {
+  color: var(--color-primary);
+}
+
+.stepDisc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.stepDone .stepDisc {
+  border-color: transparent;
+  background: var(--fill-primary, var(--color-primary));
+  color: var(--on-fill-primary, var(--color-on-primary));
+}
+
+.stepText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stepText strong {
+  font-size: 16.5px;
+  font-weight: 500;
+}
+
+.stepText span {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* --- Form ---------------------------------------------------------------------------------- */
+
+.form {
+  display: grid;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .form {
+    gap: 0;
+    padding: 12px 36px 32px;
+  }
+}
+
+.section {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+  padding: 22px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+  scroll-margin-top: var(--space-lg);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: 22px 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.sectionHead h2 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tag {
+  flex: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-md);
+}
+
+.counter {
+  margin: -8px 0 0;
+  text-align: right;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.chosen {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.chosenTile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 96px;
+  height: 60px;
+  border-radius: 8px;
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+}
+
+.chosenText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chosenText strong {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.chosenText span {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* --- Submit bar ------------------------------------------------------------------------------ */
+
+.submitBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+@media (min-width: 1024px) {
+  .submitBar {
+    padding-top: 24px;
+  }
+}
+
+.submitNote {
+  display: flex;
+  flex: 1 1 320px;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.submitNote svg {
+  flex: none;
+  color: var(--color-text-muted);
+}
+
+.submit {
+  flex: 0 1 280px;
+}
+
+@media (max-width: 560px) {
+  .submit {
+    flex-basis: 100%;
+  }
+}

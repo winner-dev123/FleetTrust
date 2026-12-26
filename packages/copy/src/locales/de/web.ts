@@ -195,6 +195,8 @@ export const web: WebMessages = {
     deletePhrase: "LÖSCHEN",
     deleteConsequence:
       "Ihr FleetTrust-Konto und Ihre personenbezogenen Daten werden gelöscht und Sie werden abgemeldet.",
+    on: "An",
+    off: "Aus",
   },
 
   map: {
@@ -277,55 +279,15 @@ export const web: WebMessages = {
     verifiedBody: "Nachweise von FleetTrust geprüft",
     alertsCardLabel: "Notfallalarme",
     alertsCardValue: "Nie durch Ihren Tarif eingeschränkt",
-    heroImageAlt:
-      "Eine Fahrerin lächelt bei Sonnenuntergang an einer Küstenstraße neben ihrem Auto auf ihr Smartphone",
-    heroStoryLabel:
-      "So hilft FleetTrust: Ein Auto hat eine Panne, die Fahrerin steigt aus, sendet über ihr Smartphone eine Anfrage, und ein Anbieter in der Nähe kommt zu Hilfe.",
-    heroStoryReplay: "Erneut abspielen",
     servicesKicker: "Services entdecken",
-    servicesTitle: "Was Ihr Auto auch braucht",
-    viewAllServices: "Alle Services ansehen",
     serviceWorkshop: "Reparatur & Wartung",
     serviceTowing: "Wieder in Fahrt kommen",
     serviceTyres: "Montage & Reparatur",
     serviceFuel: "Tankstellen in der Nähe",
     serviceMobile: "Hilfe vor Ort",
-    howKicker: "So funktioniert FleetTrust",
-    howTitle: "Autopflege, viel einfacher gemacht.",
-    howIntro:
-      "Von der schnellen Reparatur bis zur unerwarteten Panne: Finden Sie die richtige Unterstützung, ohne zu raten.",
-    step1Title: "Sagen Sie uns, was Sie brauchen",
-    step1Body: "Wählen Sie eine Leistung und teilen Sie Ihren Standort.",
-    step2Title: "Optionen vergleichen",
-    step2Body: "Sehen Sie Leistungen, Richtpreise und verifizierte Nachweise.",
-    step3Title: "Direkt Kontakt aufnehmen",
-    step3Body: "Fragen Sie ein Angebot an und vereinbaren Sie den Service mit dem Anbieter.",
-    evidenceCardTitle: "Nachweise statt Sterne",
-    evidenceCardLabels: "Klare Verifizierungslabels",
-    evidenceCardRankings: "Keine bezahlten Platzierungen",
+    serviceParts: "Ersatzteile von Händlern vor Ort",
     mechanicImageAlt: "Ein Mechaniker prüft in einer hellen Werkstatt die Bremsen eines Fahrzeugs",
-    roadsideKicker: "Da, wenn Pläne sich ändern",
-    roadsideTitle: "Unterwegs liegen geblieben?",
-    roadsideBody:
-      "Alarmieren Sie schnell Menschen, denen Sie vertrauen, und finden Sie Pannenhelfer in der Nähe. Notfallalarme werden nie durch Ihren Tarif eingeschränkt.",
-    helpNow: "Ich brauche jetzt Hilfe",
-    roadsideFree: "Kostenlos und nie durch Ihren Tarif eingeschränkt",
-    roadsideDangerLead: "Wenn jemand in Gefahr ist:",
-    roadsideDangerBody:
-      "Rufen Sie zuerst Ihre örtliche Notrufnummer an. FleetTrust ersetzt keine Rettungsdienste.",
     roadsideImageAlt: "Ein Pannenhelfer spricht neben ihrem Auto mit einer Fahrerin",
-    readsKicker: "Kennen Sie Ihr Auto",
-    readsTitle: "Hilfreiches für unterwegs",
-    exploreHub: "Wissensbereich entdecken",
-    readTyres: "Reifendruck prüfen",
-    readKit: "Was ins Auto gehört",
-    readQuotes: "Ein Serviceangebot verstehen",
-    readTopic: "Thema im Wissensbereich",
-    readMore: "Artikel finden",
-    providersKicker: "Für die Menschen, die uns in Bewegung halten",
-    providersTitle: "Lassen Sie Ihr Servicegeschäft mit FleetTrust wachsen.",
-    providersBody:
-      "Veröffentlichen Sie Leistungen, beantworten Sie Angebotsanfragen und verwalten Sie Ihr Team an einem einfachen Ort.",
     createAccount: "Kostenloses Konto erstellen",
     environment: "Umgebung: {name}",
   },
@@ -335,7 +297,8 @@ export const web: WebMessages = {
     description:
       "Wie FleetTrust Ihnen hilft, Fahrzeugservices zu finden, zu verstehen, was geprüft wurde, und direkt mit Anbietern in Kontakt zu treten.",
     kicker: "Ein klarerer Weg zur Fahrzeughilfe",
-    heroTitle: "Von „Was nun?“ zum nächsten Schritt.",
+    heroTitle: "Von „Was nun?“",
+    heroAccent: "zum nächsten Schritt.",
     heroIntro:
       "FleetTrust hilft Ihnen, Optionen zu finden, die Nachweise zu verstehen und direkt mit Anbietern in Kontakt zu treten.",
     findService: "Service finden",
@@ -366,13 +329,14 @@ export const web: WebMessages = {
     description:
       "Veröffentlichen Sie Ihre Fahrzeugservices, beantworten Sie Angebotsanfragen und organisieren Sie Ihr Team auf FleetTrust.",
     kicker: "Für Werkstätten, Pannenhilfe-Teams und Teilehändler",
-    heroTitle: "Mehr Zeit für die Arbeit, die Menschen voranbringt.",
+    heroTitle: "Mehr Zeit für die Arbeit.",
+    heroAccent: "Weniger Zeit für Verwaltung.",
     heroIntro:
       "Veröffentlichen Sie Ihre Leistungen, beantworten Sie Angebotsanfragen und organisieren Sie Ihr Team in einem einfachen Arbeitsbereich.",
     plansNote:
       "Tarife ändern nur Limits. Sie kaufen nie Verifizierung oder eine Position in der Suche.",
+    cardNotForSale: "Mit keinem Tarif käuflich",
     portraitAlt: "Ein Werkstattinhaber steht am Eingang seiner Werkstatt",
-    workspaceTitle: "In Ihrem Arbeitsbereich",
     workspaceRequests: "Angebotsanfragen",
     workspaceRequestsBody: "Kunden antworten und jede Unterhaltung an einem Ort behalten",
     workspaceServices: "Leistungen und Preise",
@@ -383,8 +347,6 @@ export const web: WebMessages = {
     workspaceTeamBody: "Mitarbeitende mit den passenden Berechtigungen einladen",
     benefitsKicker: "Ein Ort für die tägliche Arbeit",
     benefitsTitle: "Einfache Tools. Klare Limits. Keine bezahlten Platzierungen.",
-    benefitFindTitle: "Leichter gefunden werden",
-    benefitFindBody: "Veröffentlichen Sie Leistungen, Filialen, Öffnungszeiten und Richtpreise.",
     benefitAdminTitle: "Mit weniger Verwaltung antworten",
     benefitAdminBody: "Verwalten Sie Angebotsanfragen und Unterhaltungen an einem Ort.",
     benefitEvidenceTitle: "Geprüfte Nachweise zeigen",
@@ -405,8 +367,6 @@ export const web: WebMessages = {
     description:
       "Was Sie tun können, wenn Sie unterwegs Hilfe brauchen, und wie FleetTrust-Alarme helfen können.",
     dangerTitle: "Wenn jemand in Gefahr ist",
-    photoAlt:
-      "Ein Fahrer hat auf einer befestigten Haltebucht angehalten, weit weg vom fließenden Verkehr",
     doThisFirst: "Tun Sie dies zuerst, bevor Sie FleetTrust nutzen.",
     alertTitle: "Menschen alarmieren, denen Sie vertrauen",
     alertBody:
@@ -428,6 +388,7 @@ export const web: WebMessages = {
   invitation: {
     pageTitle: "Einladung · FleetTrust",
     title: "Einladung",
+    intro: "Sie wurden eingeladen, einer Organisation auf FleetTrust beizutreten.",
     checking: "Ihre Einladung wird geprüft…",
     incomplete: "Dieser Einladungslink ist unvollständig.",
     failed: "Etwas ist schiefgelaufen. Bitte versuchen Sie den Link erneut.",
@@ -451,8 +412,6 @@ export const web: WebMessages = {
     title: "Wissensbereich",
     description: "Praktische Artikel von Fahrern, Flotten und Anbietern.",
     intro: "Praktische Tipps von Fahrern, Flotten und Anbietern.",
-    heroImageAlt: "Eine Fahrerin liest an der Küste neben ihrem geparkten Auto auf ihrem Telefon",
-    photoBadge: "Praktische Hinweise",
     disclaimer:
       "Artikel teilen persönliche Erfahrungen. Sie werden nicht von FleetTrust geprüft und sind keine Bewertungen von Anbietern.",
     searchLabel: "Artikel durchsuchen",
@@ -495,6 +454,15 @@ export const web: WebMessages = {
     description:
       "Jobs für Fahrer, Mechaniker und Flottenpersonal, veröffentlicht von Flotten auf FleetTrust.",
     intro: "Veröffentlicht von Flotten auf FleetTrust. Die Bewerbung ist kostenlos.",
+    heroTitle: "Finden Sie Ihren nächsten Job",
+    heroAccent: "auf der Straße.",
+    tickVerifiedTitle: "Verifizierung sichtbar",
+    tickVerifiedBody: "Sehen Sie, welche Arbeitgeber ein verifiziertes Unternehmen haben",
+    tickFreeTitle: "Kostenlos bewerben",
+    tickFreeBody: "Echte Arbeitgeber verlangen nie Geld von Ihnen",
+    tickPrivateTitle: "Ihre Daten, Ihre Wahl",
+    tickPrivateBody: "Nur der Arbeitgeber, bei dem Sie sich bewerben, sieht sie",
+    filterTitle: "Jobs filtern",
     safeTitle: "Sicher bewerben",
     safeBody:
       "Echte Arbeitgeber verlangen nie Geld für eine Bewerbung. Senden Sie vor einem Vorstellungsgespräch kein Geld und keine Ausweisdokumente, und melden Sie Anzeigen, die eine Gebühr verlangen.",
@@ -505,6 +473,7 @@ export const web: WebMessages = {
     anyType: "Alle Arten",
     verifiedOnly: "Nur Arbeitgeber mit verifiziertem Unternehmen",
     search: "Jobs suchen",
+    clearFilters: "Filter zurücksetzen",
     emptyTitle: "Keine Jobs gefunden",
     emptyBody: "Versuchen Sie weniger Filter oder schauen Sie später wieder vorbei.",
     startKicker: "Gerade gestartet",
@@ -514,18 +483,19 @@ export const web: WebMessages = {
     startCta: "Stelle ausschreiben",
     closes: "endet am {date}",
     salaryNotAdvertised: "Gehalt nicht angegeben",
+    viewJob: "Job ansehen",
     more: "Weitere Jobs",
   },
 
   provider: {
     descriptionFallback: "{categories} auf FleetTrust",
-    verification: "Verifizierung",
     badgeUntil: "(bis {date})",
     verificationNote:
       "Verifizierung bedeutet, dass FleetTrust Dokumente zu diesem Punkt geprüft hat. Sie ist keine Empfehlung und keine Qualitätsbewertung, und Tarife können sie nicht kaufen.",
     requestQuote: "Angebot anfragen",
+    quoteIntro:
+      "Sagen Sie diesem Anbieter, was Sie brauchen. Nur er erhält Ihre Anfrage, und Sie entscheiden, ob Sie ein Angebot annehmen.",
     backToSearch: "Zurück zur Suche",
-    about: "Über uns",
     vehicles: "Fahrzeuge: {types}",
     services: "Leistungen und Richtpreise",
     noServices: "Noch keine Leistungen eingetragen.",
@@ -540,15 +510,10 @@ export const web: WebMessages = {
     published: "Profil veröffentlicht am {date}.",
     serviceArea: "Einsatzgebiet",
     openingHours: "Öffnungszeiten",
-    details: "Anbieterdetails",
     evidenceChecked: "Geprüfte Nachweise",
-    onThisPage: "Auf dieser Seite",
-    tabOverview: "Überblick",
-    tabServices: "Leistungen und Preise",
-    tabHours: "Filialen und Zeiten",
     verifiedTitle: "Was FleetTrust verifiziert hat",
-    contactButton: "Kontaktdaten",
     today: "Heute",
+    photos: "Fotos",
     days: {
       mon: "Montag",
       tue: "Dienstag",
@@ -586,10 +551,8 @@ export const web: WebMessages = {
   },
 
   signIn: {
-    visualKicker: "Ihre Fahrten an einem Ort",
-    visualTitle:
-      "Anbieter speichern. Anfragen verwalten. Menschen alarmieren, denen Sie vertrauen.",
     title: "Bei FleetTrust anmelden",
+    welcomeTitle: "Willkommen zurück",
     pageTitle: "Anmelden · FleetTrust",
     mfaPageTitle: "Zwei-Schritt-Anmeldung · FleetTrust",
     intro: "Kein Passwort nötig. Neu hier? Mit der Anmeldung erstellen Sie Ihr kostenloses Konto.",
@@ -679,6 +642,7 @@ export const web: WebMessages = {
     chosenPoint: "dem gewählten Punkt",
     hideMap: "Karte ausblenden",
     showMap: "Karte anzeigen",
+    mapTeaser: "Sehen Sie diese Ergebnisse auf einer Karte. Die Nummern entsprechen der Liste.",
     resultCount: { one: "{count} Ergebnis.", other: "{count} Ergebnisse." },
     resultCountSoFar: { one: "Bisher {count} Ergebnis.", other: "Bisher {count} Ergebnisse." },
     findingPlace: "Ort wird gesucht…",
@@ -734,5 +698,22 @@ export const web: WebMessages = {
     dueSoon: "{count} bald fällig",
     noneDue: "Keine Wartung fällig",
     driver: "Fahrer: {name}",
+    search: "Fahrzeuge durchsuchen",
+    filterLabel: "Wartung",
+    filterAll: "Alle Fahrzeuge",
+    filterOverdue: "Wartung überfällig",
+    filterDueSoon: "Wartung bald fällig",
+    count: {
+      one: "{count} Fahrzeug",
+      other: "{count} Fahrzeuge",
+    },
+    noMatch: "Keine passenden Fahrzeuge.",
+    odometer: "Kilometerstand",
+    odometerKm: "{km} km",
+    notRecorded: "Nicht erfasst",
+    maintenance: "Wartung",
+    vin: "FIN",
+    odometerField: "Kilometerstand (km)",
+    odometerInvalid: "Geben Sie den Kilometerstand in ganzen Kilometern ein (0 bis 5.000.000).",
   },
 };

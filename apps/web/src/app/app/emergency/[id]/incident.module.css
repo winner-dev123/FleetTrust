@@ -1,0 +1,302 @@
+/* One alert, after mockup #13: the official guidance strip, then the location card beside the
+   notified-contacts card with a status per contact, then the two closing actions. */
+
+.page {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.eyebrow a {
+  color: var(--color-danger);
+}
+
+.raised {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 10px 0 0;
+  color: var(--color-text-muted);
+}
+
+/* Call the local emergency number first: always above everything else. */
+.guidance {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: 18px 22px;
+  border: 1px solid color-mix(in srgb, var(--color-danger) 40%, var(--color-border));
+  border-left-width: 5px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-danger) 6%, var(--color-surface));
+}
+
+.guidanceIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-danger) 12%, var(--color-surface));
+  color: var(--color-danger);
+}
+
+.guidance h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.guidance p {
+  margin: 0;
+}
+
+.guidance .small {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-md);
+  min-width: 0;
+  padding: 24px 26px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.card > p {
+  margin: 0;
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.countPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-danger) 10%, transparent);
+  color: var(--color-danger);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.place {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.place p {
+  margin: 0;
+}
+
+.pin {
+  flex: none;
+  color: var(--color-danger);
+}
+
+.coords {
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A quiet plate with a pin: marks the shared point without pretending to be a street map. */
+.mapPlate {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background:
+    linear-gradient(var(--color-border) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--color-surface-sunken);
+}
+
+.mapRing {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 2px solid color-mix(in srgb, var(--color-danger) 55%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-danger) 18%, transparent);
+  color: var(--color-danger);
+}
+
+.card button {
+  gap: 8px;
+}
+
+.note {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--color-surface-sunken);
+}
+
+.note h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.note p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+}
+
+.foot svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.people {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px var(--space-md);
+  padding: 12px 0;
+}
+
+.person + .person {
+  border-top: 1px solid var(--color-border);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.name {
+  flex: 1 1 140px;
+  min-width: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.offerText {
+  display: grid;
+  flex: 1 1 200px;
+  gap: 2px;
+  min-width: 0;
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.state svg {
+  flex: none;
+}
+
+.stateGood {
+  color: var(--color-verified);
+  font-weight: 500;
+}
+
+.stateWaiting {
+  font-style: italic;
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-md);
+}
+
+@media (min-width: 760px) {
+  .actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.actionButton {
+  gap: 10px;
+  min-height: 64px;
+  border-radius: 999px;
+  font-size: 18px;
+}

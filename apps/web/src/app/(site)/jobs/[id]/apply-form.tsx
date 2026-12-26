@@ -8,7 +8,13 @@ import { Button } from "@/components/button";
 import { TextArea, TextField } from "@/components/field";
 import { Notice } from "@/components/feedback";
 import { errorMessage } from "@fleettrust/sdk";
+import { Icon } from "@/components/icon";
 import { useSession } from "@/lib/session";
+
+import stylesModule from "./job.module.css";
+import { moduleClasses } from "../../module-classes";
+
+const styles = moduleClasses(stylesModule);
 
 /** Apply with a message and the contact details you choose to share with this employer. */
 export function ApplyForm({ jobId }: { jobId: string }) {
@@ -22,10 +28,17 @@ export function ApplyForm({ jobId }: { jobId: string }) {
 
   if (status !== "signed-in") {
     return (
-      <section className="card card--muted">
-        <h2 className="card__title">{copy.web.apply.title}</h2>
-        <p style={{ margin: 0 }}>
-          <Link href="/sign-in">{copy.web.apply.signIn}</Link> {copy.web.apply.signInToApply}
+      <section className={styles("apply")} aria-labelledby="apply-heading">
+        <h2 id="apply-heading">{copy.web.apply.title}</h2>
+        <p className={styles("applySignIn")}>
+          <Link className="btn btn--primary btn--lg" href="/sign-in">
+            {copy.web.apply.signIn} <Icon name="arrow" size={18} />
+          </Link>
+          <span>{copy.web.apply.signInToApply}</span>
+        </p>
+        <p className={styles("secure")}>
+          <Icon name="shield" size={22} />
+          {copy.web.apply.privacy}
         </p>
       </section>
     );
@@ -67,8 +80,13 @@ export function ApplyForm({ jobId }: { jobId: string }) {
   }
 
   return (
-    <form className="card stack" onSubmit={(event) => void submit(event)} noValidate>
-      <h2 className="card__title">{copy.web.apply.title}</h2>
+    <form
+      className={`stack ${styles("apply")}`}
+      onSubmit={(event) => void submit(event)}
+      noValidate
+      aria-labelledby="apply-heading"
+    >
+      <h2 id="apply-heading">{copy.web.apply.title}</h2>
       <TextArea
         label={copy.web.apply.messageLabel}
         hint={copy.web.apply.messageHint}
@@ -97,7 +115,10 @@ export function ApplyForm({ jobId }: { jobId: string }) {
           setEmail(event.target.value);
         }}
       />
-      <p className="small muted">{copy.web.apply.privacy}</p>
+      <p className={styles("secure")}>
+        <Icon name="shield" size={22} />
+        {copy.web.apply.privacy}
+      </p>
       {error ? (
         <Notice tone="danger" live="assertive">
           <p>{error}</p>

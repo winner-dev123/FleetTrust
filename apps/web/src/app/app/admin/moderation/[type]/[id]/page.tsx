@@ -1,6 +1,6 @@
 "use client";
 
-import { copy, fill } from "@fleettrust/copy";
+import { copy, fill, plural } from "@fleettrust/copy";
 import { errorMessage } from "@fleettrust/sdk";
 import {
   formatDateTime,
@@ -12,10 +12,13 @@ import { type SubmitEvent, use, useState } from "react";
 
 import { Button } from "@/components/button";
 import { SelectField, TextArea, TextField } from "@/components/field";
-import { EmptyState, ErrorNotice, Loading, Notice } from "@/components/feedback";
-import { Card, PageHeader } from "@/components/layout";
+import { Badge, EmptyState, ErrorNotice, Loading, Notice } from "@/components/feedback";
+import { PageHeader } from "@/components/layout";
+import { EmptyBox } from "@/components/ui";
 import { useSession } from "@/lib/session";
 import { useLoad } from "@/lib/use-load";
+
+import { CardHead, cx, Disc } from "../../../admin-ui";
 
 const t = copy.web.admin.moderationCase;
 
@@ -73,57 +76,66 @@ function MemberPanel({ userId }: { userId: string }) {
     return <ErrorNotice error={history.error} onRetry={history.reload} />;
   const data = history.data;
   return (
-    <Card title={t.standing}>
-      <p>
-        {fill(t.standingLine, {
+    <section className={cx("card")} aria-labelledby="member-standing">
+      <CardHead
+        id="member-standing"
+        icon="user"
+        title={t.standing}
+        subtitle={fill(t.standingLine, {
           status: titleCase(data.status),
           powerUser: titleCase(data.powerUser),
         })}
-      </p>
+      />
       {message ? (
         <Notice tone={message.ok ? "success" : "danger"} live="polite">
           <p>{message.text}</p>
         </Notice>
       ) : null}
-      <h3>{t.sanctions}</h3>
-      {data.sanctions.length === 0 ? <p className="muted">{t.none}</p> : null}
-      <ul className="list-plain">
-        {data.sanctions.map((s) => (
-          <li key={s.id} className="cluster cluster--between">
-            <span>
-              {[
-                titleCase(s.kind),
-                s.reason,
-                s.endsAt
-                  ? fill(t.fromUntil, {
-                      start: formatDateTime(s.startsAt),
-                      end: formatDateTime(s.endsAt),
-                    })
-                  : formatDateTime(s.startsAt),
-                s.liftedAt ? fill(t.lifted, { time: formatDateTime(s.liftedAt) }) : null,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-            </span>
-            {s.kind === "suspension" && !s.liftedAt ? (
-              <Button
-                variant="ghost"
-                onClick={() =>
-                  void api
-                    .liftSanction(s.id, t.liftReason)
-                    .then(history.reload, (failure: unknown) => {
-                      setMessage({ ok: false, text: errorMessage(failure) });
-                    })
-                }
-              >
-                {t.lift}
-              </Button>
-            ) : null}
-          </li>
-        ))}
-      </ul>
+      <h3 className="card__title">{t.sanctions}</h3>
+      {data.sanctions.length === 0 ? (
+        <p className="small muted">{t.none}</p>
+      ) : (
+        <ul className={cx("timeline")}>
+          {data.sanctions.map((s) => (
+            <li key={s.id}>
+              <Disc icon="alert" size="small" tone={s.liftedAt ? "neutral" : "caution"} />
+              <span className={cx("timelineText")} style={{ flex: 1 }}>
+                <strong>{titleCase(s.kind)}</strong>
+                <span>{s.reason}</span>
+                <span>
+                  {[
+                    s.endsAt
+                      ? fill(t.fromUntil, {
+                          start: formatDateTime(s.startsAt),
+                          end: formatDateTime(s.endsAt),
+                        })
+                      : formatDateTime(s.startsAt),
+                    s.liftedAt ? fill(t.lifted, { time: formatDateTime(s.liftedAt) }) : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
+              </span>
+              {s.kind === "suspension" && !s.liftedAt ? (
+                <Button
+                  variant="ghost"
+                  onClick={() =>
+                    void api
+                      .liftSanction(s.id, t.liftReason)
+                      .then(history.reload, (failure: unknown) => {
+                        setMessage({ ok: false, text: errorMessage(failure) });
+                      })
+                  }
+                >
+                  {t.lift}
+                </Button>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      )}
       <form className="stack" onSubmit={(event) => void sanction(event)}>
-        <h3>{t.newSanction}</h3>
+        <h3 className="card__title">{t.newSanction}</h3>
         <SelectField
           label={t.kind}
           options={[
@@ -157,16 +169,12 @@ function MemberPanel({ userId }: { userId: string }) {
           }}
         />
         <div>
-          <Button
-            type="submit"
-            variant={kind === "suspension" ? "danger" : "primary"}
-            disabled={reason.trim().length < 3}
-          >
+          <Button type="submit" disabled={reason.trim().length < 3}>
             {kind === "suspension" ? t.suspend : t.recordWarning}
           </Button>
         </div>
       </form>
-    </Card>
+    </section>
   );
 }
 
@@ -208,59 +216,120 @@ export default function ModerationCasePage(props: PageProps<"/app/admin/moderati
     <>
       <PageHeader
         title={data.title}
-        description={`${titleCase(type)} · ${titleCase(data.status)}`}
+        crumbs={[{ href: "/app/admin/moderation", label: t.back }, { label: data.title }]}
+        description={
+          <span className="cluster">
+            <Badge tone="caution">{titleCase(type)}</Badge>
+            <Badge>{titleCase(data.status)}</Badge>
+            <span>{plural(data.reports.length, t.reportCount)}</span>
+          </span>
+        }
       />
       {message ? (
         <Notice tone={message.ok ? "success" : "danger"} live="polite">
           <p>{message.text}</p>
         </Notice>
       ) : null}
-      {data.text ? (
-        <Card title={t.content}>
-          <p style={{ whiteSpace: "pre-line" }}>{data.text}</p>
-        </Card>
-      ) : null}
-      <Card title={fill(t.reports, { count: data.reports.length })}>
-        <ul className="list-plain small">
-          {data.reports.map((r) => (
-            <li key={r.id}>
-              {titleCase(r.reason)} · {formatDateTime(r.createdAt)}
-              {r.details ? ` · ${r.details}` : ""}
-            </li>
-          ))}
-        </ul>
-      </Card>
-      <Card title={t.decision}>
-        <TextArea
-          label={t.reason}
-          hint={t.decisionHint}
-          value={reason}
-          onChange={(event) => {
-            setReason(event.target.value);
-          }}
-        />
-        <div className="cluster">
-          {decisions.map((d) => (
-            <Button
-              key={d}
-              variant={d === "hide" || d === "reject" ? "danger" : "secondary"}
-              onClick={() => void decide(d, type)}
-            >
-              {DECISION_LABELS[d]}
-            </Button>
-          ))}
+
+      <div className={cx("split")}>
+        <div className={cx("splitMain")}>
+          {data.text ? (
+            <section className={cx("card")} aria-labelledby="moderation-content">
+              <CardHead id="moderation-content" icon="file" title={t.content} />
+              <p className={cx("content")}>{data.text}</p>
+            </section>
+          ) : null}
+
+          <section className={cx("tableCard")} aria-labelledby="moderation-reports">
+            <div className={cx("tableHead")}>
+              <h2 id="moderation-reports">{fill(t.reports, { count: data.reports.length })}</h2>
+            </div>
+            {data.reports.length === 0 ? (
+              <div className={cx("tableEmpty")}>
+                <EmptyBox icon="flag">
+                  <p>{t.none}</p>
+                </EmptyBox>
+              </div>
+            ) : (
+              <div className="table-wrap" tabIndex={0} role="region" aria-label={t.reportsTable}>
+                <table className="table">
+                  <caption className="visually-hidden">{t.reportsTable}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">{t.reason}</th>
+                      <th scope="col">{t.reportStatus}</th>
+                      <th scope="col">{t.received}</th>
+                      <th scope="col">{t.details}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.reports.map((r) => (
+                      <tr key={r.id}>
+                        <td>
+                          <Badge tone="caution">{titleCase(r.reason)}</Badge>
+                        </td>
+                        <td>
+                          <Badge tone={r.status === "open" ? "caution" : "neutral"}>
+                            {titleCase(r.status)}
+                          </Badge>
+                        </td>
+                        <td className={cx("nowrap")}>{formatDateTime(r.createdAt)}</td>
+                        <td>{r.details ?? "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+
+          <section className={cx("card")} aria-labelledby="moderation-decision">
+            <CardHead id="moderation-decision" icon="shield" title={t.decision} />
+            <TextArea
+              label={t.reason}
+              hint={t.decisionHint}
+              value={reason}
+              onChange={(event) => {
+                setReason(event.target.value);
+              }}
+            />
+            <div className={cx("formActions")}>
+              {decisions.map((d) => (
+                <Button
+                  key={d}
+                  variant={d === "approve" ? "primary" : "secondary"}
+                  onClick={() => void decide(d, type)}
+                >
+                  {DECISION_LABELS[d]}
+                </Button>
+              ))}
+            </div>
+            <h3 className="card__title">{t.history}</h3>
+            {data.actions.length === 0 ? (
+              <p className="small muted">{t.none}</p>
+            ) : (
+              <ul className={cx("timeline")}>
+                {data.actions.map((a) => (
+                  <li key={a.id}>
+                    <Disc icon="clock" size="small" tone="neutral" />
+                    <span className={cx("timelineText")}>
+                      <strong>{titleCase(a.action)}</strong>
+                      <span>
+                        {formatDateTime(a.createdAt)}
+                        {a.reason ? ` · ${a.reason}` : ""}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         </div>
-        <h3>{t.history}</h3>
-        <ul className="list-plain small">
-          {data.actions.map((a) => (
-            <li key={a.id}>
-              {titleCase(a.action)} · {formatDateTime(a.createdAt)}
-              {a.reason ? ` · ${a.reason}` : ""}
-            </li>
-          ))}
-        </ul>
-      </Card>
-      <MemberPanel userId={data.authorUserId} />
+
+        <div className={cx("side")}>
+          <MemberPanel userId={data.authorUserId} />
+        </div>
+      </div>
     </>
   );
 }

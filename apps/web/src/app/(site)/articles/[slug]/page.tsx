@@ -7,7 +7,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
-import { Notice } from "@/components/feedback";
 import { Icon } from "@/components/icon";
 import { ReportButton } from "@/components/report-button";
 import { formatDate, formatDateTime, titleCase, localizeFixed } from "@fleettrust/types";
@@ -15,7 +14,15 @@ import { ARTICLE_COVERS } from "@/lib/photos";
 import { publicApi } from "@/lib/public-api";
 import { serverLocale } from "@/lib/locale-server";
 
+import uiModule from "../../public.module.css";
+import { SiteIcon } from "../../site-icons";
+import { initial, TOPIC_ICONS } from "../topics";
+import stylesModule from "./article.module.css";
 import { CommentForm } from "./comment-form";
+import { moduleClasses } from "../../module-classes";
+
+const ui = moduleClasses(uiModule);
+const styles = moduleClasses(stylesModule);
 
 export const dynamic = "force-dynamic";
 // Room for an API cold start (25 s client timeout, ADR-0037).
@@ -36,92 +43,126 @@ export async function generateMetadata(props: PageProps<"/articles/[slug]">): Pr
   return { title: article.title, description: article.summary ?? article.excerpt.slice(0, 160) };
 }
 
+/**
+ * One article, after the article mockup: breadcrumbs, a wide cover, the topic chip, a big serif
+ * title and the byline, then the text; on the right, what kind of content this is, reporting
+ * and the comments.
+ */
 export default async function ArticlePage(props: PageProps<"/articles/[slug]">) {
   await serverLocale();
   const { slug } = await props.params;
   const article = await loadArticle(slug);
   const comments = await publicApi().articleComments(slug);
+  const t = copy.web.article;
+  const topic = titleCase(article.category);
 
   return (
-    <article className="container article-page">
-      <Link className="back-link" href="/articles">
-        <span aria-hidden="true">←</span> {copy.web.article.backToHub}
-      </Link>
-      <header className="article-page__header">
-        <p className="page-hero__kicker">{titleCase(article.category)}</p>
-        <h1>{article.title}</h1>
-        {article.summary ? <p className="article-page__summary">{article.summary}</p> : null}
-        <div className="article-page__byline">
-          <span className="article-page__avatar" aria-hidden="true">
-            <Icon name="user" size={22} />
-          </span>
-          <span>
-            <strong>
-              {article.author.organization
-                ? fill(copy.web.article.byOrg, {
-                    name: article.author.displayName,
-                    organization: article.author.organization.name,
-                  })
-                : fill(copy.web.article.by, { name: article.author.displayName })}
-            </strong>
-            <small>
-              {[
-                formatDate(article.publishedAt),
-                article.editedAt
-                  ? fill(copy.web.article.edited, { date: formatDate(article.editedAt) })
-                  : null,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-            </small>
-          </span>
-        </div>
-      </header>
+    <div className={`${ui("wrap")} ${styles("page")}`}>
+      <nav aria-label={copy.web.shell.breadcrumb} className={styles("crumbs")}>
+        <ol className={ui("crumbs")}>
+          <li>
+            <Link href="/articles">{t.backToHub}</Link>
+          </li>
+          <li>
+            <Link href={`/articles?category=${article.category}`}>{topic}</Link>
+          </li>
+        </ol>
+      </nav>
 
-      <div className="article-page__body stack stack--lg">
-        <Image
-          className="article-page__cover"
-          src={ARTICLE_COVERS[article.category]}
-          alt=""
-          sizes="(max-width: 760px) 100vw, 720px"
-          priority
-        />
-        <Notice tone="caution">
-          <p className="small">
-            <strong>{localizeFixed(article.label)}.</strong> {copy.web.article.disclaimer}
+      <article className={styles("article")}>
+        <div className={styles("cover")}>
+          <Image
+            className={ui("photo")}
+            src={ARTICLE_COVERS[article.category]}
+            alt=""
+            fill
+            sizes="(max-width: 1000px) 100vw, 60vw"
+            priority
+          />
+        </div>
+        <header className={styles("header")}>
+          <p className={styles("chip")}>
+            <Icon name={TOPIC_ICONS[article.category]} size={16} />
+            {topic}
           </p>
-        </Notice>
+          <h1 className={styles("title")}>{article.title}</h1>
+          {article.summary ? <p className={styles("summary")}>{article.summary}</p> : null}
+          <p className={styles("byline")}>
+            <span className={styles("metaItem")}>
+              <SiteIcon name="calendar" size={18} />
+              {formatDate(article.publishedAt)}
+            </span>
+            {article.editedAt ? (
+              <span className={styles("metaItem")}>
+                <Icon name="clock" size={18} />
+                {fill(t.edited, { date: formatDate(article.editedAt) })}
+              </span>
+            ) : null}
+            <span className={styles("metaItem")}>
+              <span className={styles("avatar")} aria-hidden="true">
+                {initial(article.author.displayName)}
+              </span>
+              <strong>
+                {article.author.organization
+                  ? fill(t.byOrg, {
+                      name: article.author.displayName,
+                      organization: article.author.organization.name,
+                    })
+                  : fill(t.by, { name: article.author.displayName })}
+              </strong>
+            </span>
+          </p>
+        </header>
 
         {/* Rendered by the API from a validated document: every value escaped, links nofollow. */}
-        <div className="prose" dangerouslySetInnerHTML={{ __html: article.html }} />
-
-        <ReportButton
-          targetType="article"
-          targetId={article.id}
-          what={copy.web.reportWhat.article}
+        <div
+          className={`prose ${styles("prose")}`}
+          dangerouslySetInnerHTML={{ __html: article.html }}
         />
+      </article>
 
-        <section aria-labelledby="comments-heading" className="stack">
-          <h2 id="comments-heading">
-            {fill(copy.web.article.commentsTitle, { count: comments.items.length })}
+      <div className={styles("side")}>
+        <section className={`${ui("card")} ${styles("why")}`} aria-labelledby="label-heading">
+          <h2 id="label-heading">
+            <Icon name="shield" size={22} /> {localizeFixed(article.label)}
           </h2>
-          {comments.items.length === 0 ? (
-            <p className="muted">{copy.web.article.noComments}</p>
-          ) : null}
-          <ul className="list-plain">
+          <p>{t.disclaimer}</p>
+        </section>
+
+        <section
+          className={`${ui("card")} ${styles("report")}`}
+          aria-label={copy.web.reportWhat.article}
+        >
+          <Icon name="flag" size={22} />
+          <ReportButton
+            targetType="article"
+            targetId={article.id}
+            what={copy.web.reportWhat.article}
+          />
+        </section>
+
+        <section aria-labelledby="comments-heading" className={styles("comments")}>
+          <h2 id="comments-heading">{fill(t.commentsTitle, { count: comments.items.length })}</h2>
+          {comments.items.length === 0 ? <p className={styles("muted")}>{t.noComments}</p> : null}
+          <ul className={styles("commentList")}>
             {comments.items.map((comment) => (
-              <li key={comment.id} className="card">
+              <li key={comment.id} className={styles("comment")}>
                 {comment.body === null ? (
-                  <p className="muted" style={{ margin: 0 }}>
-                    {copy.web.article.commentRemoved}
-                  </p>
+                  <p className={styles("muted")}>{t.commentRemoved}</p>
                 ) : (
                   <>
-                    <p className="small muted">
-                      {comment.author?.displayName ?? copy.web.article.formerMember} ·{" "}
-                      <time dateTime={comment.createdAt}>{formatDateTime(comment.createdAt)}</time>
-                    </p>
-                    <p style={{ whiteSpace: "pre-line" }}>{comment.body}</p>
+                    <span className={styles("avatar")} aria-hidden="true">
+                      {initial(comment.author?.displayName ?? t.formerMember)}
+                    </span>
+                    <div>
+                      <p className={styles("commentHead")}>
+                        <strong>{comment.author?.displayName ?? t.formerMember}</strong>
+                        <time dateTime={comment.createdAt}>
+                          {formatDateTime(comment.createdAt)}
+                        </time>
+                      </p>
+                      <p className={styles("commentBody")}>{comment.body}</p>
+                    </div>
                   </>
                 )}
               </li>
@@ -130,10 +171,10 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
           {article.commentsEnabled ? (
             <CommentForm articleId={article.id} />
           ) : (
-            <p className="muted">{copy.web.article.commentsClosed}</p>
+            <p className={styles("muted")}>{t.commentsClosed}</p>
           )}
         </section>
       </div>
-    </article>
+    </div>
   );
 }

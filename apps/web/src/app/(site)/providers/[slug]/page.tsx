@@ -14,14 +14,20 @@ import Link from "next/link";
 import { cache } from "react";
 
 import { ButtonLink } from "@/components/button";
-import { Notice } from "@/components/feedback";
 import { Icon } from "@/components/icon";
 import { CATEGORY_ICONS } from "@/lib/category-icons";
 import { formatDate } from "@fleettrust/types";
 import { publicApi } from "@/lib/public-api";
 import { serverLocale } from "@/lib/locale-server";
 
+import uiModule from "../../public.module.css";
+import { SiteIcon } from "../../site-icons";
 import { ContactDetails } from "./contact-details";
+import stylesModule from "./provider.module.css";
+import { moduleClasses } from "../../module-classes";
+
+const ui = moduleClasses(uiModule);
+const styles = moduleClasses(stylesModule);
 
 export const dynamic = "force-dynamic";
 // Room for an API cold start (25 s client timeout, ADR-0037).
@@ -53,288 +59,285 @@ export async function generateMetadata(props: PageProps<"/providers/[slug]">): P
   };
 }
 
-/** Public provider profile: what they offer, where, when, and what FleetTrust verified. */
+/**
+ * Public provider profile, after the provider mockup: a header with the evidence FleetTrust
+ * checked, a request-a-quote card on the right, then cards for services and indicative prices,
+ * branches and photos. No star ratings: only what was checked and what the provider published.
+ */
 export default async function ProviderPage(props: PageProps<"/providers/[slug]">) {
   await serverLocale();
   const { slug } = await props.params;
   const profile = await loadProfile(slug);
   const t = copy.web.provider;
   const logo = profile.media.find((m) => m.kind === "logo");
+  const gallery = profile.media.filter((m) => m.kind === "gallery");
   const firstCategory = profile.categories[0];
-  // Hours in the side panel only when there is one branch; otherwise see each branch card.
-  const onlyBranch = profile.branches.length === 1 ? profile.branches[0] : undefined;
   const statusBranch = profile.branches.find((b) => b.hours.status.known);
   const verifiedCount = profile.verification.filter((b) => b.status === "verified").length;
   const serviceArea = [...new Set(profile.branches.map((b) => b.locality).filter(Boolean))].join(
     ", ",
   );
-  const allSections: ({ id: string; label: string } | null)[] = [
-    profile.description ? { id: "overview", label: t.tabOverview } : null,
-    { id: "services", label: t.tabServices },
-    { id: "hours", label: t.tabHours },
-    { id: "verification", label: t.verification },
-  ];
-  const sections = allSections.filter(
-    (section): section is { id: string; label: string } => section !== null,
-  );
+  const requestHref = `/app/requests/new?provider=${encodeURIComponent(profile.slug)}`;
 
   return (
-    <div className="container profile-page">
-      <Link className="back-link" href="/search">
-        <span aria-hidden="true">←</span> {t.backToSearch}
-      </Link>
-      <header className="profile-header">
-        {logo ? (
-          // Provider media is served from signed storage URLs, not Next image optimisation.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            className="profile-header__logo"
-            src={logo.url}
-            alt={logo.altText ?? `${profile.tradingName} logo`}
-            width={76}
-            height={76}
-          />
-        ) : (
-          <span className="profile-header__avatar" aria-hidden="true">
-            <Icon name={firstCategory ? CATEGORY_ICONS[firstCategory] : "car"} size={38} />
-          </span>
-        )}
-        <div className="profile-header__body">
-          {verifiedCount > 0 ? (
-            <span className="verified-label">
-              <Icon name="shield" size={14} /> {t.evidenceChecked}
-            </span>
-          ) : null}
-          <h1>{profile.tradingName}</h1>
-          <ul className="profile-chips">
-            {profile.categories.map((category) => (
-              <li key={category}>
-                <Icon name={CATEGORY_ICONS[category]} size={15} />
-                {CATEGORY_LABELS[category]}
-              </li>
-            ))}
-            {serviceArea ? (
-              <li>
-                <Icon name="pin" size={15} />
-                {serviceArea}
-              </li>
-            ) : null}
-            {statusBranch ? (
-              <li
-                className="profile-chips__status"
-                data-open={statusBranch.hours.status.isOpen ? "true" : undefined}
-              >
-                {openingStatusLabel(statusBranch.hours.status)}
-              </li>
-            ) : null}
-          </ul>
-        </div>
-        <div className="profile-header__actions">
-          <ButtonLink large href={`/app/requests/new?provider=${encodeURIComponent(profile.slug)}`}>
-            {t.requestQuote} <Icon name="arrow" size={18} />
-          </ButtonLink>
-          <ButtonLink variant="secondary" href="#contact-heading">
-            {t.contactButton}
-          </ButtonLink>
-        </div>
-      </header>
-
-      <nav className="profile-tabs" aria-label={t.onThisPage}>
-        <ul>
-          {sections.map((section) => (
-            <li key={section.id}>
-              <a href={`#${section.id}`}>{section.label}</a>
-            </li>
-          ))}
-        </ul>
+    <div className={`${ui("wrap")} ${styles("page")}`}>
+      <nav aria-label={copy.web.shell.breadcrumb}>
+        <ol className={ui("crumbs")}>
+          <li>
+            <Link href="/search">{t.backToSearch}</Link>
+          </li>
+          <li aria-current="page">{profile.tradingName}</li>
+        </ol>
       </nav>
 
-      <div className="profile-grid">
-        <div className="stack stack--lg">
-          {profile.description ? (
-            <section id="overview" aria-labelledby="about-heading" className="profile-section">
-              <h2 id="about-heading">{t.about}</h2>
-              <p style={{ whiteSpace: "pre-line" }}>{profile.description}</p>
-              {profile.vehicleTypes.length > 0 ? (
-                <p className="small">
-                  {fill(t.vehicles, {
-                    types: profile.vehicleTypes.map((v) => VEHICLE_TYPE_LABELS[v]).join(", "),
-                  })}
-                </p>
-              ) : null}
-            </section>
-          ) : null}
-
-          <section
-            id="services"
-            aria-labelledby="services-heading"
-            className="profile-section stack"
-          >
-            <h2 id="services-heading">{t.services}</h2>
-            <Notice>
-              <p className="small">{localizeFixed(profile.catalog.disclaimer)}</p>
-            </Notice>
-            {profile.catalog.offerings.length === 0 ? (
-              <p className="muted">{t.noServices}</p>
+      <div className={styles("top")}>
+        <header className={styles("header")}>
+          <div className={styles("emblem")}>
+            {logo ? (
+              // Provider media is served from signed storage URLs, not Next image optimisation.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                className={styles("logo")}
+                src={logo.url}
+                alt={logo.altText ?? `${profile.tradingName} logo`}
+                width={140}
+                height={140}
+              />
             ) : (
-              <div className="table-wrap" tabIndex={0} role="region" aria-label={t.services}>
-                <table className="table price-table">
-                  <caption className="visually-hidden">{t.services}</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">{t.service}</th>
-                      <th scope="col" className="price-table__price">
-                        {t.indicativePrice}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {profile.catalog.offerings.map((offering) => (
-                      <tr key={offering.id}>
-                        <td>
-                          <strong>{offering.name}</strong>
-                          {offering.description ? (
-                            <span className="small muted" style={{ display: "block" }}>
-                              {offering.description}
-                            </span>
-                          ) : null}
-                        </td>
-                        <td className="price-table__price">{offering.price.label}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <span className={styles("crest")} aria-hidden="true">
+                <Icon name={firstCategory ? CATEGORY_ICONS[firstCategory] : "shield"} size={56} />
+              </span>
             )}
-          </section>
-
-          <section id="hours" aria-labelledby="branches-heading" className="profile-section stack">
-            <h2 id="branches-heading">{t.branches}</h2>
-            <div className="grid">
-              {profile.branches.map((branch) => {
-                const today = weekday(branch.hours.status.localTime);
-                return (
-                  <article key={branch.id} className="card stack branch-card" style={{ gap: 10 }}>
-                    <h3 className="card__title">{branch.name}</h3>
-                    <p className="profile-fact">
-                      <Icon name="pin" size={18} />
-                      <span>
-                        {[branch.addressLine1, branch.locality, branch.region, branch.countryCode]
-                          .filter(Boolean)
-                          .join(", ")}
-                        {branch.location.approximate ? <small>{t.addressAfterSignIn}</small> : null}
-                      </span>
-                    </p>
-                    <p className="profile-fact">
-                      <Icon name="clock" size={18} />
-                      <span>
-                        <strong
-                          className="open-status"
-                          data-open={branch.hours.status.isOpen ? "true" : undefined}
-                        >
-                          {openingStatusLabel(branch.hours.status)}
-                        </strong>
-                        {branch.serviceRadiusKm ? (
-                          <small>{fill(t.travelsUpTo, { km: branch.serviceRadiusKm })}</small>
-                        ) : null}
-                      </span>
-                    </p>
-                    {branch.hours.weekly ? (
-                      <>
-                        <table className="hours-table">
-                          <caption className="visually-hidden">{t.weeklyHours}</caption>
-                          <tbody>
-                            {DAYS.map((day) => {
-                              const intervals = branch.hours.weekly?.[day] ?? [];
-                              const isToday = day === today;
-                              return (
-                                <tr key={day} data-today={isToday ? "true" : undefined}>
-                                  <th scope="row">
-                                    {DAY_NAMES[day]}
-                                    {isToday ? (
-                                      <span className="hours-table__today">{t.today}</span>
-                                    ) : null}
-                                  </th>
-                                  <td>
-                                    {intervals.length === 0
-                                      ? t.closed
-                                      : intervals.map((i) => `${i.opens}–${i.closes}`).join(", ")}
-                                  </td>
-                                </tr>
-                              );
-                            })}
-                          </tbody>
-                        </table>
-                        <p className="small muted" style={{ margin: 0 }}>
-                          {fill(t.localTimes, { timeZone: branch.timeZone })}
-                        </p>
-                      </>
-                    ) : null}
-                  </article>
-                );
-              })}
+          </div>
+          <div className={styles("headerBody")}>
+            <div className={styles("titleRow")}>
+              <h1 className={styles("name")}>{profile.tradingName}</h1>
+              {verifiedCount > 0 ? (
+                <span className={`${ui("pill")} ${ui("pillVerified")} ${styles("titlePill")}`}>
+                  <Icon name="check" size={16} /> {t.evidenceChecked}
+                </span>
+              ) : null}
             </div>
-          </section>
-
-          <section
-            id="verification"
-            aria-labelledby="verification-heading"
-            className="profile-section stack"
-          >
-            <h2 id="verification-heading">{t.verifiedTitle}</h2>
-            <ul className="evidence-list">
-              {profile.verification.map((badge) => (
-                <li
-                  key={badge.badgeType}
-                  data-verified={badge.status === "verified" ? "true" : undefined}
-                >
-                  <span className="evidence-list__mark" aria-hidden="true">
-                    <Icon name={badge.status === "verified" ? "check" : "clock"} size={16} />
-                  </span>
+            <ul className={styles("facts")}>
+              <li>
+                <Icon name="tools" size={20} />
+                {profile.categories.map((category) => CATEGORY_LABELS[category]).join(", ")}
+              </li>
+              {serviceArea ? (
+                <li>
+                  <Icon name="pin" size={20} />
                   <span>
-                    <strong>{verificationLabel(badge.badgeType, badge.status)}</strong>{" "}
-                    {badge.status === "verified" && badge.expiresAt ? (
-                      <small>{fill(t.badgeUntil, { date: formatDate(badge.expiresAt) })}</small>
-                    ) : null}
+                    <span className="visually-hidden">{t.serviceArea}: </span>
+                    {serviceArea}
                   </span>
                 </li>
-              ))}
+              ) : null}
+              {statusBranch ? (
+                <li>
+                  <Icon name="clock" size={20} />
+                  <span>
+                    {t.openingHours}:{" "}
+                    <strong
+                      className={styles("status")}
+                      data-open={statusBranch.hours.status.isOpen ? "true" : undefined}
+                    >
+                      {openingStatusLabel(statusBranch.hours.status)}
+                    </strong>
+                  </span>
+                </li>
+              ) : null}
             </ul>
-            <p className="small muted" style={{ margin: 0 }}>
-              {t.verificationNote}
-            </p>
-          </section>
-        </div>
+            {profile.description ? (
+              <p className={styles("description")}>{profile.description}</p>
+            ) : null}
+            {profile.vehicleTypes.length > 0 ? (
+              <p className={styles("vehicles")}>
+                <Icon name="car" size={18} />
+                {fill(t.vehicles, {
+                  types: profile.vehicleTypes.map((v) => VEHICLE_TYPE_LABELS[v]).join(", "),
+                })}
+              </p>
+            ) : null}
 
-        <aside className="profile-aside stack" aria-labelledby="details-heading">
-          <h2 id="details-heading" className="card__title">
-            {t.details}
-          </h2>
-          {serviceArea ? (
-            <p className="profile-fact">
-              <Icon name="pin" size={18} />
-              <span>
-                <strong>{t.serviceArea}</strong>
-                {serviceArea}
-              </span>
-            </p>
-          ) : null}
-          {onlyBranch ? (
-            <p className="profile-fact">
-              <Icon name="clock" size={18} />
-              <span>
-                <strong>{t.openingHours}</strong>
-                {openingStatusLabel(onlyBranch.hours.status)}
-              </span>
-            </p>
-          ) : null}
+            <section className={styles("evidence")} aria-labelledby="verification-heading">
+              <h2 id="verification-heading" className="visually-hidden">
+                {t.verifiedTitle}
+              </h2>
+              <ul className={styles("evidenceList")}>
+                {profile.verification.map((badge) => (
+                  <li
+                    key={badge.badgeType}
+                    data-verified={badge.status === "verified" ? "true" : undefined}
+                  >
+                    <span className={styles("evidenceMark")} aria-hidden="true">
+                      <Icon name={badge.status === "verified" ? "shield" : "clock"} size={30} />
+                    </span>
+                    <span>
+                      <strong>{verificationLabel(badge.badgeType, badge.status)}</strong>{" "}
+                      {badge.status === "verified" && badge.expiresAt ? (
+                        <small>{fill(t.badgeUntil, { date: formatDate(badge.expiresAt) })}</small>
+                      ) : null}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </header>
+
+        <aside className={`${ui("card")} ${styles("quote")}`} aria-labelledby="quote-heading">
+          <div className={styles("quoteHead")}>
+            <span className={styles("quoteIcon")} aria-hidden="true">
+              <SiteIcon name="calendar" size={30} />
+            </span>
+            <div>
+              <h2 id="quote-heading">{t.requestQuote}</h2>
+              <p>{t.quoteIntro}</p>
+            </div>
+          </div>
+          <ButtonLink large block href={requestHref}>
+            <Icon name="arrow" size={18} /> {t.requestQuote}
+          </ButtonLink>
           <ContactDetails slug={profile.slug} />
         </aside>
       </div>
 
-      <p className="small muted profile-page__published">
-        {fill(t.published, { date: formatDate(profile.publishedAt) })}
-      </p>
+      <div className={styles("cards")}>
+        <section
+          id="services"
+          aria-labelledby="services-heading"
+          className={`${ui("card")} ${styles("panel")} ${styles("services")}`}
+        >
+          <h2 id="services-heading" className={styles("panelTitle")}>
+            <Icon name="tools" size={24} /> {t.services}
+          </h2>
+          <p className={styles("panelNote")}>{localizeFixed(profile.catalog.disclaimer)}</p>
+          {profile.catalog.offerings.length === 0 ? (
+            <p className={styles("empty")}>{t.noServices}</p>
+          ) : (
+            <div className="table-wrap" tabIndex={0} role="region" aria-label={t.services}>
+              <table className={styles("priceTable")}>
+                <caption className="visually-hidden">{t.services}</caption>
+                <thead className="visually-hidden">
+                  <tr>
+                    <th scope="col">{t.service}</th>
+                    <th scope="col">{t.indicativePrice}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {profile.catalog.offerings.map((offering) => (
+                    <tr key={offering.id}>
+                      <td>
+                        <strong>{offering.name}</strong>
+                        {offering.description ? <span>{offering.description}</span> : null}
+                      </td>
+                      <td className={styles("price")}>{offering.price.label}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        <section
+          id="hours"
+          aria-labelledby="branches-heading"
+          className={`${ui("card")} ${styles("panel")} ${styles("branches")}`}
+        >
+          <h2 id="branches-heading" className={styles("panelTitle")}>
+            <Icon name="pin" size={24} /> {t.branches}
+          </h2>
+          <ul className={styles("branchList")}>
+            {profile.branches.map((branch) => {
+              const today = weekday(branch.hours.status.localTime);
+              return (
+                <li key={branch.id} className={styles("branch")}>
+                  <div className={styles("branchRow")}>
+                    <Icon name="pin" size={22} />
+                    <div className={styles("branchText")}>
+                      <h3>{branch.name}</h3>
+                      <p>
+                        {[branch.addressLine1, branch.locality, branch.region, branch.countryCode]
+                          .filter(Boolean)
+                          .join(", ")}
+                      </p>
+                      {branch.location.approximate ? <small>{t.addressAfterSignIn}</small> : null}
+                      {branch.serviceRadiusKm ? (
+                        <small>{fill(t.travelsUpTo, { km: branch.serviceRadiusKm })}</small>
+                      ) : null}
+                    </div>
+                    <strong
+                      className={styles("status")}
+                      data-open={branch.hours.status.isOpen ? "true" : undefined}
+                    >
+                      {openingStatusLabel(branch.hours.status)}
+                    </strong>
+                  </div>
+                  {branch.hours.weekly ? (
+                    <details className={styles("week")}>
+                      <summary>{t.weeklyHours}</summary>
+                      <table className={styles("hours")}>
+                        <caption className="visually-hidden">{t.weeklyHours}</caption>
+                        <tbody>
+                          {DAYS.map((day) => {
+                            const intervals = branch.hours.weekly?.[day] ?? [];
+                            const isToday = day === today;
+                            return (
+                              <tr key={day} data-today={isToday ? "true" : undefined}>
+                                <th scope="row">
+                                  {DAY_NAMES[day]}
+                                  {isToday ? (
+                                    <span className={styles("today")}>{t.today}</span>
+                                  ) : null}
+                                </th>
+                                <td>
+                                  {intervals.length === 0
+                                    ? t.closed
+                                    : intervals.map((i) => `${i.opens}–${i.closes}`).join(", ")}
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                      <p>{fill(t.localTimes, { timeZone: branch.timeZone })}</p>
+                    </details>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {gallery.length > 0 ? (
+          <section
+            aria-labelledby="photos-heading"
+            className={`${ui("card")} ${styles("panel")} ${styles("photos")}`}
+          >
+            <h2 id="photos-heading" className={styles("panelTitle")}>
+              <SiteIcon name="camera" size={24} /> {t.photos}
+            </h2>
+            <ul className={styles("gallery")}>
+              {gallery.map((photo) => (
+                <li key={photo.url}>
+                  {/* Provider media is served from signed storage URLs. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photo.url} alt={photo.altText ?? ""} loading="lazy" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+      </div>
+
+      <footer className={styles("trust")}>
+        <p>
+          <Icon name="shield" size={22} />
+          {t.verificationNote}
+        </p>
+        <p>{fill(t.published, { date: formatDate(profile.publishedAt) })}</p>
+      </footer>
     </div>
   );
 }

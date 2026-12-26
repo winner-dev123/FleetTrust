@@ -14,6 +14,9 @@ import { Icon, type IconName } from "./icon";
 import { NavMenu } from "./nav-menu";
 import { DisplaySettings } from "./display-settings";
 import { LanguageMenu } from "./language-picker";
+import styles from "./site-chrome.module.css";
+
+const cls = (name: string): string => styles[name] ?? "";
 
 export function SkipLink() {
   return (
@@ -50,12 +53,15 @@ function AccountLink() {
   );
 }
 
-/** Header for public pages. Emergency help stays visible on every screen size. */
+/**
+ * Header for public pages, after the home mockup: the logo, the main links and the sign-in
+ * button, across the wide page column. Emergency help stays visible on every screen size.
+ */
 export function SiteHeader() {
   return (
     <>
-      <header className="site-header">
-        <div className="site-header__inner">
+      <header className={`site-header ${cls("header")}`}>
+        <div className={`site-header__inner ${cls("inner")}`}>
           <Brand />
           <div className="site-header__nav">
             <NavMenu
@@ -84,7 +90,7 @@ export function SiteFooter() {
     ["bell", copy.web.site.footerPointAlerts],
   ];
   return (
-    <footer className="site-footer">
+    <footer className={`site-footer ${cls("footer")}`}>
       {/* The emergency card leads to /emergency, so it is left out on that page. */}
       {onEmergencyPage ? null : (
         <div className="site-footer__help">

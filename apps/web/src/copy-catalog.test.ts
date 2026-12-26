@@ -135,7 +135,8 @@ describe("product text comes from @fleettrust/copy", () => {
     expect(files.length).toBeGreaterThan(80);
   });
 
-  it("has no inline user-visible text", () => {
+  // Parses every source file with the TypeScript compiler: allow more than the 5 s default on CI.
+  it("has no inline user-visible text", { timeout: 30_000 }, () => {
     const findings = files.flatMap(inlineText).map((f) => `${f.file}:${String(f.line)} ${f.text}`);
     expect(findings).toEqual([]);
   });

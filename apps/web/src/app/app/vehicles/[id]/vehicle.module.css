@@ -1,0 +1,353 @@
+/* One vehicle, after the "Vehicle Details" mockup: a hero card (year and make, the serif name,
+   pills, a car tile, key facts in a column), the odometer and maintenance-schedule cards beside
+   it, and the service history table across the page. */
+
+/* The page stacks its parts with a wide gap; the crumbs sit closer to the card below. */
+.crumbs {
+  margin: 0 0 calc(var(--space-sm) - var(--space-xl));
+}
+
+.top {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+@media (min-width: 1200px) {
+  .top {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+/* --- Hero --------------------------------------------------------------------------------- */
+
+.hero {
+  display: grid;
+  gap: var(--space-lg);
+  padding: 28px 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--color-primary) 5%, var(--color-surface)) 0%,
+    var(--color-surface) 70%
+  );
+  box-shadow: var(--shadow-e1);
+}
+
+@media (min-width: 720px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.5fr) minmax(180px, 1fr);
+    align-items: start;
+  }
+}
+
+.heroMain {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(34px, 3.6vw, 52px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+}
+
+.pills :global(.badge) {
+  padding: 6px 14px;
+  font-size: 13.5px;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 190px;
+  margin-top: var(--space-sm);
+  border-radius: 14px;
+  background:
+    radial-gradient(
+      ellipse 55% 14% at 50% 84%,
+      color-mix(in srgb, var(--color-text) 10%, transparent),
+      transparent
+    ),
+    var(--color-surface-sunken);
+  color: color-mix(in srgb, var(--color-text) 70%, var(--color-surface-sunken));
+}
+
+.facts {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.facts > div {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.facts > div:first-child {
+  padding-top: 0;
+}
+
+.facts > div:last-child {
+  border-bottom: 0;
+}
+
+.facts dt {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 16.5px;
+  overflow-wrap: anywhere;
+}
+
+/* --- Side cards --------------------------------------------------------------------------- */
+
+.side {
+  display: grid;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.card {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 22px 26px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cardTitle svg {
+  flex: none;
+  color: var(--color-primary);
+}
+
+.reading {
+  margin: 0;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 4vw, 60px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.updated {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+}
+
+.updated svg {
+  flex: none;
+  color: var(--color-verified);
+}
+
+.readingForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-sm) var(--space-md);
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+.readingForm > :first-child {
+  flex: 1 1 180px;
+}
+
+/* Maintenance steps: discs joined by a line, side by side; a list on narrow cards. */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-md) var(--space-sm);
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  margin: 0;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+}
+
+.timeline li + li::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  right: calc(50% + 28px);
+  width: calc(100% - 48px);
+  border-top: 1.5px solid var(--color-border-strong);
+}
+
+.timeline strong {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.stepStatus {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.disc {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+.step_ok .disc {
+  border-color: color-mix(in srgb, var(--color-verified) 55%, var(--color-surface));
+  background: color-mix(in srgb, var(--color-verified) 12%, var(--color-surface));
+  color: var(--color-verified);
+}
+
+.step_due_soon .disc,
+.step_overdue .disc {
+  border-color: var(--color-caution);
+  background: color-mix(in srgb, var(--color-caution) 12%, var(--color-surface));
+  color: var(--color-caution);
+}
+
+.step_due_soon .stepStatus,
+.step_overdue .stepStatus {
+  color: var(--color-caution);
+}
+
+@media (max-width: 560px) {
+  .timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timeline li {
+    grid-template-columns: 48px minmax(0, 1fr);
+    justify-items: start;
+    column-gap: 14px;
+    text-align: left;
+  }
+
+  .timeline li > :not(.disc) {
+    grid-column: 2;
+  }
+
+  .timeline .disc {
+    grid-row: 1 / span 4;
+  }
+
+  .timeline strong {
+    margin-top: 0;
+  }
+
+  .timeline li + li::before {
+    display: none;
+  }
+}
+
+.dueStrip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--color-caution) 30%, var(--color-border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-caution) 7%, var(--color-surface));
+  font-size: 14.5px;
+}
+
+.dueStrip svg {
+  flex: none;
+  color: var(--color-caution);
+}
+
+/* --- History ------------------------------------------------------------------------------- */
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.recordTitle {
+  display: block;
+  font-weight: 600;
+}
+
+.recordDetail {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+}
+
+.historyNote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.historyNote svg {
+  flex: none;
+}

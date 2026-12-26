@@ -1,0 +1,63 @@
+/* Title band of document pages, after the legal mockup. */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgb(var(--deco-warm) / 18%), transparent 70%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-primary) 5%, var(--color-background)),
+      var(--color-background)
+    );
+}
+
+.inner {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(36px, 6vw, 72px) clamp(16px, 4vw, 56px) clamp(24px, 4vw, 40px);
+}
+
+.kicker {
+  margin: 0 0 10px;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.8rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.title::after {
+  content: "";
+  display: block;
+  width: 88px;
+  height: 2px;
+  margin-top: 22px;
+  border-radius: 2px;
+  background: var(--color-caution);
+}
+
+.emergency .title::after {
+  background: var(--color-danger);
+}
+
+.intro {
+  max-width: 48rem;
+  margin-top: 18px;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+.intro > p {
+  margin: 0;
+}

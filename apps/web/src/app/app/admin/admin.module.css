@@ -1,0 +1,1421 @@
+/* Admin console, after the staff mockups (#3, #10, #15, #20, #27-#29, #32, #36, #41): white
+   cards on the cream canvas, soft icon discs, tinted pills, tables inside cards, info strips. */
+
+/* --- Page header with a side block (date, customer, count) ------------------------------- */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-lg);
+}
+
+.headerSide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-right: 64px;
+}
+
+@media (max-width: 1023px) {
+  .headerSide {
+    padding-right: 0;
+  }
+}
+
+.headerTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.date svg {
+  color: var(--color-text-muted);
+}
+
+/* --- Layout grids ------------------------------------------------------------------------- */
+
+.columns {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.split {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.splitMain {
+  display: grid;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.side {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+@media (min-width: 1100px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 2.4fr) minmax(280px, 1fr);
+  }
+
+  .splitNarrow {
+    grid-template-columns: minmax(320px, 1fr) minmax(0, 1.65fr);
+  }
+}
+
+/* --- Cards -------------------------------------------------------------------------------- */
+
+.card {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+  padding: 22px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.card > * {
+  margin: 0;
+}
+
+.cardFlush {
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.cardHeadText {
+  display: grid;
+  flex: 1 1 220px;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cardHeadText h2,
+.cardHeadText h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.cardHeadText p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+}
+
+.cardHeadEnd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Soft icon discs. */
+.disc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 11%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.discLarge {
+  width: 64px;
+  height: 64px;
+}
+
+.discSmall {
+  width: 40px;
+  height: 40px;
+}
+
+.discGood {
+  background: color-mix(in srgb, var(--color-verified) 13%, var(--color-surface));
+  color: var(--color-verified);
+}
+
+.discCaution {
+  background: color-mix(in srgb, var(--color-caution) 14%, var(--color-surface));
+  color: var(--color-caution);
+}
+
+.discNeutral {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+}
+
+.discFilled {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* A count beside a title ("Open cases 7"). */
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* --- Info strip at the foot of a page or card --------------------------------------------- */
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin: 0;
+  padding: 18px 22px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--color-border));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-primary) 4%, var(--color-surface));
+}
+
+.stripText {
+  display: grid;
+  flex: 1 1 320px;
+  gap: 4px;
+  min-width: 0;
+}
+
+.stripText h2,
+.stripText strong {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+.stripText p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.note svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* --- Forms inside cards ------------------------------------------------------------------- */
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  align-items: end;
+  gap: var(--space-md);
+}
+
+.fieldRow :global(.field) {
+  margin: 0;
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.searchRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.searchRow > :first-child {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+/* The filter card: fields on top, a quiet results line underneath. */
+.filterCard {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.filterBody {
+  display: grid;
+  gap: var(--space-md);
+  padding: 22px 24px;
+}
+
+.filterFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 14px 24px;
+  border-top: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-primary) 3%, var(--color-surface));
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+}
+
+/* --- Tables inside cards ------------------------------------------------------------------ */
+
+.tableCard {
+  display: grid;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+  overflow: hidden;
+}
+
+.tableHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 20px 24px;
+}
+
+.tableHead h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.tableTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-sm) var(--space-md);
+  flex: 1 1 360px;
+  justify-content: flex-end;
+}
+
+.tableTools > * {
+  flex: 0 1 260px;
+  min-width: 0;
+  margin: 0;
+}
+
+.tableCard :global(.table-wrap) {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.tableCard :global(.table th) {
+  background: color-mix(in srgb, var(--color-primary) 3%, var(--color-surface));
+}
+
+.tableFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 14px 24px;
+  border-top: 1px solid var(--color-border);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.tableEmpty {
+  padding: 0 24px 24px;
+}
+
+.cellMain {
+  display: grid;
+  gap: 2px;
+  min-width: 180px;
+}
+
+.cellMain strong,
+.cellMain a {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cellMain a:hover {
+  color: var(--color-primary);
+}
+
+.cellSub {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.actionsCell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* A person: initials avatar, name and email. */
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 13%, var(--color-surface));
+  font-size: 14px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--color-primary) 78%, var(--color-text));
+}
+
+/* A coloured dot before a role name; the name carries the meaning. */
+.roleName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.roleName::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot, var(--color-primary));
+}
+
+.roleSub {
+  display: block;
+  max-width: 44ch;
+  margin-top: 2px;
+  padding-left: 17px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* --- Tabs (filter buttons above a table) -------------------------------------------------- */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--color-text);
+}
+
+.tab[aria-pressed="true"] {
+  border-bottom-color: var(--color-primary);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.tabCount {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--color-surface-sunken);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* --- Overview (#27) ----------------------------------------------------------------------- */
+
+.topCards {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 1100px) {
+  .topCards {
+    grid-template-columns: minmax(300px, 1.25fr) minmax(0, 3fr);
+  }
+}
+
+.roleCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.roleCard h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.roleList {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roleList strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.roleList span {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.miniStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.miniStat {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+.miniStat dt {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.miniStat dd {
+  margin: 0;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+/* Reports per day: thin single-hue columns on a baseline, the table one click away. */
+.chart {
+  display: grid;
+  gap: 10px;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.chartHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.chartHead span {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.bars {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  align-items: end;
+  gap: 2px;
+  height: 96px;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--color-border-strong);
+  list-style: none;
+}
+
+.bar {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.bar span {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: color-mix(in srgb, var(--color-primary) 72%, var(--color-surface));
+}
+
+.bar:hover span {
+  background: var(--color-primary);
+}
+
+.chartAxis {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+}
+
+.details summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.queueList {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.queueItem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "disc text chevron"
+    "num num num";
+  align-items: center;
+  gap: 4px 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+a.queueItem:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+}
+
+.queueItem > .disc {
+  grid-area: disc;
+}
+
+.queueText {
+  grid-area: text;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.queueText strong {
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.queueText span {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.queueChevron {
+  grid-area: chevron;
+  color: var(--color-text-muted);
+}
+
+.queueNumbers {
+  grid-area: num;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.queueTotal {
+  display: grid;
+  line-height: 1.2;
+}
+
+.queueTotal b {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.queueTotal span {
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Recent activity: four across on wide screens, divided by thin rules. */
+.activity {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  list-style: none;
+  overflow: hidden;
+}
+
+.activity li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 16px 18px;
+  border-left: 1px solid var(--color-border);
+  margin-left: -1px;
+  border-top: 1px solid var(--color-border);
+  margin-top: -1px;
+}
+
+.activityText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+}
+
+.activityText strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.sectionLinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sectionLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.sectionLink:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+}
+
+.sectionLink > span:nth-child(2) {
+  flex: 1;
+}
+
+.sectionLink > svg {
+  color: var(--color-text-muted);
+}
+
+/* --- Audit (#32): one card per event --------------------------------------------------------- */
+
+.events {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 16px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.eventText {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.eventText strong {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.eventText code {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.eventWhen {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  font-size: 14px;
+  text-align: right;
+  color: var(--color-text);
+}
+
+.eventWhen span {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 640px) {
+  .event {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .eventWhen {
+    grid-column: 2;
+    justify-items: start;
+    text-align: left;
+  }
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+}
+
+/* --- Feature settings (#29) and settings cards (#15) --------------------------------------- */
+
+.settingList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.setting {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 18px;
+  padding: 22px 0;
+}
+
+.setting + .setting {
+  border-top: 1px solid var(--color-border);
+}
+
+.setting:first-child {
+  padding-top: 4px;
+}
+
+.setting:last-child {
+  padding-bottom: 4px;
+}
+
+.settingBody {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.settingTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+.settingText {
+  display: grid;
+  flex: 1 1 280px;
+  gap: 4px;
+  min-width: 0;
+}
+
+.settingText h2,
+.settingText h3 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.settingText p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+}
+
+.settingMeta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.settingControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm) var(--space-md);
+}
+
+/* On/off switch: a real checkbox with role="switch", drawn as a pill. */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.switch input {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 30px;
+  margin: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface-sunken);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+  transition: transform 0.2s ease;
+}
+
+.switch input:checked {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.switch input:checked::after {
+  transform: translateX(22px);
+}
+
+.switch input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 45%, transparent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch input,
+  .switch input::after {
+    transition: none;
+  }
+}
+
+.settingsCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px 20px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.settingsBody {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.settingsBody > * {
+  margin: 0;
+}
+
+.settingsBody h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 11%, var(--color-surface));
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.steps code {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .settingsCard,
+  .setting {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Taxonomy (#20) --------------------------------------------------------------------------- */
+
+.categories {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category {
+  display: grid;
+  gap: var(--space-md);
+  padding: 18px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+.categoryTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.order {
+  flex: none;
+  width: 2.2ch;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.categoryText {
+  display: grid;
+  flex: 1 1 260px;
+  gap: 4px;
+  min-width: 0;
+}
+
+.categoryText h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.categoryText p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.categoryEditor {
+  display: grid;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+/* --- Verification case (#10) ------------------------------------------------------------------ */
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(120px, auto) minmax(0, 1fr);
+  gap: 14px 20px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.facts dt {
+  color: var(--color-text-muted);
+}
+
+.facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 420px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .facts dd {
+    margin-bottom: 10px;
+  }
+}
+
+.docs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+.docThumb {
+  display: grid;
+  place-items: center;
+  height: 96px;
+  background: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface-sunken));
+  color: color-mix(in srgb, var(--color-primary) 70%, var(--color-text-muted));
+}
+
+.docBody {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+}
+
+.docBody strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.decisionBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-md) var(--space-lg);
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.decisionText {
+  display: grid;
+  flex: 1 1 240px;
+  gap: 4px;
+}
+
+.decisionText h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.decisionText p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.decisionForm {
+  display: grid;
+  flex: 2 1 420px;
+  gap: var(--space-md);
+}
+
+/* --- Support (#41): quick actions in the side column ---------------------------------------- */
+
+.sideTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.sideIntro {
+  margin: -6px 0 0;
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+}
+
+.actionCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.actionCardText {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.actionCardText > * {
+  margin: 0;
+}
+
+.actionCardText h2,
+.actionCardText h3 {
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.actionCardText p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.actionCardText > :global(.btn),
+.actionCardText > form,
+.actionCardText > div {
+  margin-top: 8px;
+}
+
+.timeline {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.timeline li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.timelineText {
+  display: grid;
+  gap: 1px;
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+}
+
+.timelineText strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Appeals: one bordered row each, the decision buttons underneath. */
+.appeals {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.appeal {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+.appeal > p {
+  margin: 0;
+}
+
+.appealMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+}
+
+.content {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

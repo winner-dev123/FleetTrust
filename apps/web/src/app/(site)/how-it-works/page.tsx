@@ -4,11 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ButtonLink } from "@/components/button";
-import { Icon } from "@/components/icon";
+import { Icon, type IconName } from "@/components/icon";
 import { serverLocale } from "@/lib/locale-server";
 
 import mechanicImage from "../../../../public/images/fleettrust-mechanic.webp";
-import roadsideImage from "../../../../public/images/fleettrust-roadside.webp";
+import uiModule from "../public.module.css";
+import stylesModule from "./how-it-works.module.css";
+import { moduleClasses } from "../module-classes";
+
+const ui = moduleClasses(uiModule);
+const styles = moduleClasses(stylesModule);
 
 const t = copy.web.howItWorks;
 
@@ -17,100 +22,131 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.title, description: t.description };
 }
 
-/** How FleetTrust works (Figma Make "How it works" page). Static: no API calls. */
+/**
+ * How FleetTrust works, after the website mockup: eyebrow, a two-line serif headline with an
+ * accent line and a soft photo, numbered step cards joined by dotted arrows, what verification
+ * covers and a trust strip. Static: no API calls.
+ */
 export default async function HowItWorksPage() {
   await serverLocale();
-  const steps = [
-    [t.step1Title, t.step1Body],
-    [t.step2Title, t.step2Body],
-    [t.step3Title, t.step3Body],
-  ] as const;
+  const steps: readonly [IconName, IconName, string, string][] = [
+    ["search", "pin", t.step1Title, t.step1Body],
+    ["file", "message", t.step2Title, t.step2Body],
+    ["users", "check", t.step3Title, t.step3Body],
+  ];
+  const ticks: readonly [IconName, string][] = [
+    ["shield", t.evidenceKicker],
+    ["clock", t.directKicker],
+    ["bell", copy.web.site.footerPointAlerts],
+  ];
 
   return (
-    <>
-      <section className="feature-hero feature-hero--route-light" aria-labelledby="how-title">
-        <div className="feature-hero__grid">
-          <div>
-            <p className="page-hero__kicker">{t.kicker}</p>
-            <h1 id="how-title">{t.heroTitle}</h1>
-            <p className="feature-hero__intro">{t.heroIntro}</p>
-            <ButtonLink large href="/search">
-              {t.findService} <Icon name="arrow" size={18} />
-            </ButtonLink>
-          </div>
+    <div className={styles("page")}>
+      <section className={`${ui("wrap")} ${styles("hero")}`} aria-labelledby="how-title">
+        <div className={styles("heroCopy")}>
+          <p className={ui("eyebrow")}>{t.kicker}</p>
+          <h1 id="how-title" className={`${ui("display")} ${styles("title")}`}>
+            <span>{t.heroTitle}</span>
+            <span className={ui("accent")}>{t.heroAccent}</span>
+          </h1>
+          <p className={ui("lede")}>{t.heroIntro}</p>
+          <ButtonLink large href="/search">
+            {t.findService} <Icon name="arrow" size={18} />
+          </ButtonLink>
+          <ul className={ui("ticks")}>
+            {ticks.map(([icon, text]) => (
+              <li key={text}>
+                <Icon name={icon} size={18} />
+                {text}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className={styles("art")}>
+          <span className={styles("sun")} aria-hidden="true" />
           <Image
-            className="feature-hero__image"
+            className={`${ui("photo")} ${styles("artPhoto")}`}
             src={mechanicImage}
             alt={copy.web.home.mechanicImageAlt}
-            sizes="(max-width: 760px) 100vw, 45vw"
+            sizes="(max-width: 900px) 100vw, 46vw"
             priority
           />
         </div>
       </section>
 
-      <section className="feature-section" aria-labelledby="steps-title">
-        <div className="feature-section__intro">
-          <p className="page-hero__kicker">{t.stepsKicker}</p>
-          <h2 id="steps-title">{t.stepsTitle}</h2>
+      <section className={styles("steps")} aria-labelledby="steps-title">
+        <div className={ui("wrap")}>
+          <p className={`${ui("eyebrow")} ${styles("center")}`}>{t.stepsKicker}</p>
+          <h2 id="steps-title" className={ui("sectionTitle")}>
+            {t.stepsTitle}
+          </h2>
+          <ol className={styles("stepList")}>
+            {steps.map(([art, small, title, body], index) => (
+              <li key={title} className={styles("step")}>
+                <div className={styles("stepHead")}>
+                  <span className={styles("number")} aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className={styles("stepArt")} aria-hidden="true">
+                    <Icon name={art} size={44} />
+                  </span>
+                </div>
+                <h3>{title}</h3>
+                <p>{body}</p>
+                <span className={styles("stepFoot")} aria-hidden="true">
+                  <Icon name={small} size={22} />
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ol className="feature-grid feature-grid--tinted list-plain">
-          {steps.map(([title, body], index) => (
-            <li key={title} className="feature-card">
-              <span className="feature-card__number" aria-hidden="true">
-                {`0${String(index + 1)}`}
-              </span>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
-      <section className="evidence-band" aria-labelledby="evidence-title">
-        <div className="evidence-band__grid">
+      <div className={`${ui("wrap")} ${styles("pair")}`}>
+        <section className={`${ui("card")} ${styles("pairCard")}`} aria-labelledby="evidence-title">
+          <span className={ui("disc")} aria-hidden="true">
+            <Icon name="shield" size={26} />
+          </span>
           <div>
-            <p className="page-hero__kicker">{t.evidenceKicker}</p>
+            <p className={ui("eyebrow")}>{t.evidenceCardTitle}</p>
             <h2 id="evidence-title">{t.evidenceTitle}</h2>
-            <p className="evidence-band__body">{copy.web.provider.verificationNote}</p>
+            <ul className={styles("checks")}>
+              <li>
+                <Icon name="check" size={18} /> {t.evidenceBusiness}
+              </li>
+              <li>
+                <Icon name="check" size={18} /> {t.evidenceLocation}
+              </li>
+            </ul>
+            <p className={styles("muted")}>{copy.web.provider.verificationNote}</p>
           </div>
-          <div className="evidence-card">
-            <span className="evidence-card__icon" aria-hidden="true">
-              <Icon name="shield" size={28} />
-            </span>
-            <div>
-              <h3>{t.evidenceCardTitle}</h3>
-              <ul className="list-plain check-list">
-                <li>
-                  <Icon name="check" size={16} /> {t.evidenceBusiness}
-                </li>
-                <li>
-                  <Icon name="check" size={16} /> {t.evidenceLocation}
-                </li>
-                <li>
-                  <Icon name="check" size={16} /> {t.evidenceRanking}
-                </li>
-              </ul>
-            </div>
+        </section>
+        <section className={`${ui("card")} ${styles("pairCard")}`} aria-labelledby="direct-title">
+          <span className={ui("disc")} aria-hidden="true">
+            <Icon name="users" size={26} />
+          </span>
+          <div>
+            <h2 id="direct-title">{t.directTitle}</h2>
+            <p className={styles("muted")}>{t.directBody}</p>
+            <Link className={ui("arrowLink")} href="/search">
+              {t.browseProviders} <Icon name="arrow" size={17} />
+            </Link>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <section className="split-section" aria-labelledby="direct-title">
-        <Image
-          className="split-section__image"
-          src={roadsideImage}
-          alt={copy.web.home.roadsideImageAlt}
-          sizes="(max-width: 760px) 100vw, 45vw"
-        />
-        <div>
-          <p className="page-hero__kicker">{t.directKicker}</p>
-          <h2 id="direct-title">{t.directTitle}</h2>
-          <p className="split-section__body">{t.directBody}</p>
-          <Link className="text-link" href="/search">
-            {t.browseProviders} <Icon name="arrow" size={17} />
-          </Link>
-        </div>
-      </section>
-    </>
+      <div className={ui("wrap")}>
+        <p className={styles("strip")}>
+          <span className={styles("stripLead")}>
+            <Icon name="shield" size={24} />
+            <strong>{t.evidenceRanking}</strong>
+          </span>
+          <span className={styles("stripRest")}>
+            <Icon name="check" size={20} />
+            {copy.web.site.footerPointPrices}
+          </span>
+        </p>
+      </div>
+    </div>
   );
 }

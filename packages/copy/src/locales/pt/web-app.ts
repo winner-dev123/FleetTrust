@@ -84,6 +84,12 @@ export const webApp: WebAppMessages = {
     emptyBody:
       "Envie uma mensagem a um prestador a partir de um dos seus pedidos, ou a um amigo a partir da Comunidade.",
     unread: "{count} por ler",
+    show: "Mostrar",
+    all: "Todas",
+    unreadOnly: "Por ler",
+    search: "Pesquisar conversas",
+    noMatch: "Nenhuma conversa corresponde.",
+    muted: "Silenciada",
   },
 
   requests: {
@@ -94,10 +100,16 @@ export const webApp: WebAppMessages = {
     emptyTitle: "Ainda sem pedidos",
     emptyBody: "Descreva o que precisa e os prestadores próximos podem enviar-lhe orçamentos.",
     requestQuote: "Pedir orçamento",
-    summary: {
-      one: "{count} orçamento ativo · enviado {date}",
-      other: "{count} orçamentos ativos · enviado {date}",
+    count: {
+      one: "{count} pedido",
+      other: "{count} pedidos",
     },
+    filterLabel: "Mostrar",
+    filterAll: "Todos os pedidos",
+    noMatch: "Não há pedidos com este estado.",
+    sentOn: "Enviado a {date}",
+    quotes: "Orçamentos",
+    received: "recebidos",
   },
 
   notifications: {
@@ -107,6 +119,11 @@ export const webApp: WebAppMessages = {
     newMark: "Nova",
     open: "Abrir",
     markRead: "Marcar como lida",
+    description: "Orçamentos, lembretes, mensagens e novidades sobre a sua conta.",
+    show: "Mostrar",
+    all: "Todas",
+    unread: "Por ler ({count})",
+    caughtUp: "Está tudo em dia.",
   },
 
   account: {
@@ -141,6 +158,12 @@ export const webApp: WebAppMessages = {
     notYet: "Ainda não",
     claim: "Pedir Power User",
     claimHint: "Pode pedi-lo quando todas as regras estiverem cumpridas.",
+    sections: "Secções da conta",
+    email: "Endereço de email",
+    timeZone: "Fuso horário",
+    memberSince: "Membro desde",
+    sessionsBody:
+      "Termine a sessão neste dispositivo ou em todos os dispositivos onde tem sessão iniciada.",
   },
 
   appeals: {
@@ -165,6 +188,11 @@ export const webApp: WebAppMessages = {
     noAppeals: "Ainda sem recursos",
     appealLine: "Recurso ({kind}) · {date}",
     decision: "Decisão: {reason}",
+    appealed: "Recurso apresentado",
+    selectHint: "Selecione a sanção de que quer recorrer.",
+    details: "Detalhes do recurso",
+    nothingToAppeal: "Já não há nada de que recorrer.",
+    characters: "{count} de {max} caracteres",
   },
 
   community: {
@@ -185,6 +213,15 @@ export const webApp: WebAppMessages = {
     waitingApproval: "a aguardar aprovação",
     friends: "Amigos",
     noFriends: "Ainda sem amigos",
+    browse: "Explorar artigos",
+    topicsLabel: "Filtrar por tema",
+    allTopics: "Todos os temas",
+    searchLabel: "Pesquisar os seus artigos",
+    sortLabel: "Ordenar por",
+    sortNewest: "Mais recentes",
+    sortOldest: "Mais antigos",
+    sortTitle: "Título (A–Z)",
+    noMatches: "Nenhum artigo corresponde à sua pesquisa.",
   },
 
   write: {
@@ -201,6 +238,17 @@ export const webApp: WebAppMessages = {
     articleHint: "Deixe uma linha em branco entre parágrafos.",
     publishing: "A publicar…",
     publish: "Publicar",
+    missingTitle: "Adicione um título para guardar um rascunho.",
+    words: { one: "{count} palavra", other: "{count} palavras" },
+    topicHint: "Escolha o tema que melhor se adequa ao seu artigo.",
+    tags: "Etiquetas",
+    tagsHint:
+      "Até {max} etiquetas para ajudar os membros a encontrar o seu artigo. Prima Enter para adicionar uma.",
+    addTag: "Adicionar etiqueta",
+    removeTag: "Remover a etiqueta {tag}",
+    tagInvalid: "Use letras minúsculas, algarismos e hífenes (até 30 caracteres).",
+    saveDraft: "Guardar rascunho",
+    savingDraft: "A guardar…",
   },
 
   conversation: {
@@ -213,6 +261,8 @@ export const webApp: WebAppMessages = {
     message: "Mensagem",
     send: "Enviar",
     cannotSend: "Não pode enviar mensagens nesta conversa.",
+    back: "Voltar às mensagens",
+    placeholder: "Escreva uma mensagem…",
   },
 
   onboarding: {
@@ -240,6 +290,12 @@ export const webApp: WebAppMessages = {
     saving: "A guardar…",
     continue: "Continuar",
     skip: "Saltar por agora",
+    progressLabel: "Progresso da configuração",
+    progressName: "Nome",
+    progressRole: "Função",
+    progressFinish: "Concluir",
+    choose: "Escolher",
+    chosen: "Selecionado",
   },
 
   vehicle: {
@@ -247,30 +303,35 @@ export const webApp: WebAppMessages = {
     statusDueSoon: "Para breve",
     statusOverdue: "Em atraso",
     statusUnknown: "Dados insuficientes",
-    details: "Detalhes",
     type: "Tipo",
     makeModel: "Marca e modelo",
-    year: "Ano",
     registration: "Matrícula",
     odometer: "Conta-quilómetros",
-    odometerValue: "{km} km ({date})",
     driver: "Condutor",
     maintenance: "Manutenção",
     noReminders: "Sem lembretes definidos",
     schedule: "Plano de manutenção",
     item: "Item",
     nextDue: "Próxima",
-    status: "Estado",
     km: "{km} km",
     or: "ou",
     history: "Histórico de manutenção",
     noHistory: "Ainda sem registos de manutenção.",
     cost: "{currency} {amount} (conforme introduzido)",
+    vin: "VIN",
+    odometerUpdated: "Atualizado a {date}",
+    newReading: "Nova leitura (km)",
+    saveReading: "Guardar leitura",
+    readingSaved: "Leitura guardada.",
+    lastDone: "Última vez: {when}",
+    date: "Data",
+    category: "Categoria",
+    source: "Origem",
+    costHeading: "Custo",
   },
 
   request: {
     title: "Pedido: {category}",
-    description: "Enviado {sent} · orçamentos aceites até {until}",
     reasonTooShort: "Indique um motivo curto (pelo menos 3 caracteres).",
     cancelled: "Pedido cancelado.",
     details: "Detalhes",
@@ -279,7 +340,6 @@ export const webApp: WebAppMessages = {
     providersAndQuotes: "Prestadores e orçamentos",
     noProviders: "Ainda nenhum prestador correspondente.",
     viewProfile: "Ver perfil",
-    indicative: "(indicativo)",
     accepted: "Aceite",
     validUntil: "Válido até {date}",
     canStart: "pode começar {time}",
@@ -293,6 +353,26 @@ export const webApp: WebAppMessages = {
     cancelTitle: "Cancelar este pedido",
     reason: "Motivo",
     cancelRequest: "Cancelar pedido",
+    sentOn: "Enviado a {date}",
+    openUntil: "Aceita orçamentos até {date}",
+    urgency: "Urgência: {urgency}",
+    service: "Serviço",
+    neededBy: "Necessário até",
+    vehicle: "Veículo",
+    vehicleType: "Tipo",
+    makeModel: "Marca e modelo",
+    registration: "Matrícula",
+    openVehicle: "Abrir este veículo",
+    location: "Localização",
+    viewOnMap: "Ver no mapa",
+    newTab: "(abre num novo separador)",
+    quotesSummary: {
+      one: "{count} prestador enviou um orçamento. Os preços são indicativos: confirme o preço final com o prestador.",
+      other:
+        "{count} prestadores enviaram orçamentos. Os preços são indicativos: confirme o preço final com o prestador.",
+    },
+    noQuoteYet: "Ainda sem orçamento",
+    indicativePrice: "Preço indicativo",
   },
 
   newRequest: {
@@ -322,6 +402,18 @@ export const webApp: WebAppMessages = {
     km: "{km} km",
     sending: "A enviar…",
     send: "Enviar pedido",
+    steps: "Passos",
+    stepsTitle: "O seu pedido",
+    stepsLede: "Quatro passos curtos.",
+    vehicleStep: "Que veículo precisa de ajuda",
+    whereStep: "Onde está agora o veículo",
+    whatStep: "O problema e para quando",
+    serviceStep: "Quem o deve receber",
+    required: "Obrigatório",
+    savedVehicle: "Os seus veículos",
+    otherVehicle: "Outro veículo (introduza os dados)",
+    locationNote: "Rua ou ponto de referência",
+    locationNoteHint: "Partilhado apenas com o prestador cujo orçamento aceitar.",
   },
 
   emergency: {
@@ -376,6 +468,14 @@ export const webApp: WebAppMessages = {
     accept: "Aceitar",
     youDeclined: "Recusou.",
     decline: "Recusar",
+    step: "Passo {number}",
+    heroTitle: "Para o ajudar a contactar as pessoas em quem confia",
+    heroLede: "Siga estes passos numa emergência. Os alertas nunca são limitados pelo seu plano.",
+    callTitle: "Ligue primeiro para o número de emergência local",
+    alertBody:
+      "O seu alerta chega aos contactos de confiança que escolheu e, se quiser, a prestadores próximos de assistência em viagem. Podem não conseguir responder, por isso ligue para os serviços de emergência se alguém estiver em perigo.",
+    privacyNote:
+      "A sua localização só é partilhada com um alerta que envia e é apagada quando o alerta fecha.",
   },
 
   incident: {
@@ -405,5 +505,13 @@ export const webApp: WebAppMessages = {
     autoClose:
       "Os alertas fecham automaticamente às {time}. A sua localização é apagada quando o alerta é fechado.",
     back: "Voltar à emergência",
+    room: "Detalhes do alerta",
+    locationTitle: "Localização partilhada",
+    accuracy: "Precisão de cerca de {distance}",
+    locationAt: "Localização atualizada {time}",
+    noLocation: "Não partilhou uma localização com este alerta.",
+    note: "A sua nota",
+    notifiedCount: "{count} notificados",
+    noContacts: "Nenhum contacto de confiança foi alertado.",
   },
 };

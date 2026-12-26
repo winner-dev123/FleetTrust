@@ -1,0 +1,285 @@
+/* First-run setup, after mockup #21: a big serif welcome with a three-step indicator, the
+   display name, then "choose your role" as three photo cards. */
+
+.page {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.6vw, 56px);
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.rule {
+  display: block;
+  width: 96px;
+  height: 3px;
+  margin: 18px 0 16px;
+  border-radius: 2px;
+  background: var(--color-primary);
+}
+
+.lede {
+  max-width: 60ch;
+  margin: 0;
+  font-size: 18px;
+  color: var(--color-text-muted);
+}
+
+/* --- Step indicator ------------------------------------------------------------------------ */
+
+.steps {
+  display: flex;
+  align-items: flex-start;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepItem {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 104px;
+}
+
+.stepItem + .stepItem::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  right: calc(50% + 28px);
+  width: calc(100% - 56px);
+  height: 1px;
+  background: var(--color-border-strong);
+}
+
+.stepDot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.stepLabel {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.current .stepDot {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.current .stepLabel {
+  color: var(--color-text);
+}
+
+.done .stepDot {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+@media (max-width: 599px) {
+  .stepItem {
+    width: 88px;
+  }
+}
+
+/* --- Form ---------------------------------------------------------------------------------- */
+
+.form {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.form h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.card {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+  padding: 24px 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.card :global(.field) {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .nameCard :global(.input),
+  .orgCard :global(.input) {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 599px) {
+  .card {
+    padding: 20px 18px;
+  }
+}
+
+.roles {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.roleSet {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.roleGrid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 900px) {
+  .roleGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.role {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+  cursor: pointer;
+}
+
+.role:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 50%, var(--color-border));
+}
+
+.role:has(input:checked) {
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 1px var(--color-primary),
+    var(--shadow-e2);
+}
+
+.role:has(input:focus-visible) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.roleHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 22px 16px;
+}
+
+.roleIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.role:has(input:checked) .roleIcon {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.roleTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.rolePhoto {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--color-surface-sunken);
+}
+
+.roleImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.roleText {
+  flex: 1;
+  padding: 16px 22px 4px;
+  color: var(--color-text-muted);
+}
+
+.rolePick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 14px 22px 22px;
+  border: 1px solid var(--color-primary);
+  border-radius: 12px;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.rolePick input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--color-on-primary);
+}
+
+.role:has(input:checked) .rolePick {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.actions button {
+  gap: 10px;
+}

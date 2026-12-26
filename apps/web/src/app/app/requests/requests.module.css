@@ -1,0 +1,190 @@
+/* Service requests, after the "Requests" phone mockup drawn wide: a count and a status filter,
+   then one card per request (category disc, what and which vehicle, status pill, the number of
+   quotes in large figures, a chevron). */
+
+.list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.count {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.select {
+  flex: 0 1 240px;
+  min-width: 0;
+}
+
+.select select {
+  min-height: 44px;
+  border-radius: 12px;
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-e1);
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1200px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cards > li {
+  margin: 0;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md) var(--space-lg);
+  height: 100%;
+  padding: 22px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+  box-shadow: var(--shadow-e2);
+  transform: translateY(-2px);
+}
+
+.disc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--fill-primary, var(--color-primary));
+  color: var(--on-fill-primary, var(--color-on-primary));
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  justify-items: start;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.quotes {
+  display: grid;
+  flex: none;
+  justify-items: center;
+  gap: 2px;
+  min-width: 84px;
+  text-align: center;
+}
+
+.quotesLabel {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.quotesValue,
+.quotesNone {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.quotesValue {
+  color: var(--color-primary);
+}
+
+.quotesNone {
+  color: var(--color-text);
+}
+
+.chevron {
+  display: grid;
+  flex: none;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 560px) {
+  .card {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .disc {
+    width: 48px;
+    height: 48px;
+  }
+
+  .body {
+    flex-basis: calc(100% - 64px);
+  }
+
+  .quotes {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    margin-left: 64px;
+  }
+
+  .quotesValue,
+  .quotesNone {
+    font-size: 26px;
+  }
+
+  .chevron {
+    margin-left: auto;
+  }
+}

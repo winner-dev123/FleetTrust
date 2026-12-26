@@ -1,0 +1,25 @@
+/* Add a vehicle: the fields four across on wide screens, the button below on the right. */
+
+.form {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-md) var(--space-lg);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 480px) {
+  .actions > * {
+    flex: 1;
+  }
+}

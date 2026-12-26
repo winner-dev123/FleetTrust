@@ -9,7 +9,6 @@ import {
   signInWithPopup,
 } from "@firebase/auth";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { type SubmitEvent, useState } from "react";
 
 import { AppleLogo, GoogleLogo } from "@/components/brand-logos";
@@ -22,8 +21,13 @@ import { apiClient, firebaseAuth } from "@/lib/firebase";
 import { afterSignInPath } from "@/lib/pending-invitation";
 import { emailLinkSettings, normaliseEmail, rememberPendingEmail } from "@/lib/email-link";
 import { type PendingMfa, pendingMfa } from "@/lib/mfa";
-import { Icon } from "@/components/icon";
-import { PHOTOS } from "@/lib/photos";
+
+import { AuthCard } from "../auth-card";
+import stylesModule from "../auth-card.module.css";
+import { SiteIcon } from "../site-icons";
+import { moduleClasses } from "../module-classes";
+
+const styles = moduleClasses(stylesModule);
 
 type Status =
   | { kind: "idle" }
@@ -34,7 +38,8 @@ type Status =
 
 /**
  * Minimal signup and sign-in (SRS FR-01): an email address or a Google/Apple account. No
- * password, no documents. The account is created on the first API call after sign-in.
+ * password, no documents. The account is created on the first API call after sign-in. Laid out
+ * after the sign-in mockup: one centred card on a soft, blurred photo.
  */
 export default function SignInPage() {
   const router = useRouter();
@@ -86,17 +91,19 @@ export default function SignInPage() {
 
   if (status.kind === "mfa") {
     return (
-      <div className="container stack" style={{ maxWidth: 460 }}>
+      <AuthCard>
         <title>{copy.web.signIn.mfaPageTitle}</title>
-        <h1>{copy.web.signIn.title}</h1>
-        <MfaChallenge
-          available={status.pending.available}
-          resolve={async (code) => {
-            await status.pending.resolve(code);
-            await finish();
-          }}
-        />
-      </div>
+        <h1 className={styles("title")}>{copy.web.signIn.title}</h1>
+        <div className={styles("left")}>
+          <MfaChallenge
+            available={status.pending.available}
+            resolve={async (code) => {
+              await status.pending.resolve(code);
+              await finish();
+            }}
+          />
+        </div>
+      </AuthCard>
     );
   }
 
@@ -104,75 +111,62 @@ export default function SignInPage() {
   apple.addScope("email");
 
   return (
-    <div className="auth-page">
-      <div className="auth-page__visual">
-        <Image src={PHOTOS.signupBackground} alt="" fill sizes="100vw" priority />
-        <div>
-          <p className="auth-page__kicker">{copy.web.signIn.visualKicker}</p>
-          <p className="auth-page__headline">{copy.web.signIn.visualTitle}</p>
-        </div>
-      </div>
-      <div className="auth-page__panel">
-        <div className="auth-page__card stack">
-          <title>{copy.web.signIn.pageTitle}</title>
-          <span className="auth-page__icon" aria-hidden="true">
-            <Icon name="user" size={28} />
-          </span>
-          <h1>{copy.web.signIn.title}</h1>
-          <p className="muted">{copy.web.signIn.intro}</p>
+    <AuthCard>
+      <title>{copy.web.signIn.pageTitle}</title>
+      <h1 className={styles("title")}>{copy.web.signIn.welcomeTitle}</h1>
+      <p className={styles("lede")}>{copy.web.signIn.intro}</p>
 
-          {status.kind === "sent" ? (
-            <Notice tone="success" live="polite" title={copy.web.signIn.sentTitle}>
-              <p>
-                {copy.web.signIn.sentBefore} <strong>{status.email}</strong>.{" "}
-                {copy.web.signIn.sentAfter}
-              </p>
-            </Notice>
-          ) : (
-            <form className="stack" onSubmit={(event) => void sendLink(event)} noValidate>
-              <TextField
-                label={copy.web.signIn.emailLabel}
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                error={status.kind === "error" ? status.message : null}
-                onChange={(event) => {
-                  setEmail(event.target.value);
-                }}
-              />
-              <Button type="submit" block busy={status.kind === "sending"}>
-                {status.kind === "sending" ? copy.web.signIn.sending : copy.web.signIn.sendLink}
-              </Button>
-            </form>
-          )}
-
-          <p className="auth-divider">
-            <span>{copy.web.signIn.or}</span>
-          </p>
-          <div className="stack">
-            <Button
-              variant="secondary"
-              block
-              className="btn--social"
-              onClick={() => void signInWith(new GoogleAuthProvider())}
-            >
-              <GoogleLogo />
-              {copy.web.signIn.google}
-            </Button>
-            <Button
-              variant="secondary"
-              block
-              className="btn--social"
-              onClick={() => void signInWith(apple)}
-            >
-              <AppleLogo />
-              {copy.web.signIn.apple}
-            </Button>
-          </div>
-          <p className="small muted">{copy.web.signIn.responsible}</p>
+      {status.kind === "sent" ? (
+        <div className={styles("left")}>
+          <Notice tone="success" live="polite" title={copy.web.signIn.sentTitle}>
+            <p>
+              {copy.web.signIn.sentBefore} <strong>{status.email}</strong>.{" "}
+              {copy.web.signIn.sentAfter}
+            </p>
+          </Notice>
         </div>
+      ) : (
+        <form className={styles("form")} onSubmit={(event) => void sendLink(event)} noValidate>
+          <TextField
+            label={copy.web.signIn.emailLabel}
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            error={status.kind === "error" ? status.message : null}
+            onChange={(event) => {
+              setEmail(event.target.value);
+            }}
+          />
+          <Button type="submit" block large busy={status.kind === "sending"}>
+            <SiteIcon name="mail" size={22} />
+            {status.kind === "sending" ? copy.web.signIn.sending : copy.web.signIn.sendLink}
+          </Button>
+        </form>
+      )}
+
+      <p className={styles("divider")}>{copy.web.signIn.or}</p>
+      <div className={styles("socials")}>
+        <Button
+          variant="secondary"
+          block
+          className="btn--social"
+          onClick={() => void signInWith(new GoogleAuthProvider())}
+        >
+          <GoogleLogo size={22} />
+          {copy.web.signIn.google}
+        </Button>
+        <Button
+          variant="secondary"
+          block
+          className="btn--social"
+          onClick={() => void signInWith(apple)}
+        >
+          <AppleLogo size={22} />
+          {copy.web.signIn.apple}
+        </Button>
       </div>
-    </div>
+      <p className={styles("note")}>{copy.web.signIn.responsible}</p>
+    </AuthCard>
   );
 }

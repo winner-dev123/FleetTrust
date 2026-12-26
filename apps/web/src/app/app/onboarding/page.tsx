@@ -2,24 +2,39 @@
 
 import { copy } from "@fleettrust/copy";
 import type { OrganizationKind } from "@fleettrust/types";
+import Image, { type StaticImageData } from "next/image";
 import { useRouter } from "next/navigation";
 import { type SubmitEvent, useState } from "react";
 
 import { Button, ButtonLink } from "@/components/button";
 import { TextField } from "@/components/field";
 import { Notice } from "@/components/feedback";
-import { Card, PageHeader } from "@/components/layout";
+import { Icon, type IconName } from "@/components/icon";
 import { useAccount } from "@/lib/account";
 import { errorMessage } from "@fleettrust/sdk";
+import { PHOTOS } from "@/lib/photos";
 import { useSession } from "@/lib/session";
+
+import serviceTowing from "../../../../public/images/service-towing.webp";
+import styles from "./onboarding.module.css";
 
 const t = copy.web.app.onboarding;
 
+const cls = (...names: string[]): string => names.map((name) => styles[name] ?? "").join(" ");
+
 type Path = "personal" | OrganizationKind;
 
-const PATHS: { value: Path; title: string; text: string }[] = [
+const PATHS: {
+  value: Path;
+  icon: IconName;
+  photo: StaticImageData;
+  title: string;
+  text: string;
+}[] = [
   {
     value: "personal",
+    icon: "user",
+    photo: PHOTOS.coastalDriver,
     get title() {
       return t.personalTitle;
     },
@@ -29,6 +44,8 @@ const PATHS: { value: Path; title: string; text: string }[] = [
   },
   {
     value: "provider",
+    icon: "wrench",
+    photo: PHOTOS.workshopOwner,
     get title() {
       return t.providerTitle;
     },
@@ -38,6 +55,8 @@ const PATHS: { value: Path; title: string; text: string }[] = [
   },
   {
     value: "fleet",
+    icon: "tow",
+    photo: serviceTowing,
     get title() {
       return t.fleetTitle;
     },
@@ -46,6 +65,31 @@ const PATHS: { value: Path; title: string; text: string }[] = [
     },
   },
 ];
+
+/** The three steps across the top: done steps get a tick, the current one is filled. */
+function Steps({ current }: { current: 1 | 2 | 3 }) {
+  const labels = [t.progressName, t.progressRole, t.progressFinish];
+  return (
+    <ol className={cls("steps")} aria-label={t.progressLabel}>
+      {labels.map((label, index) => {
+        const number = index + 1;
+        const state = number < current ? "done" : number === current ? "current" : "next";
+        return (
+          <li
+            key={label}
+            className={cls("stepItem", state)}
+            aria-current={state === "current" ? "step" : undefined}
+          >
+            <span className={cls("stepDot")} aria-hidden="true">
+              {state === "done" ? <Icon name="check" size={18} /> : number}
+            </span>
+            <span className={cls("stepLabel")}>{label}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 /** First-run setup: a display name, then the person's path. Only what's needed, nothing more. */
 export default function OnboardingPage() {
@@ -57,6 +101,10 @@ export default function OnboardingPage() {
   const [orgName, setOrgName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  const nameDone = name.trim().length >= 1 && name.trim().length <= 50;
+  const pathDone = path === "personal" || orgName.trim().length >= 2;
+  const current = !nameDone ? 1 : !pathDone ? 2 : 3;
 
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -87,10 +135,20 @@ export default function OnboardingPage() {
   }
 
   return (
-    <>
-      <PageHeader title={t.title} description={t.description} />
-      <form className="stack stack--lg" onSubmit={(event) => void submit(event)} noValidate>
-        <Card title={t.stepName}>
+    <div className={cls("page")}>
+      <header className={cls("header")}>
+        <title>{`${t.title} · FleetTrust`}</title>
+        <div>
+          <h1>{t.title}</h1>
+          <span className={cls("rule")} aria-hidden="true" />
+          <p className={cls("lede")}>{t.description}</p>
+        </div>
+        <Steps current={current} />
+      </header>
+
+      <form className={cls("form")} onSubmit={(event) => void submit(event)} noValidate>
+        <section className={cls("card", "nameCard")}>
+          <h2 id="step-name">{t.stepName}</h2>
           <TextField
             label={t.displayName}
             hint={t.displayNameHint}
@@ -102,35 +160,48 @@ export default function OnboardingPage() {
               setName(event.target.value);
             }}
           />
-        </Card>
-        <Card title={t.stepPath}>
-          <fieldset className="field">
+        </section>
+
+        <section className={cls("roles")} aria-labelledby="step-path">
+          <h2 id="step-path">{t.stepPath}</h2>
+          <fieldset className={cls("roleSet")}>
             <legend className="visually-hidden">{t.pathLegend}</legend>
-            <div className="stack">
+            <div className={cls("roleGrid")}>
               {PATHS.map((option) => (
-                <label key={option.value} className="card checkbox" style={{ cursor: "pointer" }}>
-                  <input
-                    type="radio"
-                    name="path"
-                    value={option.value}
-                    checked={path === option.value}
-                    onChange={() => {
-                      setPath(option.value);
-                    }}
-                    style={{ width: 22, height: 22, flex: "none" }}
-                  />
-                  <span>
-                    <strong>{option.title}</strong>
-                    <span className="small muted" style={{ display: "block" }}>
-                      {option.text}
+                <label key={option.value} className={cls("role")}>
+                  <span className={cls("roleHead")}>
+                    <span className={cls("roleIcon")} aria-hidden="true">
+                      <Icon name={option.icon} size={22} />
                     </span>
+                    <span className={cls("roleTitle")}>{option.title}</span>
+                  </span>
+                  <span className={cls("rolePhoto")}>
+                    <Image
+                      src={option.photo}
+                      alt=""
+                      sizes="(max-width: 900px) 100vw, 33vw"
+                      className={cls("roleImage")}
+                    />
+                  </span>
+                  <span className={cls("roleText")}>{option.text}</span>
+                  <span className={cls("rolePick")}>
+                    <input
+                      type="radio"
+                      name="path"
+                      value={option.value}
+                      checked={path === option.value}
+                      onChange={() => {
+                        setPath(option.value);
+                      }}
+                    />
+                    <span aria-hidden="true">{path === option.value ? t.chosen : t.choose}</span>
                   </span>
                 </label>
               ))}
             </div>
           </fieldset>
           {path !== "personal" ? (
-            <div style={{ marginTop: 16 }}>
+            <div className={cls("card", "orgCard")}>
               <TextField
                 label={path === "provider" ? t.businessName : t.fleetName}
                 required
@@ -143,21 +214,23 @@ export default function OnboardingPage() {
               />
             </div>
           ) : null}
-        </Card>
+        </section>
+
         {error ? (
           <Notice tone="danger" live="assertive">
             <p>{error}</p>
           </Notice>
         ) : null}
-        <div className="cluster">
-          <Button type="submit" busy={busy}>
+        <div className={cls("actions")}>
+          <Button type="submit" busy={busy} large>
             {busy ? t.saving : t.continue}
+            <Icon name="arrow" size={20} />
           </Button>
           <ButtonLink variant="ghost" href="/app">
             {t.skip}
           </ButtonLink>
         </div>
       </form>
-    </>
+    </div>
   );
 }

@@ -6,14 +6,17 @@ import { type SubmitEvent, use, useState } from "react";
 
 import { Button } from "@/components/button";
 import { SelectField, TextField } from "@/components/field";
-import { ErrorNotice, Loading, Notice } from "@/components/feedback";
-import { Card, PageHeader } from "@/components/layout";
+import { Badge, ErrorNotice, Loading, Notice } from "@/components/feedback";
+import { Icon } from "@/components/icon";
+import { PageHeader } from "@/components/layout";
+import { EmptyBox } from "@/components/ui";
 import { errorMessage } from "@fleettrust/sdk";
 import { formatDate, titleCase } from "@fleettrust/types";
 import { useSession } from "@/lib/session";
 import { useLoad } from "@/lib/use-load";
 
 import { WithMembership } from "../org";
+import { Avatar, MailIcon, pcls, SectionCard, TrashIcon } from "../org-ui";
 
 const t = copy.web.org.members;
 
@@ -30,6 +33,7 @@ export default function MembersPage(props: PageProps<"/app/o/[orgId]/members">) 
   }, `members-${orgId}`);
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<Role>("staff");
+  const [roleFilter, setRoleFilter] = useState<string>("all");
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [link, setLink] = useState<string | null>(null);
 
@@ -59,26 +63,37 @@ export default function MembersPage(props: PageProps<"/app/o/[orgId]/members">) 
             });
             data.reload();
           } catch (failure) {
+            setLink(null);
             setMessage({ ok: false, text: errorMessage(failure) });
           }
         }
 
+        async function revoke(id: string, address: string) {
+          try {
+            await api.revokeInvitation(orgId, id);
+            setLink(null);
+            setMessage({ ok: true, text: fill(t.revoked, { email: address }) });
+            data.reload();
+          } catch (failure) {
+            setMessage({ ok: false, text: errorMessage(failure) });
+          }
+        }
+
+        const members = data.status === "ready" ? data.data.members : [];
+        const memberRoles = [...new Set(members.map((member) => member.role))];
+        const shown = members.filter(
+          (member) => roleFilter === "all" || member.role === roleFilter,
+        );
+
         return (
           <>
-            <PageHeader title={fill(t.title, { name: membership.organization.name })} />
+            <PageHeader
+              title={fill(t.title, { name: membership.organization.name })}
+              description={t.description}
+            />
             {message ? (
               <Notice tone={message.ok ? "success" : "danger"} live="polite">
                 <p>{message.text}</p>
-                {message.ok && link ? (
-                  <TextField
-                    label={t.invitationLink}
-                    readOnly
-                    value={link}
-                    onFocus={(event) => {
-                      event.target.select();
-                    }}
-                  />
-                ) : null}
               </Notice>
             ) : null}
             {data.status === "loading" ? <Loading /> : null}
@@ -86,80 +101,164 @@ export default function MembersPage(props: PageProps<"/app/o/[orgId]/members">) 
               <ErrorNotice error={data.error} onRetry={data.reload} />
             ) : null}
             {data.status === "ready" ? (
-              <div className="table-wrap" tabIndex={0} role="region" aria-label={t.members}>
-                <table className="table">
-                  <caption className="visually-hidden">{t.members}</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">{t.name}</th>
-                      <th scope="col">{t.role}</th>
-                      <th scope="col">{t.joined}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.data.members.map((member) => (
-                      <tr key={member.membershipId}>
-                        <td>
-                          {member.displayName ?? "—"}
-                          {member.email ? (
-                            <span className="small muted" style={{ display: "block" }}>
-                              {member.email}
-                            </span>
-                          ) : null}
-                        </td>
-                        <td>{titleCase(member.role)}</td>
-                        <td>{formatDate(member.joinedAt)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : null}
-            {data.status === "ready" && data.data.invitations.length > 0 ? (
-              <Card title={t.pending}>
-                <ul className="list-plain">
-                  {data.data.invitations.map((invitation) => (
-                    <li key={invitation.id}>
-                      {fill(t.pendingLine, {
-                        email: invitation.email,
-                        role: titleCase(invitation.role),
-                        date: formatDate(invitation.expiresAt),
-                      })}
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            ) : null}
-            {canInvite ? (
-              <Card title={t.invite}>
-                <form className="stack" onSubmit={(event) => void invite(event)} noValidate>
-                  <div className="grid">
-                    <TextField
-                      label={t.email}
-                      type="email"
-                      required
-                      autoComplete="off"
-                      value={email}
-                      onChange={(event) => {
-                        setEmail(event.target.value);
-                      }}
-                    />
+              <SectionCard
+                id="members-team"
+                icon="users"
+                title={t.members}
+                lead={t.membersLead}
+                actions={
+                  memberRoles.length > 1 ? (
                     <SelectField
-                      label={t.role}
-                      required
-                      value={role}
+                      label={t.roleFilter}
+                      value={roleFilter}
                       onChange={(event) => {
-                        setRole(roles.find((r) => r === event.target.value) ?? "staff");
+                        setRoleFilter(event.target.value);
                       }}
-                      options={roles.map((value) => ({ value, label: titleCase(value) }))}
+                      options={[
+                        { value: "all", label: t.allRoles },
+                        ...memberRoles.map((value) => ({ value, label: titleCase(value) })),
+                      ]}
                     />
+                  ) : undefined
+                }
+              >
+                <div className={pcls("flatTable")}>
+                  <div className="table-wrap" tabIndex={0} role="region" aria-label={t.members}>
+                    <table className="table">
+                      <caption className="visually-hidden">{t.members}</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">{t.name}</th>
+                          <th scope="col">{t.role}</th>
+                          <th scope="col">{t.joined}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {shown.map((member) => (
+                          <tr key={member.membershipId}>
+                            <td>
+                              <span className={pcls("person")}>
+                                <Avatar name={member.displayName ?? member.email ?? "?"} />
+                                <span className={pcls("personText")}>
+                                  <strong>{member.displayName ?? "—"}</strong>
+                                  {member.email ? <span>{member.email}</span> : null}
+                                </span>
+                              </span>
+                            </td>
+                            <td>
+                              <span className={pcls("rolePill")}>{titleCase(member.role)}</span>
+                            </td>
+                            <td>{formatDate(member.joinedAt)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
-                  <p className="small muted">{t.inviteNote}</p>
-                  <div>
-                    <Button type="submit">{t.send}</Button>
+                </div>
+              </SectionCard>
+            ) : null}
+
+            {canInvite || (data.status === "ready" && data.data.invitations.length > 0) ? (
+              <SectionCard
+                id="members-invite"
+                icon={<MailIcon size={26} />}
+                title={t.invite}
+                lead={t.inviteNote}
+              >
+                {canInvite ? (
+                  <div className={pcls("invitePanel")}>
+                    <form
+                      className={pcls("formStack")}
+                      onSubmit={(event) => void invite(event)}
+                      noValidate
+                    >
+                      <div className={pcls("formGrid")}>
+                        <TextField
+                          label={t.email}
+                          type="email"
+                          required
+                          autoComplete="off"
+                          value={email}
+                          onChange={(event) => {
+                            setEmail(event.target.value);
+                          }}
+                        />
+                        <SelectField
+                          label={t.role}
+                          required
+                          value={role}
+                          onChange={(event) => {
+                            setRole(roles.find((r) => r === event.target.value) ?? "staff");
+                          }}
+                          options={roles.map((value) => ({ value, label: titleCase(value) }))}
+                        />
+                      </div>
+                      <div>
+                        <Button type="submit">
+                          <Icon name="plus" size={18} />
+                          {t.send}
+                        </Button>
+                      </div>
+                    </form>
+                    <div className={pcls("inviteLink")}>
+                      <h3 className={pcls("subTitle")}>{t.invitationLink}</h3>
+                      {link ? (
+                        <TextField
+                          label={t.invitationLink}
+                          readOnly
+                          value={link}
+                          onFocus={(event) => {
+                            event.target.select();
+                          }}
+                        />
+                      ) : (
+                        <p className={pcls("muted")}>{t.linkLater}</p>
+                      )}
+                    </div>
                   </div>
-                </form>
-              </Card>
+                ) : null}
+
+                {data.status === "ready" ? (
+                  <div className={pcls("pendingBox")}>
+                    <h3 className={pcls("subTitle")}>{t.pending}</h3>
+                    {data.data.invitations.length === 0 ? (
+                      <EmptyBox icon="users">
+                        <p>{t.noPending}</p>
+                      </EmptyBox>
+                    ) : (
+                      <ul className={pcls("pendingList")}>
+                        {data.data.invitations.map((invitation) => (
+                          <li key={invitation.id}>
+                            <span className={pcls("person")}>
+                              <Avatar name={invitation.email} />
+                              <span className={pcls("personText")}>
+                                <strong>{invitation.email}</strong>
+                                <span>
+                                  {fill(t.pendingLine, {
+                                    role: titleCase(invitation.role),
+                                    date: formatDate(invitation.expiresAt),
+                                  })}
+                                </span>
+                              </span>
+                            </span>
+                            <Badge tone="caution">{t.pendingPill}</Badge>
+                            {canInvite ? (
+                              <Button
+                                variant="secondary"
+                                onClick={() => void revoke(invitation.id, invitation.email)}
+                              >
+                                <TrashIcon size={18} />
+                                {t.revoke}
+                                <span className="visually-hidden">: {invitation.email}</span>
+                              </Button>
+                            ) : null}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ) : null}
+              </SectionCard>
             ) : null}
           </>
         );
