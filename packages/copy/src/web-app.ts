@@ -162,6 +162,11 @@ export const webApp = {
     noAppeals: "No appeals yet",
     appealLine: "{kind} appeal · {date}",
     decision: "Decision: {reason}",
+    appealed: "Appealed",
+    selectHint: "Select the sanction you want to appeal.",
+    details: "Appeal details",
+    nothingToAppeal: "There's nothing left to appeal.",
+    characters: "{count} of {max} characters",
   },
 
   community: {
@@ -182,6 +187,15 @@ export const webApp = {
     waitingApproval: "waiting for approval",
     friends: "Friends",
     noFriends: "No friends yet",
+    browse: "Browse articles",
+    topicsLabel: "Filter by topic",
+    allTopics: "All topics",
+    searchLabel: "Search your articles",
+    sortLabel: "Sort by",
+    sortNewest: "Newest",
+    sortOldest: "Oldest",
+    sortTitle: "Title (A–Z)",
+    noMatches: "No articles match your search.",
   },
 
   write: {
@@ -197,6 +211,16 @@ export const webApp = {
     articleHint: "Leave a blank line between paragraphs.",
     publishing: "Publishing…",
     publish: "Publish",
+    missingTitle: "Add a title to save a draft.",
+    words: { one: "{count} word", other: "{count} words" },
+    topicHint: "Choose the topic that fits your article best.",
+    tags: "Tags",
+    tagsHint: "Up to {max} tags to help members find your article. Press Enter to add one.",
+    addTag: "Add tag",
+    removeTag: "Remove tag {tag}",
+    tagInvalid: "Use lowercase letters, digits and hyphens (up to 30 characters).",
+    saveDraft: "Save draft",
+    savingDraft: "Saving…",
   },
 
   conversation: {
@@ -234,6 +258,12 @@ export const webApp = {
     saving: "Saving…",
     continue: "Continue",
     skip: "Skip for now",
+    progressLabel: "Setup progress",
+    progressName: "Name",
+    progressRole: "Role",
+    progressFinish: "Finish",
+    choose: "Choose",
+    chosen: "Selected",
   },
 
   vehicle: {
@@ -369,6 +399,14 @@ export const webApp = {
     accept: "Accept",
     youDeclined: "You declined.",
     decline: "Decline",
+    step: "Step {number}",
+    heroTitle: "Here to help you reach the people you trust",
+    heroLede: "Follow these steps in an emergency. Alerts are never limited by your plan.",
+    callTitle: "Call your local emergency number first",
+    alertBody:
+      "Your alert goes to the trusted contacts you chose and, if you like, to nearby roadside providers. They may not be able to respond, so call emergency services if anyone is in danger.",
+    privacyNote:
+      "Your location is shared only with an alert you send, and erased when the alert closes.",
   },
 
   incident: {
@@ -398,5 +436,13 @@ export const webApp = {
     autoClose:
       "Alerts close by themselves at {time}. Your location is erased when the alert closes.",
     back: "Back to emergency",
+    room: "Alert details",
+    locationTitle: "Shared location",
+    accuracy: "Accurate to about {distance}",
+    locationAt: "Location updated {time}",
+    noLocation: "You didn't share a location with this alert.",
+    note: "Your note",
+    notifiedCount: "{count} notified",
+    noContacts: "No trusted contacts were alerted.",
   },
 } as const;

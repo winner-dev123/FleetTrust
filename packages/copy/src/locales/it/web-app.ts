@@ -162,6 +162,11 @@ export const webApp: WebAppMessages = {
     noAppeals: "Ancora nessun ricorso",
     appealLine: "Ricorso ({kind}) · {date}",
     decision: "Decisione: {reason}",
+    appealed: "Ricorso presentato",
+    selectHint: "Seleziona la sanzione contro cui vuoi fare ricorso.",
+    details: "Dettagli del ricorso",
+    nothingToAppeal: "Non c'è più nulla contro cui fare ricorso.",
+    characters: "{count} di {max} caratteri",
   },
 
   community: {
@@ -182,6 +187,15 @@ export const webApp: WebAppMessages = {
     waitingApproval: "in attesa di approvazione",
     friends: "Amici",
     noFriends: "Ancora nessun amico",
+    browse: "Sfoglia gli articoli",
+    topicsLabel: "Filtra per argomento",
+    allTopics: "Tutti gli argomenti",
+    searchLabel: "Cerca nei tuoi articoli",
+    sortLabel: "Ordina per",
+    sortNewest: "Più recenti",
+    sortOldest: "Meno recenti",
+    sortTitle: "Titolo (A–Z)",
+    noMatches: "Nessun articolo corrisponde alla ricerca.",
   },
 
   write: {
@@ -198,6 +212,17 @@ export const webApp: WebAppMessages = {
     articleHint: "Lascia una riga vuota tra i paragrafi.",
     publishing: "Pubblicazione…",
     publish: "Pubblica",
+    missingTitle: "Aggiungi un titolo per salvare una bozza.",
+    words: { one: "{count} parola", other: "{count} parole" },
+    topicHint: "Scegli l'argomento più adatto al tuo articolo.",
+    tags: "Tag",
+    tagsHint:
+      "Fino a {max} tag per aiutare i membri a trovare il tuo articolo. Premi Invio per aggiungerne uno.",
+    addTag: "Aggiungi tag",
+    removeTag: "Rimuovi il tag {tag}",
+    tagInvalid: "Usa lettere minuscole, cifre e trattini (fino a 30 caratteri).",
+    saveDraft: "Salva bozza",
+    savingDraft: "Salvataggio…",
   },
 
   conversation: {
@@ -236,6 +261,12 @@ export const webApp: WebAppMessages = {
     saving: "Salvataggio…",
     continue: "Continua",
     skip: "Salta per ora",
+    progressLabel: "Avanzamento della configurazione",
+    progressName: "Nome",
+    progressRole: "Ruolo",
+    progressFinish: "Fine",
+    choose: "Scegli",
+    chosen: "Selezionato",
   },
 
   vehicle: {
@@ -372,6 +403,14 @@ export const webApp: WebAppMessages = {
     accept: "Accetta",
     youDeclined: "Hai rifiutato.",
     decline: "Rifiuta",
+    step: "Passo {number}",
+    heroTitle: "Per aiutarti a raggiungere le persone di cui ti fidi",
+    heroLede: "Segui questi passi in un'emergenza. Gli avvisi non sono mai limitati dal tuo piano.",
+    callTitle: "Chiama prima il numero di emergenza locale",
+    alertBody:
+      "Il tuo avviso arriva ai contatti fidati che hai scelto e, se vuoi, ai fornitori di assistenza stradale vicini. Potrebbero non riuscire a rispondere, quindi chiama i servizi di emergenza se qualcuno è in pericolo.",
+    privacyNote:
+      "La tua posizione viene condivisa solo con un avviso che invii e cancellata quando l'avviso si chiude.",
   },
 
   incident: {
@@ -401,5 +440,13 @@ export const webApp: WebAppMessages = {
     autoClose:
       "Gli avvisi si chiudono da soli alle {time}. La tua posizione viene cancellata quando l'avviso si chiude.",
     back: "Torna a Emergenza",
+    room: "Dettagli dell'avviso",
+    locationTitle: "Posizione condivisa",
+    accuracy: "Precisione di circa {distance}",
+    locationAt: "Posizione aggiornata {time}",
+    noLocation: "Non hai condiviso una posizione con questo avviso.",
+    note: "La tua nota",
+    notifiedCount: "{count} avvisati",
+    noContacts: "Nessun contatto fidato è stato avvisato.",
   },
 };

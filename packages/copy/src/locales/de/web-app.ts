@@ -168,6 +168,11 @@ export const webApp: WebAppMessages = {
     noAppeals: "Noch keine Einsprüche",
     appealLine: "Einspruch ({kind}) · {date}",
     decision: "Entscheidung: {reason}",
+    appealed: "Einspruch eingelegt",
+    selectHint: "Wählen Sie die Sanktion, gegen die Sie Einspruch einlegen möchten.",
+    details: "Details zum Einspruch",
+    nothingToAppeal: "Es gibt nichts mehr, wogegen Sie Einspruch einlegen können.",
+    characters: "{count} von {max} Zeichen",
   },
 
   community: {
@@ -188,6 +193,15 @@ export const webApp: WebAppMessages = {
     waitingApproval: "wartet auf Freigabe",
     friends: "Freunde",
     noFriends: "Noch keine Freunde",
+    browse: "Artikel durchsuchen",
+    topicsLabel: "Nach Thema filtern",
+    allTopics: "Alle Themen",
+    searchLabel: "Ihre Artikel durchsuchen",
+    sortLabel: "Sortieren nach",
+    sortNewest: "Neueste",
+    sortOldest: "Älteste",
+    sortTitle: "Titel (A–Z)",
+    noMatches: "Keine Artikel passen zu Ihrer Suche.",
   },
 
   write: {
@@ -204,6 +218,17 @@ export const webApp: WebAppMessages = {
     articleHint: "Lassen Sie zwischen Absätzen eine Leerzeile.",
     publishing: "Wird veröffentlicht…",
     publish: "Veröffentlichen",
+    missingTitle: "Fügen Sie einen Titel hinzu, um einen Entwurf zu speichern.",
+    words: { one: "{count} Wort", other: "{count} Wörter" },
+    topicHint: "Wählen Sie das Thema, das am besten zu Ihrem Artikel passt.",
+    tags: "Schlagwörter",
+    tagsHint:
+      "Bis zu {max} Schlagwörter, damit Mitglieder Ihren Artikel finden. Mit der Eingabetaste hinzufügen.",
+    addTag: "Schlagwort hinzufügen",
+    removeTag: "Schlagwort {tag} entfernen",
+    tagInvalid: "Verwenden Sie Kleinbuchstaben, Ziffern und Bindestriche (bis zu 30 Zeichen).",
+    saveDraft: "Entwurf speichern",
+    savingDraft: "Wird gespeichert…",
   },
 
   conversation: {
@@ -243,6 +268,12 @@ export const webApp: WebAppMessages = {
     saving: "Wird gespeichert…",
     continue: "Weiter",
     skip: "Vorerst überspringen",
+    progressLabel: "Fortschritt der Einrichtung",
+    progressName: "Name",
+    progressRole: "Rolle",
+    progressFinish: "Fertig",
+    choose: "Auswählen",
+    chosen: "Ausgewählt",
   },
 
   vehicle: {
@@ -380,6 +411,14 @@ export const webApp: WebAppMessages = {
     accept: "Annehmen",
     youDeclined: "Sie haben abgelehnt.",
     decline: "Ablehnen",
+    step: "Schritt {number}",
+    heroTitle: "Damit Sie schnell die Menschen erreichen, denen Sie vertrauen",
+    heroLede: "Folgen Sie im Notfall diesen Schritten. Alarme sind nie durch Ihren Tarif begrenzt.",
+    callTitle: "Rufen Sie zuerst die örtliche Notrufnummer an",
+    alertBody:
+      "Ihr Alarm geht an die Vertrauenskontakte, die Sie gewählt haben, und auf Wunsch an Anbieter mit Pannenhilfe in der Nähe. Sie können eventuell nicht reagieren. Rufen Sie deshalb den Notruf, wenn jemand in Gefahr ist.",
+    privacyNote:
+      "Ihr Standort wird nur mit einem Alarm geteilt, den Sie senden, und gelöscht, wenn der Alarm endet.",
   },
 
   incident: {
@@ -409,5 +448,13 @@ export const webApp: WebAppMessages = {
     autoClose:
       "Alarme enden automatisch um {time}. Ihr Standort wird gelöscht, wenn der Alarm endet.",
     back: "Zurück zum Notfall",
+    room: "Alarmdetails",
+    locationTitle: "Geteilter Standort",
+    accuracy: "Genau auf etwa {distance}",
+    locationAt: "Standort aktualisiert {time}",
+    noLocation: "Sie haben mit diesem Alarm keinen Standort geteilt.",
+    note: "Ihre Notiz",
+    notifiedCount: "{count} benachrichtigt",
+    noContacts: "Es wurden keine Vertrauenskontakte alarmiert.",
   },
 };

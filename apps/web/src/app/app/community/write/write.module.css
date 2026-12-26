@@ -1,0 +1,180 @@
+/* Write an article, after mockup #14: title and content in one big card with an editor frame
+   and a word count, topic and tags side by side, then a bar with the rules and the
+   save-draft and publish buttons. */
+
+.form {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-md);
+  min-width: 0;
+  padding: 24px 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.card > :global(.field) {
+  margin: 0;
+}
+
+@media (max-width: 599px) {
+  .card {
+    padding: 20px 18px;
+  }
+}
+
+.editor {
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.editor:focus-within {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.editorText {
+  display: block;
+  width: 100%;
+  min-height: 320px;
+  padding: 18px 22px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.editorText:focus {
+  outline: none;
+}
+
+.editorFoot {
+  margin: 0;
+  padding: 10px 22px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-sunken);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.pair {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 900px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.tagBox {
+  display: grid;
+  gap: 10px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: var(--color-text);
+  font-size: 15px;
+}
+
+.tagRemove {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.tagRemove:hover {
+  color: var(--color-text);
+}
+
+.tagRemove:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -3px;
+}
+
+.tagEntry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.tagEntry input {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.tagEntry button {
+  gap: 6px;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-lg);
+  padding: 18px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.rules {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 1 360px;
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+}
+
+.rules svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.barActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.barActions button {
+  gap: 8px;
+}
