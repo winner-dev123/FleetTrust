@@ -553,6 +553,10 @@ export const web: WebMessages = {
     emailInvalid: "Escribe un correo electrónico válido.",
     sendFailed: "No hemos podido enviar el enlace. Vuelve a intentarlo dentro de un momento.",
     popupFailed: "El inicio de sesión se canceló o falló. Vuelve a intentarlo.",
+    popupBlocked:
+      "Tu navegador bloqueó la ventana de inicio de sesión. Permite las ventanas emergentes para este sitio e inténtalo de nuevo, o usa el enlace por correo.",
+    popupClosed:
+      "La ventana de inicio de sesión se cerró antes de terminar. Inténtalo de nuevo cuando quieras.",
     sentTitle: "Revisa tu bandeja de entrada",
     sentBefore: "Hemos enviado un enlace de acceso a",
     sentAfter: "Ábrelo en este dispositivo.",

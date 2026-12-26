@@ -88,7 +88,8 @@ Do staging first, release to it, then repeat for production.
      - `ENABLE_EXPERIMENTAL_COREPACK=1`, so Vercel uses the pnpm version in `package.json`;
      - `NEXT_PUBLIC_APP_ENV` (`staging` or `production`);
      - `NEXT_PUBLIC_API_URL` (the API URL);
-     - `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_APP_ID`.
+     - `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_APP_ID`;
+     - optional `NEXT_PUBLIC_SIGN_IN_APPLE=true`, only after Sign in with Apple is enabled in Firebase Authentication (it needs an Apple Developer account). Without it the Apple button is hidden. Google sign-in only needs the Google provider enabled in Firebase Authentication.
 
      Add the website domain in Vercel, put the same origin in `web_origins` (tfvars) and `WEB_URL` (GitHub), and add it to Firebase Authentication's authorised domains. The `apphosting.*.yaml` files are only for the earlier App Hosting option.
 6. **GitHub environment.** In the repository settings, create the environment `staging` (or `production`) and add the variables below. For production, add **required reviewers** and limit deployments to `main`. Then set the repository variable `STAGING_ENABLED=true` (or `PRODUCTION_ENABLED=true`).

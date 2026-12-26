@@ -19,6 +19,11 @@ const webEnvSchema = z
     NEXT_PUBLIC_FIREBASE_API_KEY: z.string().min(1).optional(),
     NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: z.string().min(1).optional(),
     NEXT_PUBLIC_FIREBASE_APP_ID: z.string().min(1).optional(),
+    /**
+     * "true" once Sign in with Apple is configured in Firebase Authentication (it needs an Apple
+     * Developer account). Until then the button is hidden instead of failing.
+     */
+    NEXT_PUBLIC_SIGN_IN_APPLE: z.enum(["true", "false"]).optional(),
     /** Local only: talk to the Auth emulator (`pnpm emulators`). Refused when deployed. */
     NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST: z
       .string()
@@ -62,6 +67,7 @@ const webEnvSchema = z
         appId: env.NEXT_PUBLIC_FIREBASE_APP_ID,
         authEmulatorHost: env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST,
       },
+      signIn: { apple: env.NEXT_PUBLIC_SIGN_IN_APPLE === "true" },
     };
   });
 
@@ -80,4 +86,5 @@ export const webEnv: WebEnv = loadWebEnv({
   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
   NEXT_PUBLIC_FIREBASE_APP_ID: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
   NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST: process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST,
+  NEXT_PUBLIC_SIGN_IN_APPLE: process.env.NEXT_PUBLIC_SIGN_IN_APPLE,
 });

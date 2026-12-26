@@ -566,6 +566,10 @@ export const web: WebMessages = {
     sendFailed: "Wir konnten den Link nicht senden. Bitte versuchen Sie es gleich noch einmal.",
     popupFailed:
       "Die Anmeldung wurde abgebrochen oder ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    popupBlocked:
+      "Ihr Browser hat das Anmeldefenster blockiert. Erlauben Sie Pop-ups für diese Website und versuchen Sie es erneut, oder nutzen Sie den E-Mail-Link.",
+    popupClosed:
+      "Das Anmeldefenster wurde geschlossen, bevor Sie fertig waren. Versuchen Sie es erneut, wenn Sie bereit sind.",
     sentTitle: "Prüfen Sie Ihr Postfach",
     sentBefore: "Wir haben einen Anmeldelink gesendet an",
     sentAfter: "Öffnen Sie ihn auf diesem Gerät.",
