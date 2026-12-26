@@ -41,7 +41,7 @@ jobs:
       REDIS_SECRET: ${{ vars.REDIS_SECRET }}
       VPC_NETWORK: ${{ vars.VPC_NETWORK }}
       VPC_SUBNET: ${{ vars.VPC_SUBNET }}
-      CORS_ORIGINS: ${{ vars.WEB_URL }}
+      CORS_ORIGINS: ${{ vars.CORS_ORIGINS || vars.WEB_URL }}
       PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
       API_MIN_INSTANCES: "0"
       API_MAX_INSTANCES: "4"
