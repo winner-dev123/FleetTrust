@@ -15,6 +15,7 @@ import { AppleLogo, GoogleLogo } from "@/components/brand-logos";
 import { Button } from "@/components/button";
 import { TextField } from "@/components/field";
 import { Notice } from "@/components/feedback";
+import { webEnv } from "@/env";
 import { MfaChallenge } from "@/components/mfa-challenge";
 import { isMfaRequiredError } from "@/lib/admin";
 import { apiClient, firebaseAuth } from "@/lib/firebase";
@@ -34,12 +35,14 @@ type Status =
   | { kind: "sending" }
   | { kind: "sent"; email: string }
   | { kind: "error"; message: string }
+  | { kind: "socialError"; message: string }
   | { kind: "mfa"; pending: PendingMfa };
 
 /**
  * Minimal signup and sign-in (SRS FR-01): an email address or a Google/Apple account. No
  * password, no documents. The account is created on the first API call after sign-in. Laid out
- * after the sign-in mockup: one centred card on a soft, blurred photo.
+ * after the sign-in mockup: one centred card on a soft, blurred photo. Google and Apple open in
+ * a Firebase popup; Apple is shown only once it is configured (`NEXT_PUBLIC_SIGN_IN_APPLE`).
  */
 export default function SignInPage() {
   const router = useRouter();
@@ -76,6 +79,7 @@ export default function SignInPage() {
   }
 
   async function signInWith(provider: AuthProvider) {
+    setStatus({ kind: "idle" });
     try {
       await signInWithPopup(firebaseAuth(), provider);
       await finish();
@@ -85,7 +89,7 @@ export default function SignInPage() {
         setStatus({ kind: "mfa", pending: pendingMfa(error) });
         return;
       }
-      setStatus({ kind: "error", message: copy.web.signIn.popupFailed });
+      setStatus({ kind: "socialError", message: popupErrorMessage(error) });
     }
   }
 
@@ -156,17 +160,37 @@ export default function SignInPage() {
           <GoogleLogo size={22} />
           {copy.web.signIn.google}
         </Button>
-        <Button
-          variant="secondary"
-          block
-          className="btn--social"
-          onClick={() => void signInWith(apple)}
-        >
-          <AppleLogo size={22} />
-          {copy.web.signIn.apple}
-        </Button>
+        {webEnv.signIn.apple ? (
+          <Button
+            variant="secondary"
+            block
+            className="btn--social"
+            onClick={() => void signInWith(apple)}
+          >
+            <AppleLogo size={22} />
+            {copy.web.signIn.apple}
+          </Button>
+        ) : null}
       </div>
+      {status.kind === "socialError" ? (
+        <div className={styles("left")}>
+          <Notice tone="danger" live="assertive">
+            <p>{status.message}</p>
+          </Notice>
+        </div>
+      ) : null}
       <p className={styles("note")}>{copy.web.signIn.responsible}</p>
     </AuthCard>
   );
+}
+
+/** A clear message for the usual popup problems; anything else gets the general one. */
+function popupErrorMessage(error: unknown): string {
+  const code =
+    typeof error === "object" && error !== null && "code" in error ? String(error.code) : "";
+  if (code === "auth/popup-blocked") return copy.web.signIn.popupBlocked;
+  if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+    return copy.web.signIn.popupClosed;
+  }
+  return copy.web.signIn.popupFailed;
 }

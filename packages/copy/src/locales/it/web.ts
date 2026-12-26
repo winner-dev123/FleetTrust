@@ -551,6 +551,9 @@ export const web: WebMessages = {
     emailInvalid: "Inserisci un indirizzo email valido.",
     sendFailed: "Non siamo riusciti a inviare il link. Riprova tra un momento.",
     popupFailed: "L'accesso è stato annullato o non è riuscito. Riprova.",
+    popupBlocked:
+      "Il browser ha bloccato la finestra di accesso. Consenti i pop-up per questo sito e riprova, oppure usa il link via email.",
+    popupClosed: "La finestra di accesso è stata chiusa prima di finire. Riprova quando vuoi.",
     sentTitle: "Controlla la posta",
     sentBefore: "Abbiamo inviato un link di accesso a",
     sentAfter: "Aprilo su questo dispositivo.",

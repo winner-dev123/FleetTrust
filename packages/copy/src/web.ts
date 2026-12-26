@@ -546,6 +546,9 @@ export const web = {
     emailInvalid: "Enter a valid email address.",
     sendFailed: "We couldn't send the link. Please try again in a moment.",
     popupFailed: "Sign-in was cancelled or failed. Please try again.",
+    popupBlocked:
+      "Your browser blocked the sign-in window. Allow pop-ups for this site and try again, or use the email link.",
+    popupClosed: "The sign-in window was closed before you finished. Try again when you're ready.",
     sentTitle: "Check your inbox",
     sentBefore: "We sent a sign-in link to",
     sentAfter: "Open it on this device.",
