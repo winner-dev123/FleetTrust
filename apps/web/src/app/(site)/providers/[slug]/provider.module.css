@@ -199,6 +199,46 @@
   color: var(--color-text-muted);
 }
 
+.free {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: -6px 0 0;
+  color: var(--color-verified);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.benefits {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+}
+
+.benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+.benefits svg {
+  flex: none;
+  color: var(--color-text);
+}
+
+.benefits strong {
+  display: block;
+  color: var(--color-text);
+  font-size: 16px;
+}
+
 .contact {
   display: grid;
   gap: 12px;
@@ -254,13 +294,9 @@
 .cards {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: clamp(16px, 2vw, 24px);
   margin-top: clamp(28px, 4vw, 44px);
-}
-
-.cards:not(:has(.photos)) {
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
 }
 
 .panel {
@@ -273,7 +309,7 @@
   align-items: center;
   gap: 12px;
   margin: 0 0 6px;
-  font-size: 26px;
+  font-size: 24px;
   line-height: 1.2;
 }
 
@@ -350,9 +386,9 @@
 
 .branchRow {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: 12px;
+  gap: 4px 12px;
 }
 
 .branchRow > svg {
@@ -378,8 +414,8 @@
 }
 
 .branchRow .status {
+  grid-column: 2;
   font-size: 15px;
-  text-align: right;
 }
 
 .week {
@@ -436,15 +472,6 @@
 }
 
 @media (max-width: 420px) {
-  .branchRow {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .branchRow .status {
-    grid-column: 2;
-    text-align: left;
-  }
-
   .week {
     margin-left: 0;
   }
@@ -457,6 +484,19 @@
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
+}
+
+.noPhotos {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 36px 16px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 12px;
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  text-align: center;
 }
 
 .gallery li {
@@ -473,8 +513,7 @@
 }
 
 @media (max-width: 1200px) {
-  .cards,
-  .cards:not(:has(.photos)) {
+  .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -488,8 +527,7 @@
 }
 
 @media (max-width: 860px) {
-  .cards,
-  .cards:not(:has(.photos)) {
+  .cards {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -498,29 +536,69 @@
   }
 }
 
-/* --- Trust strip ----------------------------------------------------------------------- */
+/* --- Trust strip: the verification note, the publish date and a link, split by rules ----- */
 
 .trust {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
+  gap: 12px 0;
   margin-top: clamp(24px, 3vw, 36px);
-  padding-top: 18px;
-  border-top: 1px solid var(--color-border);
+  padding: 16px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
   color: var(--color-text-muted);
   font-size: 15px;
 }
 
-.trust p {
+.trust > * {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 0;
+  padding: 0 22px;
+}
+
+.trust > :first-child {
+  padding-left: 0;
+}
+
+.trust > * + * {
+  border-left: 1px solid var(--color-border);
+}
+
+.trustNote {
+  flex: 1 1 420px;
 }
 
 .trust svg {
   flex: none;
   color: var(--color-text);
+}
+
+.trustLink {
+  margin-left: auto;
+  padding-right: 0;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.trustLink svg {
+  color: currentcolor;
+}
+
+.trustLink:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .trust > * {
+    padding: 0;
+  }
+
+  .trust > * + * {
+    border-left: 0;
+  }
 }

@@ -485,8 +485,7 @@ export const web: WebMessages = {
     verificationNote:
       "La verifica significa che FleetTrust ha controllato i documenti per quella voce. Non è una raccomandazione né una valutazione di qualità, e non si può ottenere con un piano.",
     requestQuote: "Chiedi un preventivo",
-    quoteIntro:
-      "Di' a questo fornitore di cosa hai bisogno. Solo lui riceve la tua richiesta e decidi tu se accettare un preventivo.",
+    quoteIntro: "Di' a questo fornitore di cosa hai bisogno.",
     backToSearch: "Torna alla ricerca",
     vehicles: "Veicoli: {types}",
     services: "Servizi e prezzi indicativi",
@@ -506,6 +505,13 @@ export const web: WebMessages = {
     verifiedTitle: "Cosa ha verificato FleetTrust",
     today: "Oggi",
     photos: "Foto",
+    freeToAsk: "Chiedere è gratis e non sei obbligato ad accettare.",
+    onlyThemTitle: "Solo questo fornitore",
+    onlyThemBody: "La tua richiesta arriva a lui e a nessun altro.",
+    choiceTitle: "Decidi tu",
+    choiceBody: "Valuta il preventivo, poi accettalo o no.",
+    noPhotos: "Nessuna foto ancora.",
+    howVerification: "Come funziona la verifica",
     days: {
       mon: "Lunedì",
       tue: "Martedì",
@@ -633,7 +639,6 @@ export const web: WebMessages = {
     chosenPoint: "il punto scelto",
     hideMap: "Nascondi mappa",
     showMap: "Mostra mappa",
-    mapTeaser: "Guarda questi risultati su una mappa. I numeri corrispondono all'elenco.",
     resultCount: { one: "{count} risultato.", other: "{count} risultati." },
     resultCountSoFar: { one: "{count} risultato finora.", other: "{count} risultati finora." },
     findingPlace: "Ricerca del luogo…",
@@ -648,6 +653,12 @@ export const web: WebMessages = {
     pinLabel: "{name}, {distance}",
     loading: "Caricamento…",
     showMore: "Mostra altri risultati",
+    vehicleType: "Tipo di veicolo",
+    anyVehicle: "Tutti i veicoli",
+    moreFilters: "Altri filtri",
+    sortedBy: "Ordinati per pertinenza. I piani non cambiano mai l'ordine.",
+    mapLegend: "I numeri corrispondono all'elenco",
+    mapRadius: "Fornitori entro {km} km da {place}.",
   },
 
   searchPage: {

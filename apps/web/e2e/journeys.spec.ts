@@ -69,7 +69,7 @@ test("the home search suggests services, providers and places while typing", asy
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await expect(page).toHaveURL(/category=towing/);
   await expect(page).toHaveURL(/lat=-33\.93/);
-  await expect(page.getByRole("radio", { name: "Towing" })).toBeChecked();
+  await expect(page.getByLabel("Category")).toHaveValue("towing");
 
   // A provider opens the profile directly.
   await page.goto("/");
@@ -91,8 +91,7 @@ test("a visitor finds a provider, uses the map and sees what was verified", asyn
   await expect(page.getByText(INDICATIVE_PRICE_DISCLAIMER)).toBeVisible();
   await expect(results.getByText("Business registration: verified")).toBeVisible();
 
-  // The map repeats the list: numbered pins select the matching result.
-  await page.getByRole("button", { name: "Show map" }).click();
+  // The map sits beside the list: numbered pins select the matching result.
   const pin = page.getByRole("button", { name: /^1\. Acme Garage/ });
   await expect(pin).toHaveAttribute("aria-pressed", "false");
   await pin.click();

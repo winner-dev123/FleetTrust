@@ -2,7 +2,7 @@
 
 import { copy } from "@fleettrust/copy";
 import type { MapConfig } from "@fleettrust/types";
-import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
 import {
   fitZoom,
@@ -10,6 +10,7 @@ import {
   MAX_ZOOM,
   MIN_ZOOM,
   pan,
+  TILE_SIZE,
   tileUrl,
   toScreen,
   visibleTiles,
@@ -28,12 +29,14 @@ export interface MapPin {
 }
 
 const PAN_STEP = 120;
+const EARTH_CIRCUMFERENCE_M = 40_075_016.686;
 
 /**
  * Results map. It repeats the results list (the list is the accessible primary view): each
  * pin is a numbered terracotta marker (a button) that selects the matching list entry. Pan with
  * the direction buttons or by dragging; zoom with + and − (stacked in the corner, as in the
- * search mockup). Without a configured tile source it draws a soft grid.
+ * search mockup). Without a configured tile source it draws a soft grid. A shaded circle shows
+ * the search distance; `children` are overlays drawn on top (place label, legend, buttons).
  */
 export function ProviderMap({
   pins,
@@ -41,12 +44,17 @@ export function ProviderMap({
   selectedId,
   onSelect,
   config,
+  radiusKm,
+  children,
 }: {
   pins: readonly MapPin[];
   center: LngLat;
   selectedId: string | null;
   onSelect: (id: string) => void;
   config: MapConfig | null;
+  /** Search distance, drawn as a shaded circle around the centre. */
+  radiusKm?: number;
+  children?: ReactNode;
 }) {
   const frame = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 640, height: 360 });
@@ -101,6 +109,11 @@ export function ProviderMap({
   };
 
   const template = config?.tileUrl ?? null;
+  const centre = toScreen(center, viewport);
+  const metresPerPixel =
+    (EARTH_CIRCUMFERENCE_M * Math.cos((center.lat * Math.PI) / 180)) /
+    (TILE_SIZE * 2 ** current.zoom);
+  const radiusPx = radiusKm ? (radiusKm * 1000) / metresPerPixel : 0;
 
   return (
     <section aria-label={copy.web.map.label} className={cls("wrap")}>
@@ -131,6 +144,25 @@ export function ProviderMap({
         ) : (
           <div className={cls("grid")} aria-hidden="true" />
         )}
+
+        {radiusPx > 8 && radiusPx < 3000 ? (
+          <span
+            className={cls("radius")}
+            aria-hidden="true"
+            style={{
+              left: centre.x - radiusPx,
+              top: centre.y - radiusPx,
+              width: radiusPx * 2,
+              height: radiusPx * 2,
+            }}
+          />
+        ) : null}
+
+        <span
+          className={cls("centre")}
+          aria-hidden="true"
+          style={{ left: centre.x, top: centre.y }}
+        />
 
         {pins.map((pin) => {
           const { x, y } = toScreen(pin.location, viewport);
@@ -174,6 +206,7 @@ export function ProviderMap({
             −
           </button>
         </div>
+        {children}
         {config?.attribution && template ? (
           <span className={cls("attribution")}>{config.attribution}</span>
         ) : null}

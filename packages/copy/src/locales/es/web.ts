@@ -482,8 +482,7 @@ export const web: WebMessages = {
     verificationNote:
       "Verificación significa que FleetTrust comprobó los documentos de ese elemento. No es una recomendación ni una valoración de calidad, y no se puede comprar con un plan.",
     requestQuote: "Pedir presupuesto",
-    quoteIntro:
-      "Cuéntale a este proveedor lo que necesitas. Solo él recibe tu solicitud y tú decides si aceptas un presupuesto.",
+    quoteIntro: "Cuéntale a este proveedor lo que necesitas.",
     backToSearch: "Volver a la búsqueda",
     vehicles: "Vehículos: {types}",
     services: "Servicios y precios orientativos",
@@ -503,6 +502,13 @@ export const web: WebMessages = {
     verifiedTitle: "Qué verificó FleetTrust",
     today: "Hoy",
     photos: "Fotos",
+    freeToAsk: "Pedirlo es gratis y no estás obligado a aceptar.",
+    onlyThemTitle: "Solo este proveedor",
+    onlyThemBody: "Tu solicitud le llega a él y a nadie más.",
+    choiceTitle: "Tú decides",
+    choiceBody: "Compara el presupuesto y luego acéptalo o no.",
+    noPhotos: "Todavía no hay fotos.",
+    howVerification: "Cómo funciona la verificación",
     days: {
       mon: "Lunes",
       tue: "Martes",
@@ -628,7 +634,6 @@ export const web: WebMessages = {
     chosenPoint: "el punto elegido",
     hideMap: "Ocultar mapa",
     showMap: "Ver mapa",
-    mapTeaser: "Mira estos resultados en un mapa. Los números coinciden con la lista.",
     resultCount: { one: "{count} resultado.", other: "{count} resultados." },
     resultCountSoFar: {
       one: "{count} resultado por ahora.",
@@ -646,6 +651,12 @@ export const web: WebMessages = {
     pinLabel: "{name}, {distance}",
     loading: "Cargando…",
     showMore: "Ver más resultados",
+    vehicleType: "Tipo de vehículo",
+    anyVehicle: "Todos los vehículos",
+    moreFilters: "Más filtros",
+    sortedBy: "Ordenado por relevancia. Los planes nunca cambian el orden.",
+    mapLegend: "Los números coinciden con la lista",
+    mapRadius: "Proveedores a menos de {km} km de {place}.",
   },
 
   searchPage: {

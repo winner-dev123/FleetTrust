@@ -493,8 +493,7 @@ export const web: WebMessages = {
     verificationNote:
       "Verifizierung bedeutet, dass FleetTrust Dokumente zu diesem Punkt geprüft hat. Sie ist keine Empfehlung und keine Qualitätsbewertung, und Tarife können sie nicht kaufen.",
     requestQuote: "Angebot anfragen",
-    quoteIntro:
-      "Sagen Sie diesem Anbieter, was Sie brauchen. Nur er erhält Ihre Anfrage, und Sie entscheiden, ob Sie ein Angebot annehmen.",
+    quoteIntro: "Sagen Sie diesem Anbieter, was Sie brauchen.",
     backToSearch: "Zurück zur Suche",
     vehicles: "Fahrzeuge: {types}",
     services: "Leistungen und Richtpreise",
@@ -514,6 +513,13 @@ export const web: WebMessages = {
     verifiedTitle: "Was FleetTrust verifiziert hat",
     today: "Heute",
     photos: "Fotos",
+    freeToAsk: "Die Anfrage ist kostenlos und unverbindlich.",
+    onlyThemTitle: "Nur dieser Anbieter",
+    onlyThemBody: "Ihre Anfrage geht an ihn und an niemanden sonst.",
+    choiceTitle: "Sie behalten die Kontrolle",
+    choiceBody: "Prüfen Sie das Angebot und entscheiden Sie dann.",
+    noPhotos: "Noch keine Fotos hinzugefügt.",
+    howVerification: "So funktioniert die Verifizierung",
     days: {
       mon: "Montag",
       tue: "Dienstag",
@@ -646,7 +652,6 @@ export const web: WebMessages = {
     chosenPoint: "dem gewählten Punkt",
     hideMap: "Karte ausblenden",
     showMap: "Karte anzeigen",
-    mapTeaser: "Sehen Sie diese Ergebnisse auf einer Karte. Die Nummern entsprechen der Liste.",
     resultCount: { one: "{count} Ergebnis.", other: "{count} Ergebnisse." },
     resultCountSoFar: { one: "Bisher {count} Ergebnis.", other: "Bisher {count} Ergebnisse." },
     findingPlace: "Ort wird gesucht…",
@@ -662,6 +667,12 @@ export const web: WebMessages = {
     pinLabel: "{name}, {distance}",
     loading: "Wird geladen…",
     showMore: "Weitere Ergebnisse",
+    vehicleType: "Fahrzeugtyp",
+    anyVehicle: "Alle Fahrzeuge",
+    moreFilters: "Weitere Filter",
+    sortedBy: "Nach Relevanz sortiert. Tarife ändern die Reihenfolge nie.",
+    mapLegend: "Die Nummern entsprechen der Liste",
+    mapRadius: "Anbieter im Umkreis von {km} km um {place}.",
   },
 
   searchPage: {
