@@ -6,16 +6,18 @@ import { type FeatureSettingDto, formatDateTime } from "@fleettrust/types";
 import { type SubmitEvent, useState } from "react";
 
 import { Button } from "@/components/button";
-import { Checkbox, TextArea, TextField } from "@/components/field";
+import { TextArea, TextField } from "@/components/field";
 import { ErrorNotice, Loading, Notice } from "@/components/feedback";
-import { Card, PageHeader } from "@/components/layout";
+import { PageHeader } from "@/components/layout";
 import { useSession } from "@/lib/session";
 import { useLoad } from "@/lib/use-load";
 
+import { cx, Disc, ExtraIcon, Switch } from "../admin-ui";
+
 const t = copy.web.admin.features;
 
-/** One setting with an editor that fits its type (on/off, number, short text). */
-function SettingEditor({
+/** One setting as a row: icon, name and description, and an editor that fits its type. */
+function SettingRow({
   setting,
   onSaved,
 }: {
@@ -32,6 +34,7 @@ function SettingEditor({
       : typeof setting.defaultValue === "number"
         ? "number"
         : "text";
+  const headingId = `setting-${setting.key.replace(/[^a-z0-9_-]/gi, "-")}`;
 
   async function save(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -49,41 +52,67 @@ function SettingEditor({
     }
   }
 
+  const saveButton = (
+    <Button type="submit" variant="secondary" busy={busy}>
+      {t.save}
+    </Button>
+  );
+
   return (
-    <Card title={setting.label}>
-      <form className="stack" onSubmit={(event) => void save(event)}>
-        <p className="small" style={{ margin: 0 }}>
-          {setting.description}
-        </p>
-        {kind === "boolean" ? (
-          <Checkbox
-            label={t.on}
-            checked={value === true}
-            onChange={(event) => {
-              setValue(event.target.checked);
-            }}
-          />
-        ) : kind === "number" ? (
-          <TextField
-            label={t.value}
-            type="number"
-            value={typeof value === "number" ? String(value) : ""}
-            onChange={(event) => {
-              setValue(Number(event.target.value));
-            }}
-          />
-        ) : (
-          <TextArea
-            label={t.text}
-            hint={setting.editor?.emptyHint ?? t.emptyHint}
-            maxLength={setting.editor?.maxLength ?? 280}
-            value={typeof value === "string" ? value : ""}
-            onChange={(event) => {
-              setValue(event.target.value);
-            }}
-          />
-        )}
-        <p className="small muted" style={{ margin: 0 }}>
+    <li className={cx("setting")}>
+      <Disc icon={kind === "boolean" ? "sliders" : kind === "number" ? "chart" : "message"} />
+      <form
+        className={cx("settingBody")}
+        aria-labelledby={headingId}
+        onSubmit={(event) => void save(event)}
+      >
+        <div className={cx("settingTop")}>
+          <div className={cx("settingText")}>
+            <h2 id={headingId}>{setting.label}</h2>
+            <p>{setting.description}</p>
+          </div>
+          {kind === "boolean" ? (
+            <div className={cx("settingControls")}>
+              <Switch
+                label={setting.label}
+                stateText={value === true ? t.on : t.off}
+                checked={value === true}
+                onChange={(event) => {
+                  setValue(event.target.checked);
+                }}
+              />
+              {saveButton}
+            </div>
+          ) : null}
+        </div>
+        {kind === "number" ? (
+          <div className={cx("searchRow")}>
+            <TextField
+              label={t.value}
+              type="number"
+              value={typeof value === "number" ? String(value) : ""}
+              onChange={(event) => {
+                setValue(Number(event.target.value));
+              }}
+            />
+            {saveButton}
+          </div>
+        ) : null}
+        {kind === "text" ? (
+          <>
+            <TextArea
+              label={t.text}
+              hint={setting.editor?.emptyHint ?? t.emptyHint}
+              maxLength={setting.editor?.maxLength ?? 280}
+              value={typeof value === "string" ? value : ""}
+              onChange={(event) => {
+                setValue(event.target.value);
+              }}
+            />
+            <div>{saveButton}</div>
+          </>
+        ) : null}
+        <p className={cx("settingMeta")}>
           {[
             fill(t.default, { value: JSON.stringify(setting.defaultValue) }),
             setting.public ? t.public : t.serverOnly,
@@ -102,13 +131,8 @@ function SettingEditor({
             <p>{message.text}</p>
           </Notice>
         ) : null}
-        <div>
-          <Button type="submit" busy={busy}>
-            {t.save}
-          </Button>
-        </div>
       </form>
-    </Card>
+    </li>
   );
 }
 
@@ -121,22 +145,30 @@ export default function FeaturesPage() {
   const settings = useLoad(() => api.featureSettings(), "admin-features");
   return (
     <>
-      <PageHeader title={t.title} description={t.description} />
+      <PageHeader title={t.title} description={t.lede} />
       {settings.status === "loading" ? <Loading /> : null}
       {settings.status === "error" ? (
         <ErrorNotice error={settings.error} onRetry={settings.reload} />
       ) : null}
-      {settings.status === "ready"
-        ? settings.data.map((setting) => (
-            <SettingEditor
-              key={setting.key}
-              setting={setting}
-              onSaved={(saved) => {
-                settings.setData(settings.data.map((s) => (s.key === saved.key ? saved : s)));
-              }}
-            />
-          ))
-        : null}
+      {settings.status === "ready" ? (
+        <section className={cx("card")} aria-label={t.title}>
+          <ul className={cx("settingList")}>
+            {settings.data.map((setting) => (
+              <SettingRow
+                key={setting.key}
+                setting={setting}
+                onSaved={(saved) => {
+                  settings.setData(settings.data.map((s) => (s.key === saved.key ? saved : s)));
+                }}
+              />
+            ))}
+          </ul>
+          <p className={cx("strip")}>
+            <ExtraIcon name="info" size={22} />
+            <span className={cx("stripText")}>{t.description}</span>
+          </p>
+        </section>
+      ) : null}
     </>
   );
 }

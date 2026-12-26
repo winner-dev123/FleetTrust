@@ -7,12 +7,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { ErrorNotice, Loading, Notice } from "@/components/feedback";
+import { ErrorNotice, Loading } from "@/components/feedback";
 import { PageHeader } from "@/components/layout";
 import { canOpen, needsMfa, sectionFor } from "@/lib/admin";
 import { AdminContext } from "@/lib/admin-context";
 import { useSession } from "@/lib/session";
 import { useLoad } from "@/lib/use-load";
+
+import { cx, Disc } from "./admin-ui";
 
 const t = copy.web.admin.layout;
 
@@ -42,11 +44,17 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     content = (
       <>
         <PageHeader title={t.mfaTitle} />
-        <Notice tone="caution">
-          <p>
-            {t.mfaBody} <Link href="/app/admin/security">{t.mfaLink}</Link>.
-          </p>
-        </Notice>
+        <section className={cx("settingsCard")} aria-label={t.mfaTitle}>
+          <Disc extra="lock" size="large" tone="caution" />
+          <div className={cx("settingsBody")}>
+            <p>{t.mfaBody}</p>
+            <p>
+              <Link className="btn btn--primary" href="/app/admin/security">
+                {t.mfaLink}
+              </Link>
+            </p>
+          </div>
+        </section>
       </>
     );
   } else if (section && !canOpen(section, me.data.roles)) {
