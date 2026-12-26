@@ -114,6 +114,20 @@ test("sign-in returns you to the page that asked for it", async ({ page }) => {
   await expect(page.getByText("This request goes to Acme Garage only.")).toBeVisible();
 });
 
+test("a visitor signs in with Google in a popup", async ({ page }) => {
+  await page.goto("/sign-in");
+  // Apple stays hidden until it is configured in Firebase (NEXT_PUBLIC_SIGN_IN_APPLE).
+  await expect(page.getByRole("button", { name: "Continue with Apple" })).toHaveCount(0);
+  const popupOpened = page.waitForEvent("popup");
+  await page.getByRole("button", { name: "Continue with Google" }).click();
+  const popup = await popupOpened;
+  // The Auth emulator stands in for Google's account chooser.
+  await popup.getByText("Add new account").click();
+  await popup.getByText("Auto-generate user information").click();
+  await popup.getByText("Sign in with Google.com").click();
+  await expect(page).toHaveURL(/\/app(\/|$)/);
+});
+
 test("a new member sets up, requests a quote and accepts it", async ({ page }) => {
   await signIn(page, uniqueEmail("driver"));
   await expect(page).toHaveURL(/\/app$/);

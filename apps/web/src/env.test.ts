@@ -22,7 +22,13 @@ describe("loadWebEnv", () => {
         appId: undefined,
         authEmulatorHost: undefined,
       },
+      signIn: { apple: false },
     });
+  });
+
+  it("shows Sign in with Apple only when it is switched on", () => {
+    expect(loadWebEnv({ NEXT_PUBLIC_SIGN_IN_APPLE: "true" }).signIn.apple).toBe(true);
+    expect(loadWebEnv({ NEXT_PUBLIC_SIGN_IN_APPLE: "false" }).signIn.apple).toBe(false);
   });
 
   it("accepts a deployed configuration", () => {

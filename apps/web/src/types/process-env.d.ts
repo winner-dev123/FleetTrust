@@ -10,6 +10,7 @@ declare global {
       readonly NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN?: string;
       readonly NEXT_PUBLIC_FIREBASE_APP_ID?: string;
       readonly NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST?: string;
+      readonly NEXT_PUBLIC_SIGN_IN_APPLE?: "true" | "false";
     }
   }
 }
