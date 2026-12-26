@@ -1,0 +1,20 @@
+/* Indicative price inputs: a soft inset box with the fields in one row on wide screens. */
+
+fieldset[class].box {
+  margin: 0;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-surface-sunken) 45%, var(--color-surface));
+}
+
+.legend {
+  padding: 0 6px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: var(--space-md);
+  align-items: start;
+}

@@ -1,277 +1,291 @@
 "use client";
 
 import { copy, fill } from "@fleettrust/copy";
-import type { FleetDashboardDto, MyOrganization } from "@fleettrust/types";
-import Link from "next/link";
+import {
+  formatDate,
+  formatDateTime,
+  localizeFixed,
+  titleCase,
+  type FleetDashboardDto,
+  type FleetIncidentDto,
+  type MyOrganization,
+} from "@fleettrust/types";
 
 import { ButtonLink } from "@/components/button";
 import { Badge, ErrorNotice, Loading, Notice } from "@/components/feedback";
-import { Icon, type IconName } from "@/components/icon";
-import { formatDate, localizeFixed, titleCase } from "@fleettrust/types";
+import { Icon } from "@/components/icon";
+import { EmptyBox, Panel, Row, RowList, StatCard, StatGrid } from "@/components/ui";
 import { useSession } from "@/lib/session";
 import { useLoad } from "@/lib/use-load";
 
-import { cls, OrgHero, Panel, Shortcuts } from "./org-dashboard";
+import { cls, HomeHeader } from "./org-dashboard";
 
 const t = copy.web.org.fleet;
+const incidentText = copy.web.org.incidents;
 
-interface Kpi {
-  icon: IconName;
-  title: string;
-  value: number;
-  label: string;
-  note: string;
-  /** Where the tile leads; service requests have no fleet page yet, so that tile is not a link. */
-  href?: string;
-  /** "attention" when the main number needs action, "urgent" for open high-severity incidents. */
-  tone?: "attention" | "urgent";
-}
-
-/** Fleet command centre: the numbers that need attention, then maintenance, incidents, spending. */
+/** Fleet home: four headline numbers, then maintenance, incidents, fleet health and spending. */
 export function FleetOverview({ membership }: { membership: MyOrganization }) {
   const { api } = useSession();
   const orgId = membership.organization.id;
   const base = `/app/o/${orgId}`;
-  const dashboard = useLoad(() => api.fleetDashboard(orgId), `fleet-${orgId}`);
+  const data = useLoad(async () => {
+    const [dashboard, incidents] = await Promise.all([
+      api.fleetDashboard(orgId),
+      api.fleetIncidents(orgId, { status: "open" }).catch(() => null),
+    ]);
+    return { dashboard, incidents };
+  }, `fleet-${orgId}`);
   const canManageVehicles = membership.permissions.includes("vehicles.manage");
-  const vehiclesHref = canManageVehicles ? `${base}/vehicles` : base;
+  const vehiclesHref = canManageVehicles ? `${base}/vehicles` : null;
+  const name = membership.organization.name;
+  const dashboard = data.status === "ready" ? data.data.dashboard : null;
 
   return (
     <>
-      <OrgHero
+      <HomeHeader
         kicker={t.kicker}
-        title={membership.organization.name}
-        meta={
-          dashboard.status === "ready" ? (
-            <span>
-              {fill(t.window, {
-                days: dashboard.data.window.days,
-                from: formatDate(dashboard.data.window.from),
-                to: formatDate(dashboard.data.window.to),
-              })}
-              {dashboard.data.branchId ? ` · ${t.branchOnly}` : ""}
-            </span>
-          ) : (
-            <span>{t.description}</span>
-          )
+        title={fill(t.greeting, { name })}
+        documentTitle={name}
+        lede={
+          <p>
+            {dashboard
+              ? `${fill(t.window, {
+                  days: dashboard.window.days,
+                  from: formatDate(dashboard.window.from),
+                  to: formatDate(dashboard.window.to),
+                })}${dashboard.branchId ? ` · ${t.branchOnly}` : ""}`
+              : t.lede}
+          </p>
         }
-        actions={
+        side={
           canManageVehicles ? (
-            <ButtonLink href={`${base}/vehicles`}>{t.vehiclesAction}</ButtonLink>
+            <ButtonLink href={`${base}/vehicles`}>
+              <Icon name="car" size={18} />
+              {t.vehiclesAction}
+            </ButtonLink>
           ) : null
         }
       />
-      {dashboard.status === "loading" ? <Loading /> : null}
-      {dashboard.status === "error" ? (
-        <ErrorNotice error={dashboard.error} onRetry={dashboard.reload} />
+      {data.status === "loading" ? <Loading /> : null}
+      {data.status === "error" ? <ErrorNotice error={data.error} onRetry={data.reload} /> : null}
+      {dashboard ? (
+        <Overview
+          data={dashboard}
+          incidents={data.status === "ready" ? data.data.incidents : null}
+          base={base}
+          vehiclesHref={vehiclesHref}
+        />
       ) : null}
-      {dashboard.status === "ready" ? (
-        <Overview data={dashboard.data} base={base} vehiclesHref={vehiclesHref} />
-      ) : null}
-      <Shortcuts membership={membership} title={t.shortcuts} />
     </>
   );
 }
 
 function Overview({
   data,
+  incidents,
   base,
   vehiclesHref,
 }: {
   data: FleetDashboardDto;
+  incidents: readonly FleetIncidentDto[] | null;
   base: string;
-  vehiclesHref: string;
+  vehiclesHref: string | null;
 }) {
-  const kpis: Kpi[] = [
-    {
-      icon: "car",
-      title: t.vehicles,
-      value: data.vehicles.active,
-      label: t.vehiclesActive,
-      note: `${String(data.vehicles.withDriver)} ${t.vehiclesWithDriver}`,
-      href: vehiclesHref,
-    },
-    {
-      icon: "wrench",
-      title: t.maintenance,
-      value: data.maintenance.overdue,
-      label: t.overdue,
-      note: `${String(data.maintenance.dueSoon)} ${t.dueSoon}`,
-      href: vehiclesHref,
-      ...(data.maintenance.overdue > 0 ? { tone: "attention" as const } : {}),
-    },
-    {
-      icon: "shield",
-      title: t.documents,
-      value: data.documents.expired,
-      label: t.expired,
-      note: `${String(data.documents.expiringWithin30Days)} ${t.expiringSoon}`,
-      href: vehiclesHref,
-      ...(data.documents.expired > 0 ? { tone: "attention" as const } : {}),
-    },
-    {
-      icon: "alert",
-      title: t.incidents,
-      value: data.incidents.open,
-      label: t.incidentsOpen,
-      note: `${String(data.incidents.highSeverityOpen)} ${t.incidentsHigh}`,
-      href: `${base}/incidents`,
-      ...(data.incidents.highSeverityOpen > 0
-        ? { tone: "urgent" as const }
-        : data.incidents.open > 0
-          ? { tone: "attention" as const }
-          : {}),
-    },
-    {
-      icon: "tools",
-      title: t.requests,
-      value: data.serviceRequests.open,
-      label: t.requestsOpen,
-      note: `${String(data.serviceRequests.accepted)} ${t.requestsAccepted}`,
-    },
-  ];
-
+  const due = data.maintenance.overdue + data.maintenance.dueSoon;
+  const kinds = data.incidents.byKind.filter((entry) => entry.count > 0);
   return (
     <>
-      <section aria-labelledby="fleet-kpis">
-        <h2 id="fleet-kpis" className="visually-hidden">
-          {t.description}
-        </h2>
-        <ul className={cls("kpis")}>
-          {kpis.map((kpi) => {
-            const body = (
-              <>
-                <span className={cls("kpiHead")}>
-                  <span className={cls("kpiIcon")}>
-                    <Icon name={kpi.icon} size={18} />
-                  </span>
-                  {kpi.title}
-                </span>
-                <span className={cls("kpiValue")}>
-                  {kpi.value} <span className={cls("kpiLabel")}>{kpi.label}</span>
-                </span>
-                <span className={cls("kpiNote")}>{kpi.note}</span>
-              </>
-            );
-            return (
-              <li key={kpi.title}>
-                {kpi.href ? (
-                  <Link className={cls("kpi")} href={kpi.href} data-tone={kpi.tone}>
-                    {body}
-                  </Link>
-                ) : (
-                  <div className={cls("kpi")} data-tone={kpi.tone}>
-                    {body}
-                  </div>
-                )}
-              </li>
-            );
+      <StatGrid label={t.atAGlance}>
+        <StatCard
+          label={t.statVehicles}
+          value={data.vehicles.active}
+          detail={fill(t.statVehiclesDetail, { count: data.vehicles.withDriver })}
+          icon="car"
+          tone="neutral"
+          {...(vehiclesHref ? { href: vehiclesHref } : {})}
+        />
+        <StatCard
+          label={t.statMaintenance}
+          value={due}
+          detail={fill(t.statMaintenanceDetail, {
+            overdue: data.maintenance.overdue,
+            soon: data.maintenance.dueSoon,
           })}
-        </ul>
-      </section>
+          icon="wrench"
+          tone={due > 0 ? "caution" : "good"}
+          {...(vehiclesHref ? { href: vehiclesHref } : {})}
+        />
+        <StatCard
+          label={t.statIncidents}
+          value={data.incidents.open}
+          detail={fill(t.statIncidentsDetail, { count: data.incidents.highSeverityOpen })}
+          icon="flag"
+          tone={data.incidents.open > 0 ? "caution" : "good"}
+          href={`${base}/incidents`}
+        />
+        <StatCard
+          label={t.statRequests}
+          value={data.serviceRequests.open}
+          detail={fill(t.statRequestsDetail, { count: data.serviceRequests.accepted })}
+          icon="tools"
+        />
+      </StatGrid>
 
-      <div className={cls("columns")}>
-        <Panel id="fleet-health" icon="wrench" title={t.health}>
-          <MaintenanceHealth maintenance={data.maintenance} />
+      <div className={cls("panels")}>
+        <Panel
+          id="fleet-attention"
+          title={t.attention}
+          {...(vehiclesHref
+            ? { action: { href: vehiclesHref, label: t.seeAll, hint: t.attention } }
+            : {})}
+        >
+          {data.maintenance.items.length === 0 ? (
+            <EmptyBox icon="wrench">
+              <p>{t.attentionEmpty}</p>
+            </EmptyBox>
+          ) : (
+            <RowList>
+              {data.maintenance.items.slice(0, 4).map((item) => (
+                <Row
+                  key={item.scheduleId}
+                  href={`/app/vehicles/${item.vehicle.id}`}
+                  icon="wrench"
+                  tone="neutral"
+                  title={item.title}
+                  detail={item.vehicle.name}
+                  meta={
+                    [
+                      item.nextDueOn ? formatDate(item.nextDueOn) : null,
+                      item.nextDueKm !== null ? fill(t.km, { km: item.nextDueKm }) : null,
+                    ]
+                      .filter(Boolean)
+                      .join(` ${t.or} `) || undefined
+                  }
+                  trailing={
+                    <Badge tone="caution">
+                      {item.status === "overdue" ? t.statusOverdue : t.statusDueSoon}
+                    </Badge>
+                  }
+                />
+              ))}
+            </RowList>
+          )}
         </Panel>
+
         <Panel
           id="fleet-incidents"
-          icon="alert"
-          title={t.byKind}
-          link={{ href: `${base}/incidents`, label: t.seeIncidents }}
+          title={t.openIncidents}
+          footer={{ href: `${base}/incidents`, label: t.seeIncidents }}
         >
-          <IncidentKinds incidents={data.incidents} />
-        </Panel>
-      </div>
-
-      {data.maintenance.items.length > 0 ? (
-        <Panel id="fleet-attention" icon="clock" title={t.attention}>
-          <div className="table-wrap" tabIndex={0} role="region" aria-label={t.attention}>
-            <table className={`table ${cls("table")}`}>
-              <caption className="visually-hidden">{t.attention}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{t.vehicle}</th>
-                  <th scope="col">{t.item}</th>
-                  <th scope="col">{t.due}</th>
-                  <th scope="col">{t.status}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.maintenance.items.map((item) => (
-                  <tr key={item.scheduleId}>
-                    <td>
-                      <Link href={`/app/vehicles/${item.vehicle.id}`}>{item.vehicle.name}</Link>
-                    </td>
-                    <td>{item.title}</td>
-                    <td>
-                      {[
-                        item.nextDueOn ? formatDate(item.nextDueOn) : null,
-                        item.nextDueKm !== null ? fill(t.km, { km: item.nextDueKm }) : null,
-                      ]
-                        .filter(Boolean)
-                        .join(` ${t.or} `) || "—"}
-                    </td>
-                    <td>
-                      <Badge tone="caution">
-                        {item.status === "overdue" ? t.statusOverdue : t.statusDueSoon}
-                      </Badge>
-                    </td>
-                  </tr>
+          {incidents && incidents.length > 0 ? (
+            <RowList>
+              {incidents.slice(0, 3).map((incident) => (
+                <Row
+                  key={incident.id}
+                  icon="flag"
+                  tone={incident.severity === "high" ? "caution" : "neutral"}
+                  title={titleCase(incident.kind)}
+                  detail={[incident.vehicle.name, incident.location].filter(Boolean).join(" · ")}
+                  meta={formatDateTime(incident.occurredAt)}
+                  trailing={
+                    <Badge tone={incident.severity === "high" ? "caution" : "neutral"}>
+                      {titleCase(incident.severity)}
+                    </Badge>
+                  }
+                />
+              ))}
+            </RowList>
+          ) : (
+            <EmptyBox icon="flag">
+              <p>{t.openIncidentsEmpty}</p>
+            </EmptyBox>
+          )}
+          {kinds.length > 0 ? (
+            <div className={cls("kinds")}>
+              <h3>{t.byKind}</h3>
+              <ul>
+                {kinds.map((entry) => (
+                  <li key={entry.kind}>
+                    {titleCase(entry.kind)} <strong>{entry.count}</strong>
+                  </li>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </ul>
+            </div>
+          ) : null}
         </Panel>
-      ) : null}
 
-      <Panel id="fleet-spending" icon="fuel" title={t.spending}>
-        <Notice tone="caution">
-          <p className="small">{localizeFixed(data.spending.disclaimer)}</p>
-        </Notice>
-        {data.spending.lines.length === 0 ? (
-          <p className={cls("empty")}>{t.noSpending}</p>
-        ) : (
-          <div className={cls("spendLines")}>
-            {data.spending.lines.map((line) => {
-              const largest = Math.max(...line.byCategory.map((entry) => Number(entry.total)), 0);
-              return (
-                <div key={line.currency} className={cls("spendLine")}>
-                  <p className={cls("spendTotal")}>
-                    {fill(t.spendingTotal, { currency: line.currency, total: line.total })}{" "}
-                    <span className="small muted">
+        <Panel id="fleet-health" title={t.health}>
+          <MaintenanceHealth maintenance={data.maintenance} />
+          <h3 className={cls("subTitle")}>{t.documents}</h3>
+          <RowList>
+            <Row
+              icon="file"
+              tone={data.documents.expired > 0 ? "caution" : "good"}
+              title={t.expired}
+              trailing={<strong className={cls("count")}>{data.documents.expired}</strong>}
+            />
+            <Row
+              icon="calendar"
+              tone="neutral"
+              title={t.expiringSoon}
+              trailing={
+                <strong className={cls("count")}>{data.documents.expiringWithin30Days}</strong>
+              }
+            />
+          </RowList>
+        </Panel>
+
+        <Panel id="fleet-spending" title={t.spending}>
+          <p className={cls("disclaimer")}>{localizeFixed(data.spending.disclaimer)}</p>
+          {data.spending.lines.length === 0 ? (
+            <EmptyBox icon="fuel">
+              <p>{t.noSpending}</p>
+            </EmptyBox>
+          ) : (
+            <div className={cls("spendLines")}>
+              {data.spending.lines.map((line) => {
+                const largest = Math.max(...line.byCategory.map((entry) => Number(entry.total)), 0);
+                return (
+                  <div key={line.currency}>
+                    <p className={cls("spendTotal")}>
+                      {fill(t.spendingTotal, { currency: line.currency, total: line.total })}
+                    </p>
+                    <p className={cls("spendSources")}>
                       {fill(t.spendingSources, {
                         expenses: line.bySource.expenses,
                         serviceRecords: line.bySource.serviceRecords,
                       })}
-                    </span>
-                  </p>
-                  <ul className={cls("bars")}>
-                    {line.byCategory.map((entry) => (
-                      <li key={entry.category}>
-                        <span className={cls("barLabel")}>
-                          {fill(t.spendingCategory, {
-                            category: titleCase(entry.category),
-                            total: entry.total,
-                          })}
-                        </span>
-                        <span className={cls("barTrack")} aria-hidden="true">
-                          <span
-                            className={cls("barFill")}
-                            style={{
-                              width: `${String(largest > 0 ? (Number(entry.total) / largest) * 100 : 0)}%`,
-                            }}
-                          />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </Panel>
+                    </p>
+                    <ul className={cls("bars")}>
+                      {line.byCategory.map((entry) => (
+                        <li key={entry.category}>
+                          <span className={cls("barLabel")}>
+                            {fill(t.spendingCategory, {
+                              category: titleCase(entry.category),
+                              total: entry.total,
+                            })}
+                          </span>
+                          <span className={cls("bar")} aria-hidden="true">
+                            <span
+                              className={cls("barValue")}
+                              style={{
+                                width: `${String(largest > 0 ? (Number(entry.total) / largest) * 100 : 0)}%`,
+                              }}
+                            />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </Panel>
+      </div>
+      <Notice>
+        <p className="small">{incidentText.description}</p>
+      </Notice>
     </>
   );
 }
@@ -288,7 +302,13 @@ function MaintenanceHealth({ maintenance }: { maintenance: FleetDashboardDto["ma
     { key: "unknown", label: t.healthUnknown, value: maintenance.unknown },
   ];
   const total = segments.reduce((sum, segment) => sum + segment.value, 0);
-  if (total === 0) return <p className={cls("empty")}>{t.healthEmpty}</p>;
+  if (total === 0) {
+    return (
+      <EmptyBox icon="wrench">
+        <p>{t.healthEmpty}</p>
+      </EmptyBox>
+    );
+  }
   return (
     <>
       <div className={cls("health")} aria-hidden="true">
@@ -313,29 +333,5 @@ function MaintenanceHealth({ maintenance }: { maintenance: FleetDashboardDto["ma
         ))}
       </ul>
     </>
-  );
-}
-
-/** Incidents in the period by kind, as labelled bars in one colour. */
-function IncidentKinds({ incidents }: { incidents: FleetDashboardDto["incidents"] }) {
-  const kinds = incidents.byKind.filter((entry) => entry.count > 0);
-  if (kinds.length === 0) return <p className={cls("empty")}>{t.byKindEmpty}</p>;
-  const largest = Math.max(...kinds.map((entry) => entry.count));
-  return (
-    <ul className={cls("bars")}>
-      {kinds.map((entry) => (
-        <li key={entry.kind}>
-          <span className={cls("barLabel")}>
-            {titleCase(entry.kind)} <strong>{entry.count}</strong>
-          </span>
-          <span className={cls("barTrack")} aria-hidden="true">
-            <span
-              className={cls("barFill")}
-              style={{ width: `${String((entry.count / largest) * 100)}%` }}
-            />
-          </span>
-        </li>
-      ))}
-    </ul>
   );
 }

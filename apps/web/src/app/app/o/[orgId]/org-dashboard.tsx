@@ -1,11 +1,6 @@
 "use client";
 
-import type { MyOrganization } from "@fleettrust/types";
-import Link from "next/link";
 import type { ReactNode } from "react";
-
-import { Icon, type IconName } from "@/components/icon";
-import { appNavigation } from "@/lib/nav";
 
 import styles from "./org-dashboard.module.css";
 
@@ -16,113 +11,45 @@ export const cls = (...names: (string | false | null | undefined)[]): string =>
     .map((name) => styles[name] ?? "")
     .join(" ");
 
-/** The hero card at the top of an organization dashboard. */
-export function OrgHero({
+/**
+ * The greeting at the top of an organization home: a small kicker, the serif greeting with the
+ * organization's name, a lede, and status or actions on the right.
+ */
+export function HomeHeader({
   kicker,
   title,
-  meta,
-  actions,
+  documentTitle,
+  lede,
+  side,
 }: {
   kicker: string;
   title: string;
-  meta?: ReactNode;
-  actions?: ReactNode;
+  documentTitle: string;
+  lede: ReactNode;
+  side?: ReactNode;
 }) {
   return (
-    <header className={cls("hero")}>
-      <title>{`${title} · FleetTrust`}</title>
+    <header className={`page-header ${cls("header")}`}>
+      <title>{`${documentTitle} · FleetTrust`}</title>
       <div>
-        <p className={cls("kicker")}>{kicker}</p>
-        <h1>{title}</h1>
-        {meta ? <div className={cls("meta")}>{meta}</div> : null}
+        <p className="page-header__eyebrow">{kicker}</p>
+        <h1>
+          {title}
+          <span className={cls("dot")} aria-hidden="true" />
+        </h1>
+        <div className={`muted page-header__lede ${cls("lede")}`}>{lede}</div>
       </div>
-      {actions ? <div className={cls("heroActions")}>{actions}</div> : null}
+      {side ? <div className={cls("headerSide")}>{side}</div> : null}
     </header>
   );
 }
 
-/** A dashboard panel with an icon heading and an optional link. */
-export function Panel({
-  id,
-  icon,
-  title,
-  link,
-  children,
-  className,
-}: {
-  id: string;
-  icon: IconName;
-  title: string;
-  link?: { href: string; label: string };
-  children: ReactNode;
-  className?: string;
-}) {
+/** A horizontal progress bar; the words next to it carry the value for assistive technology. */
+export function ProgressBar({ value, max }: { value: number; max: number }) {
+  const share = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
   return (
-    <section className={`${cls("panel")} ${className ?? ""}`} aria-labelledby={id}>
-      <div className={cls("panelHead")}>
-        <h2 id={id}>
-          <span className={cls("panelIcon")}>
-            <Icon name={icon} size={18} />
-          </span>
-          {title}
-        </h2>
-        {link ? (
-          <Link className={cls("panelLink")} href={link.href}>
-            {link.label}
-          </Link>
-        ) : null}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-const SHORTCUT_ICONS: Record<string, IconName> = {
-  profile: "building",
-  branches: "pin",
-  services: "tools",
-  inquiries: "message",
-  vehicles: "car",
-  incidents: "alert",
-  jobs: "user",
-  members: "user",
-  usage: "monitor",
-};
-
-/**
- * Shortcut tiles to the organization's other pages: the same items (and permission checks) as
- * the side navigation, without the overview itself.
- */
-export function Shortcuts({ membership, title }: { membership: MyOrganization; title: string }) {
-  const base = `/app/o/${membership.organization.id}`;
-  const items =
-    appNavigation([membership], { isStaff: false })
-      .at(1)
-      ?.items.filter((item) => item.href !== base) ?? [];
-  if (items.length === 0) return null;
-  return (
-    <section aria-labelledby="org-shortcuts">
-      <h2 id="org-shortcuts" className={cls("sectionTitle")}>
-        {title}
-      </h2>
-      <ul className={cls("shortcuts")}>
-        {items.map((item) => (
-          <li key={item.href}>
-            <Link className={cls("shortcut")} href={item.href}>
-              <span className={cls("shortcutIcon")}>
-                <Icon
-                  name={SHORTCUT_ICONS[item.href.slice(base.length + 1)] ?? "arrow"}
-                  size={18}
-                />
-              </span>
-              <span>{item.label}</span>
-              <span className={cls("arrow")}>
-                <Icon name="arrow" size={16} />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <span className={cls("bar")} aria-hidden="true">
+      <span className={cls("barValue")} style={{ width: `${String(share)}%` }} />
+    </span>
   );
 }

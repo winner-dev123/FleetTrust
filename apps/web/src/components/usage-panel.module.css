@@ -1,0 +1,218 @@
+/* Plan usage, after the plan usage mockup (#31): one card per limit with a big figure and a bar,
+   then the plan card. */
+
+.panel {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.groupHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px var(--space-lg);
+}
+
+.groupHead h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.groupHead p {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 24px 26px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.disc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-verified) 13%, var(--color-surface));
+  color: var(--color-verified);
+}
+
+.disc:not([data-level]) {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+}
+
+.disc[data-level="mid"],
+.disc[data-level="high"] {
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.figure {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+
+.used {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: 46px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.limit {
+  font-size: 22px;
+  color: var(--color-text-muted);
+}
+
+.text {
+  font-size: 15px;
+}
+
+.percent {
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+}
+
+.meter {
+  width: 100%;
+  height: 12px;
+  margin: 10px 0 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-surface-sunken);
+  appearance: none;
+}
+
+.meter::-webkit-meter-bar {
+  height: 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-surface-sunken);
+}
+
+.meter::-webkit-meter-optimum-value,
+.meter::-webkit-meter-suboptimum-value,
+.meter::-webkit-meter-even-less-good-value {
+  border-radius: 999px;
+  background: var(--color-verified);
+}
+
+.meter::-moz-meter-bar {
+  border-radius: 999px;
+  background: var(--color-verified);
+}
+
+.meter[data-level="mid"]::-webkit-meter-optimum-value,
+.meter[data-level="mid"]::-webkit-meter-suboptimum-value,
+.meter[data-level="mid"]::-webkit-meter-even-less-good-value,
+.meter[data-level="high"]::-webkit-meter-optimum-value,
+.meter[data-level="high"]::-webkit-meter-suboptimum-value,
+.meter[data-level="high"]::-webkit-meter-even-less-good-value {
+  background: var(--color-primary);
+}
+
+.meter[data-level="mid"]::-moz-meter-bar,
+.meter[data-level="high"]::-moz-meter-bar {
+  background: var(--color-primary);
+}
+
+.note {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* The plan: shield disc, name and activation, then what plans can and can't change. */
+.plan {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-md) var(--space-lg);
+  align-items: start;
+  padding: 24px 26px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-e1);
+}
+
+.planIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.planText h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.planText p {
+  margin: 6px 0 0;
+  color: var(--color-text-muted);
+}
+
+.planNote {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface-sunken));
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.planNote svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-text-muted);
+}

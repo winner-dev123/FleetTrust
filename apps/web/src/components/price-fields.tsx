@@ -6,6 +6,7 @@ import { PRICE_UNITS } from "@fleettrust/types";
 import { isPriceUnit, PRICE_TYPE_LABELS, type PriceDraft } from "@/lib/price";
 
 import { SelectField, TextField } from "./field";
+import styles from "./price-fields.module.css";
 
 const UNIT_TEXT: Record<(typeof PRICE_UNITS)[number], string> = {
   job: "per job",
@@ -32,9 +33,9 @@ export function PriceFields({
     onChange({ ...value, ...change });
   };
   return (
-    <fieldset className="field">
-      <legend className="field__label">{copy.web.price.legend}</legend>
-      <div className="grid">
+    <fieldset className={`field ${styles["box"] ?? ""}`}>
+      <legend className={`field__label ${styles["legend"] ?? ""}`}>{copy.web.price.legend}</legend>
+      <div className={styles["grid"]}>
         <SelectField
           label={copy.web.price.type}
           required
