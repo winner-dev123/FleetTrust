@@ -147,7 +147,7 @@ export default function OnboardingPage() {
       </header>
 
       <form className={cls("form")} onSubmit={(event) => void submit(event)} noValidate>
-        <section className={cls("card", "nameCard")} aria-labelledby="step-name">
+        <section className={cls("card", "nameCard")}>
           <h2 id="step-name">{t.stepName}</h2>
           <TextField
             label={t.displayName}

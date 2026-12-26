@@ -239,7 +239,7 @@
   height: 40px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
-  color: var(--color-primary);
+  color: color-mix(in srgb, var(--color-primary) 78%, var(--color-text));
   font-size: 14px;
   font-weight: 600;
 }
