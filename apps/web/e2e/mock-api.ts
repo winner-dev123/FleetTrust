@@ -1082,7 +1082,7 @@ route("GET", "/v1/me/sanctions", true, () => ({ schema: z.array(sanctionSchema),
 route("GET", "/v1/me/appeals", true, () => ({ schema: z.array(moderationAppealSchema), body: [] }));
 route("GET", "/v1/me/inbox", true, () => ({
   schema: inboxSchema,
-  body: { notifications: [], unreadNotifications: 0, unreadConversations: 0 },
+  body: { notifications: [], unreadNotifications: 0, unreadConversations: 0, unreadMessages: 0 },
 }));
 route("GET", "/v1/conversations", true, () => ({ schema: z.array(conversationSchema), body: [] }));
 route("GET", "/v1/me/articles", true, () => ({ schema: z.array(z.unknown()), body: [] }));

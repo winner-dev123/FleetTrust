@@ -276,6 +276,35 @@ describe("WebSocket delivery", () => {
     await new Promise((resolve) => wrong.once("error", resolve));
   });
 
+  it("passes typing to the others in the conversation, throttled, and never echoes it", async () => {
+    const a = await person("ty-a");
+    const b = await person("ty-b");
+    await befriend(a, b);
+    const conv = await direct(a, b);
+    const aSocket = await Client.signedIn("ty-a");
+    const bSocket = await Client.signedIn("ty-b");
+
+    // Not subscribed yet: ignored.
+    aSocket.send({ type: "typing", conversationId: conv.id });
+    await aSocket.subscribe(conv.id, 0);
+    await bSocket.subscribe(conv.id, 0);
+
+    aSocket.send({ type: "typing", conversationId: conv.id });
+    aSocket.send({ type: "typing", conversationId: conv.id });
+    expect(await bSocket.next((f) => f.type === "typing")).toEqual({
+      type: "typing",
+      conversationId: conv.id,
+      name: null,
+    });
+    // The second one came within the throttle window, and A never hears its own.
+    await say(a, conv.id, "after typing");
+    await bSocket.next((f) => f.type === "message");
+    expect(bSocket.frames.filter((f) => f.type === "typing")).toEqual([]);
+    expect(aSocket.frames.filter((f) => f.type === "typing")).toEqual([]);
+    await aSocket.close();
+    await bSocket.close();
+  });
+
   it("delivers live, replays exactly the missed messages after reconnecting, and shares receipts", async () => {
     const a = await person("w1-a");
     const b = await person("w1-b");
@@ -770,11 +799,14 @@ describe("notifications", () => {
 
     const unread = (await b.get("/v1/me/inbox").expect(200)).body as InboxDto;
     expect(unread.unreadConversations).toBe(1);
+    // At least the two messages above are unread, all in that one conversation.
+    expect(unread.unreadMessages).toBeGreaterThanOrEqual(2);
     await b.post("/v1/me/notifications/read-all").expect(204);
     await b.post(`/v1/conversations/${conv.id}/read`, { seq: 99 }).expect(200);
     expect((await b.get("/v1/me/inbox").expect(200)).body).toMatchObject({
       unreadNotifications: 0,
       unreadConversations: 0,
+      unreadMessages: 0,
     });
     await b.post("/v1/me/devices/unregister", { fid: "fid-n1-b-00000000000" }).expect(204);
     await bSocket.close();
