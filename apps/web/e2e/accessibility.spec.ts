@@ -78,21 +78,28 @@ test("public pages keep AA contrast in the dark theme", async ({ page }) => {
 });
 
 /**
- * Checks one signed-in page in its own tab of the same signed-in browser context. Firefox on CI
- * crashed ("Page crashed") when one tab ran axe over many pages in a row; a fresh tab per page
- * keeps each run small, and the step name says which page failed.
+ * Checks one signed-in page in its own tab of the same signed-in browser context, so the step name
+ * says which page failed. Firefox on CI now and then crashes a tab's content process while axe
+ * runs ("Page crashed"), on main as well as on branches and on different pages each time; only
+ * that crash is retried, in a new tab, at most three times. Real findings fail at once.
  */
 async function checkInFreshTab(page: Page, path: string, label = path) {
   await test.step(label, async () => {
-    const tab = await page.context().newPage();
-    try {
-      await tab.goto(path);
-      await expect(tab.locator("main h1").first()).toBeVisible();
-      await expect(tab.getByText(/^Loading/)).toHaveCount(0);
-      await expectAccessible(tab, label);
-      await expectNoHorizontalScroll(tab, label);
-    } finally {
-      await tab.close();
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      const tab = await page.context().newPage();
+      try {
+        await tab.goto(path);
+        await expect(tab.locator("main h1").first()).toBeVisible();
+        await expect(tab.getByText(/^Loading/)).toHaveCount(0);
+        await expectAccessible(tab, label);
+        await expectNoHorizontalScroll(tab, label);
+        return;
+      } catch (error) {
+        const crashed = error instanceof Error && error.message.includes("Page crashed");
+        if (!crashed || attempt === 3) throw error;
+      } finally {
+        await tab.close().catch(() => undefined);
+      }
     }
   });
 }
