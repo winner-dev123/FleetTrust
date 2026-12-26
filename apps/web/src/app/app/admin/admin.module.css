@@ -449,7 +449,7 @@
   background: color-mix(in srgb, var(--color-primary) 13%, var(--color-surface));
   font-size: 14px;
   font-weight: 600;
-  color: var(--color-primary);
+  color: color-mix(in srgb, var(--color-primary) 78%, var(--color-text));
 }
 
 /* A coloured dot before a role name; the name carries the meaning. */
