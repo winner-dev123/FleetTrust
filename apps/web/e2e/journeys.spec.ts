@@ -144,6 +144,24 @@ test("a new member's article waits for a moderator, and the page says so", async
   await expect(page.getByText("Checking tyres before a long trip")).toBeVisible();
 });
 
+test("unread messages show on the messages icon, and a friend request is answered in the inbox", async ({
+  page,
+}) => {
+  await signIn(page, uniqueEmail("social"));
+  await page.goto("/app");
+  // The top bar's messages icon carries the number (read out after the name).
+  await expect(
+    page.getByRole("link", { name: "Messages 3 unread messages" }).first(),
+  ).toBeVisible();
+
+  await page.goto("/app/messages");
+  const requests = page.getByRole("region", { name: "Friend requests" });
+  await expect(requests.getByText("Robin Courier", { exact: true })).toBeVisible();
+  await requests.getByRole("button", { name: /^Accept\b.*Robin Courier/ }).click();
+  await expect(page.getByText("You and Robin Courier are now friends.")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Friend requests" })).toHaveCount(0);
+});
+
 test("a new member sets up, requests a quote and accepts it", async ({ page }) => {
   await signIn(page, uniqueEmail("driver"));
   await expect(page).toHaveURL(/\/app$/);

@@ -75,6 +75,11 @@ export const web = {
   },
 
   shell: {
+    unreadMessages: { one: "{count} unread message", other: "{count} unread messages" },
+    unreadNotifications: {
+      one: "{count} unread notification",
+      other: "{count} unread notifications",
+    },
     findServices: "Find services",
     signOut: "Sign out",
     loadingAccount: "Loading your account…",

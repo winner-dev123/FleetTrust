@@ -837,10 +837,12 @@ export class NotificationsService {
       .select({ n: sql<number>`count(*)::int` })
       .from(notifications)
       .where(and(eq(notifications.userId, user.id), isNull(notifications.readAt)));
+    const conversations = await this.messaging.unreadCounts(user);
     return {
       notifications: rows.map((r) => this.dto(r)),
       unreadNotifications: unread?.n ?? 0,
-      unreadConversations: await this.messaging.unreadConversations(user),
+      unreadConversations: conversations.conversations,
+      unreadMessages: conversations.messages,
     };
   }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { copy } from "@fleettrust/copy";
+import { copy, plural } from "@fleettrust/copy";
 import { ApiError } from "@fleettrust/sdk";
 import type { StaffRole } from "@fleettrust/types";
 import Link from "next/link";
@@ -8,6 +8,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, ViewTransition } from "react";
 
 import { useAccountState } from "@/lib/account";
+import { badgeText, type InboxCounts, useInboxCounts } from "@/lib/inbox-counts";
 import { appNavigation } from "@/lib/nav";
 import { rememberReturnPath } from "@/lib/return-path";
 import { takeExitPath } from "@/lib/session-exit";
@@ -20,7 +21,7 @@ import { SiteNotice } from "./site-notice";
 import { NavMenu } from "./nav-menu";
 import { Brand } from "./site-chrome";
 import { DisplaySettings } from "./display-settings";
-import { Icon } from "./icon";
+import { Icon, type IconName } from "./icon";
 
 /** Pages a suspended member can still use (the API marks them @AllowSuspended). */
 const SUSPENDED_ALLOWED = "/app/appeals";
@@ -83,17 +84,55 @@ function HelpCard() {
   );
 }
 
-/** Top right of every signed-in page, level with the page title: notifications. */
-function AppTopBar() {
+/** One top bar icon with its unread number in the top-right corner (read out after the name). */
+function TopBarLink({
+  href,
+  icon,
+  label,
+  count,
+  unread,
+}: {
+  href: string;
+  icon: IconName;
+  label: string;
+  count: number;
+  unread: { one: string; other: string };
+}) {
+  const badge = badgeText(count);
+  return (
+    <Link className="app-topbar__icon" href={href}>
+      <Icon name={icon} size={21} />
+      <span className="visually-hidden">{label}</span>
+      {badge ? (
+        <>
+          <span className="count-badge" aria-hidden="true">
+            {badge}
+          </span>{" "}
+          <span className="visually-hidden">{plural(count, unread)}</span>
+        </>
+      ) : null}
+    </Link>
+  );
+}
+
+/** Top right of every signed-in page, level with the page title: messages and notifications. */
+function AppTopBar({ counts }: { counts: InboxCounts }) {
   return (
     <div className="app-topbar">
-      <Link
-        className="app-topbar__icon"
+      <TopBarLink
+        href="/app/messages"
+        icon="message"
+        label={copy.web.nav.messages}
+        count={counts.messages}
+        unread={copy.web.shell.unreadMessages}
+      />
+      <TopBarLink
         href="/app/notifications"
-        aria-label={copy.web.nav.notifications}
-      >
-        <Icon name="bell" size={21} />
-      </Link>
+        icon="bell"
+        label={copy.web.nav.notifications}
+        count={counts.notifications}
+        unread={copy.web.shell.unreadNotifications}
+      />
     </div>
   );
 }
@@ -118,6 +157,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const adminRoles = useAdminRoles(account.status === "ready" && account.isStaff);
+  const counts = useInboxCounts();
 
   useEffect(() => {
     if (session.status !== "signed-out") return;
@@ -160,6 +200,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     nav = (
       <NavMenu
         label={copy.web.shell.yourAreas}
+        badges={{
+          "/app/messages": { count: counts.messages, unread: copy.web.shell.unreadMessages },
+          "/app/notifications": {
+            count: counts.notifications,
+            unread: copy.web.shell.unreadNotifications,
+          },
+        }}
         sections={appNavigation(account.organizations, {
           isStaff: account.isStaff,
           adminRoles,
@@ -189,7 +236,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {nav}
         </aside>
         <div className="app-main">
-          <AppTopBar />
+          <AppTopBar counts={counts} />
           <SiteNotice />
           <main id="main" tabIndex={-1} className="container stack stack--lg">
             <ViewTransition>{body}</ViewTransition>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { EmptyState, ErrorNotice, Loading } from "@/components/feedback";
+import { FriendRequestsPanel } from "@/components/friend-requests";
 import { Icon } from "@/components/icon";
 import { PageHeader } from "@/components/layout";
 import { EmptyBox } from "@/components/ui";
@@ -19,7 +20,10 @@ const t = copy.web.app.messages;
 
 const cls = (name: string): string => styles[name] ?? "";
 
-/** Your conversations as rows: avatar initials, title and kind, the time, unread count. */
+/**
+ * Friend requests waiting for an answer, then your conversations as rows: avatar initials, title
+ * and kind, the time, unread count.
+ */
 export default function MessagesPage() {
   const { api } = useSession();
   const conversations = useLoad(() => api.conversations(), "conversations");
@@ -29,6 +33,7 @@ export default function MessagesPage() {
   return (
     <>
       <PageHeader title={t.title} description={t.description} />
+      <FriendRequestsPanel />
       {conversations.status === "loading" ? <Loading /> : null}
       {conversations.status === "error" ? (
         <ErrorNotice error={conversations.error} onRetry={conversations.reload} />

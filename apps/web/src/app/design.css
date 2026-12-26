@@ -195,9 +195,46 @@
   background: var(--color-surface);
 }
 
+/* Unread number in the top-right corner of the messages and bell icons (top bar and sidebar). */
+.app-topbar__icon,
+.nav__icon {
+  position: relative;
+}
+
+.nav__icon {
+  display: inline-grid;
+  place-items: center;
+}
+
+.count-badge {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border: 2px solid var(--color-background);
+  border-radius: 999px;
+  background: var(--color-danger);
+  color: var(--color-on-danger);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.nav__icon .count-badge {
+  top: -9px;
+  right: -11px;
+  border-color: var(--color-surface);
+}
+
 .app-main > main > :first-child,
 .app-main > main > .page-header:first-of-type {
-  padding-right: 56px;
+  padding-right: 112px;
 }
 
 /* --- Page header ------------------------------------------------------------------------ */

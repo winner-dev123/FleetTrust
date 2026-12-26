@@ -15,7 +15,7 @@ describe("website security headers", () => {
   it("only lets the page talk to the API and Firebase Auth, and never be framed", () => {
     const csp = contentSecurityPolicy(production, { development: false });
     expect(csp).toContain(
-      "connect-src 'self' https://api.fleettrust.example https://identitytoolkit.googleapis.com https://securetoken.googleapis.com;",
+      "connect-src 'self' https://api.fleettrust.example wss://api.fleettrust.example https://identitytoolkit.googleapis.com https://securetoken.googleapis.com;",
     );
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain("object-src 'none'");

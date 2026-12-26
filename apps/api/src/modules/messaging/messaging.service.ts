@@ -1076,8 +1076,9 @@ export class MessagingService {
     return this.dto(user, access);
   }
 
-  /** Conversations with unread messages (for the inbox badge). */
-  async unreadConversations(user: User): Promise<number> {
-    return (await this.list(user)).filter((c) => c.unread > 0).length;
+  /** Conversations with unread messages, and unread messages in total (the inbox badges). */
+  async unreadCounts(user: User): Promise<{ conversations: number; messages: number }> {
+    const unread = (await this.list(user)).map((c) => c.unread).filter((n) => n > 0);
+    return { conversations: unread.length, messages: unread.reduce((sum, n) => sum + n, 0) };
   }
 }

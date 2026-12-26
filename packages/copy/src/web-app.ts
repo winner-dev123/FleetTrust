@@ -249,6 +249,9 @@ export const webApp = {
   },
 
   conversation: {
+    typing: "{name} is typing…",
+    someoneTyping: "Someone is typing…",
+    sending: "Sending…",
     messages: "Messages",
     empty: "No messages yet.",
     you: "You",

@@ -41,6 +41,8 @@ const MAX_FRAMES_PER_10S = 200;
  * filled from the database. Concurrent sends commit in seq order but can publish out of order.
  */
 export const GAP_WAIT_MS = 1_000;
+/** "Typing" signals from one socket in one conversation go out at most this often. */
+export const TYPING_INTERVAL_MS = 2_000;
 
 interface Subscription {
   access: ConversationAccess;
@@ -56,6 +58,8 @@ interface Subscription {
   /** Live messages that arrived ahead of a gap, by seq, held until the gap closes. */
   pending: Map<number, RawMessage>;
   gapTimer: NodeJS.Timeout | null;
+  /** When this socket last announced typing here (throttled to TYPING_INTERVAL_MS). */
+  typingAt: number;
   unsubscribe: () => Promise<void>;
 }
 
@@ -245,6 +249,9 @@ export class RealtimeGateway implements OnApplicationBootstrap, OnApplicationShu
           this.send(c, { type: "error", code: "not_found", conversationId: frame.conversationId });
         });
         return;
+      case "typing":
+        await this.typing(c, user, frame.conversationId);
+        return;
     }
   }
 
@@ -301,6 +308,7 @@ export class RealtimeGateway implements OnApplicationBootstrap, OnApplicationShu
       buffer: [],
       pending: new Map(),
       gapTimer: null,
+      typingAt: 0,
       unsubscribe: () => Promise.resolve(),
     };
     c.subscriptions.set(conversationId, sub);
@@ -337,6 +345,24 @@ export class RealtimeGateway implements OnApplicationBootstrap, OnApplicationShu
       lastSeq: Math.max(sub.lastSeq, access.conversation.lastSeq),
     });
     for (const payload of buffered) await this.deliver(c, user, conversationId, sub, payload);
+  }
+
+  /**
+   * Tells the others in a conversation that this person is typing. Only from a socket that is
+   * subscribed there and may send; throttled, never stored. Groups carry the person's name, the
+   * other kinds don't need it (the conversation title already names the other side).
+   */
+  private async typing(c: Connection, user: User, conversationId: string): Promise<void> {
+    const sub = c.subscriptions.get(conversationId);
+    if (sub?.access.readOnly !== null) return;
+    const now = Date.now();
+    if (now - sub.typingAt < TYPING_INTERVAL_MS) return;
+    sub.typingAt = now;
+    await this.bus.publish(`conversation:${conversationId}`, {
+      type: "typing",
+      userId: user.id,
+      name: sub.access.conversation.kind === "group" ? user.displayName : null,
+    });
   }
 
   /** Sends one message (unless its sender is blocked) and advances the cursor. */
@@ -445,6 +471,7 @@ export class RealtimeGateway implements OnApplicationBootstrap, OnApplicationShu
         sub.blocked = await this.messaging.blockedFor(user.id);
     }
     const event = payload as
+      | { type: "typing"; userId: string; name: string | null }
       | { type: "message"; message: RawMessage }
       | { type: "refresh"; messageId: string }
       | {
@@ -455,6 +482,11 @@ export class RealtimeGateway implements OnApplicationBootstrap, OnApplicationShu
         };
     if (event.type === "message") {
       this.acceptMessage(c, user, conversationId, sub, event.message);
+      return;
+    }
+    if (event.type === "typing") {
+      if (event.userId === user.id || sub.blocked.has(event.userId)) return;
+      this.send(c, { type: "typing", conversationId, name: event.name });
       return;
     }
     if (event.type === "refresh") {

@@ -120,7 +120,12 @@ export class FakeApi {
       body: { items: [f.articleSummary], nextCursor: null, label: COMMUNITY_CONTENT_LABEL },
     }));
     this.on("GET", "/v1/me/inbox", () => ({
-      body: { notifications: [], unreadNotifications: 0, unreadConversations: 0 },
+      body: {
+        notifications: [],
+        unreadNotifications: 0,
+        unreadConversations: 0,
+        unreadMessages: 0,
+      },
     }));
   }
 

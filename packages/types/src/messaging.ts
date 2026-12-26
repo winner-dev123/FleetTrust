@@ -238,6 +238,8 @@ export const inboxSchema = z.object({
   notifications: z.array(notificationSchema),
   unreadNotifications: z.number().int(),
   unreadConversations: z.number().int(),
+  /** Unread messages across all conversations (the number on the messages icon). */
+  unreadMessages: z.number().int(),
 });
 export type InboxDto = z.infer<typeof inboxSchema>;
 
@@ -261,6 +263,8 @@ export const clientFrameSchema = z.discriminatedUnion("type", [
     .object({ type: z.literal("read"), conversationId: z.uuid(), seq: z.number().int().min(0) })
     .strict(),
   z.object({ type: z.literal("ping") }).strict(),
+  /** "I am typing" in a subscribed conversation; send at most every few seconds while typing. */
+  z.object({ type: z.literal("typing"), conversationId: z.uuid() }).strict(),
 ]);
 export type ClientFrame = z.input<typeof clientFrameSchema>;
 
@@ -275,6 +279,11 @@ export type ServerFrame =
   | { type: "receipt"; conversationId: string; side: "peer"; seq: number }
   | { type: "inbox"; conversationId: string | null; lastSeq: number | null }
   | { type: "notification"; notification: NotificationDto }
+  /**
+   * Someone else in the conversation is typing. `name` is set in groups; in direct and request
+   * conversations it is null and the conversation's title names the other side.
+   */
+  | { type: "typing"; conversationId: string; name: string | null }
   | { type: "pong" }
   | { type: "error"; code: string; conversationId?: string };
 

@@ -1,14 +1,23 @@
 "use client";
 
-import { copy } from "@fleettrust/copy";
-import { formatDate, localizeFixed, type MessageDto, titleCase } from "@fleettrust/types";
-import { errorMessage } from "@fleettrust/sdk";
+import { copy, fill } from "@fleettrust/copy";
+import {
+  type ConversationDto,
+  formatDate,
+  localizeFixed,
+  type MessageDto,
+  titleCase,
+} from "@fleettrust/types";
+import { errorMessage, RealtimeClient } from "@fleettrust/sdk";
 import Link from "next/link";
-import { type SubmitEvent, use, useEffect, useRef, useState } from "react";
+import { type SubmitEvent, use, useEffect, useMemo, useRef, useState } from "react";
 
 import { Button } from "@/components/button";
 import { ErrorNotice, Loading } from "@/components/feedback";
 import { Icon } from "@/components/icon";
+import { webEnv } from "@/env";
+import { firebaseAuth } from "@/lib/firebase";
+import { browserSocket, realtimeUrl } from "@/lib/realtime";
 import { useSession } from "@/lib/session";
 import { useLoad } from "@/lib/use-load";
 
@@ -19,7 +28,31 @@ const t = copy.web.app.conversation;
 
 const cls = (name: string): string => styles[name] ?? "";
 
+/** Polling, only while the realtime socket is not live (blocked, offline, reconnecting). */
 const REFRESH_MS = 10_000;
+/** "… is typing" disappears this long after the last signal (they repeat every few seconds). */
+const TYPING_SHOWN_MS = 6_000;
+
+/** A message on its way: shown at once, replaced by the stored one when the API answers. */
+interface Pending {
+  clientMessageId: string;
+  body: string;
+}
+
+/** Loaded and live messages together: one per id (the newest version), in seq order. */
+function merge(loaded: readonly MessageDto[], arrived: readonly MessageDto[]): MessageDto[] {
+  const byId = new Map<string, MessageDto>();
+  for (const message of [...loaded, ...arrived]) byId.set(message.id, message);
+  return [...byId.values()].sort((a, b) => a.seq - b.seq);
+}
+
+/** Who is typing, in words: the name in groups, otherwise the other side (the title). */
+function typingText(conversation: ConversationDto, name: string | null): string {
+  if (name !== null) return fill(t.typing, { name });
+  return conversation.kind === "group"
+    ? t.someoneTyping
+    : fill(t.typing, { name: conversation.title });
+}
 
 /** A left-pointing arrow for the back link. */
 function Back() {
@@ -61,8 +94,9 @@ function Send() {
 
 /**
  * A conversation as a chat card: header with the other side, bubbles grouped by day, and a
- * composer bar. New messages are fetched every few seconds (the realtime socket is used by the
- * mobile app; the web falls back to polling, ADR-0031).
+ * composer bar. Messages and "typing" arrive over the realtime socket (ADR-0024); while it is
+ * not live the page polls instead (ADR-0031). A sent message shows at once, marked "Sending…",
+ * until the API confirms it.
  */
 export default function ConversationPage(props: PageProps<"/app/messages/[id]">) {
   const { id } = use(props.params);
@@ -76,48 +110,120 @@ export default function ConversationPage(props: PageProps<"/app/messages/[id]">)
   }, `conversation-${id}`);
   const [body, setBody] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [arrived, setArrived] = useState<MessageDto[]>([]);
+  const [pending, setPending] = useState<Pending[]>([]);
+  const [typing, setTyping] = useState<{ name: string | null } | null>(null);
+  const [live, setLive] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
+  const realtime = useRef<RealtimeClient | null>(null);
   const { reload } = thread;
-  const lastSeq = thread.status === "ready" ? (thread.data.messages.at(-1)?.seq ?? 0) : 0;
-
+  const loaded = thread.status === "ready" ? thread.data.messages : null;
+  const ordered = useMemo(() => merge(loaded ?? [], arrived), [loaded, arrived]);
+  const lastSeq = ordered.at(-1)?.seq ?? 0;
+  const ready = loaded !== null;
+  const watchFrom = useRef(0);
   useEffect(() => {
+    watchFrom.current = lastSeq;
+  });
+
+  // The realtime socket, from the first load on: new messages, edits and "typing".
+  useEffect(() => {
+    if (!ready) return;
+    let typingTimer: number | undefined;
+    const client = new RealtimeClient({
+      url: realtimeUrl(webEnv.apiUrl),
+      token: async () => (await firebaseAuth().currentUser?.getIdToken()) ?? null,
+      createSocket: browserSocket,
+      onMessage: (_, message) => {
+        setArrived((list) => [...list, message]);
+        if (!message.sender.mine) setTyping(null);
+      },
+      onMessageUpdated: (_, message) => {
+        setArrived((list) => [...list, message]);
+      },
+      onTruncated: reload,
+      onTyping: (_, name) => {
+        setTyping({ name });
+        window.clearTimeout(typingTimer);
+        typingTimer = window.setTimeout(() => {
+          setTyping(null);
+        }, TYPING_SHOWN_MS);
+      },
+      onStatus: (status) => {
+        setLive(status === "live");
+      },
+    });
+    realtime.current = client;
+    const stop = client.watch(id, watchFrom.current);
+    const onVisibility = () => {
+      client.setForeground(document.visibilityState === "visible");
+    };
+    const onOnline = () => {
+      client.setOnline(true);
+    };
+    const onOffline = () => {
+      client.setOnline(false);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+      window.clearTimeout(typingTimer);
+      stop();
+      client.close();
+      realtime.current = null;
+    };
+  }, [id, ready, reload]);
+
+  // Polling only while the socket isn't live.
+  useEffect(() => {
+    if (live) return;
     const timer = window.setInterval(reload, REFRESH_MS);
     return () => {
       window.clearInterval(timer);
     };
-  }, [reload]);
+  }, [live, reload]);
 
   useEffect(() => {
     if (lastSeq > 0) void api.markConversationRead(id, lastSeq).catch(() => undefined);
   }, [api, id, lastSeq]);
 
-  // Keep the newest message in view as messages arrive.
+  // Keep the newest message in view as messages arrive, are sent, or someone starts typing.
+  const typingShown = typing !== null;
   useEffect(() => {
     const list = listRef.current;
     if (list) list.scrollTop = list.scrollHeight;
-  }, [lastSeq]);
+  }, [lastSeq, pending.length, typingShown]);
 
   async function send(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (body.trim() === "") return;
-    setBusy(true);
+    const text = body.trim();
+    if (text === "") return;
+    const clientMessageId = crypto.randomUUID();
+    setPending((list) => [...list, { clientMessageId, body: text }]);
+    setBody("");
     setError(null);
     try {
-      await api.sendMessage(id, { clientMessageId: crypto.randomUUID(), body: body.trim() });
-      setBody("");
-      reload();
+      const message = await api.sendMessage(id, { clientMessageId, body: text });
+      setArrived((list) => [...list, message]);
     } catch (failure) {
       setError(errorMessage(failure));
+      // Give the text back, unless something new was typed meanwhile.
+      setBody((current) => (current === "" ? text : current));
     } finally {
-      setBusy(false);
+      setPending((list) => list.filter((item) => item.clientMessageId !== clientMessageId));
     }
   }
 
   if (thread.status === "loading") return <Loading />;
   if (thread.status === "error") return <ErrorNotice error={thread.error} onRetry={reload} />;
-  const { conversation, messages } = thread.data;
-  const ordered = [...messages].sort((a, b) => a.seq - b.seq);
+  const { conversation } = thread.data;
+  const waiting = pending.filter(
+    (item) => !ordered.some((message) => message.clientMessageId === item.clientMessageId),
+  );
 
   return (
     <>
@@ -160,7 +266,9 @@ export default function ConversationPage(props: PageProps<"/app/messages/[id]">)
           aria-label={t.messages}
         >
           <ol className={cls("list")} aria-live="polite">
-            {ordered.length === 0 ? <li className={cls("empty")}>{t.empty}</li> : null}
+            {ordered.length === 0 && waiting.length === 0 ? (
+              <li className={cls("empty")}>{t.empty}</li>
+            ) : null}
             {ordered.map((message, index) => {
               const previous = ordered[index - 1];
               const newDay = !previous || dayKey(previous.createdAt) !== dayKey(message.createdAt);
@@ -173,8 +281,30 @@ export default function ConversationPage(props: PageProps<"/app/messages/[id]">)
                 />
               );
             })}
+            {waiting.map((item) => (
+              <li key={item.clientMessageId} className={`${cls("message")} ${cls("mine")}`}>
+                <div className={`${cls("bubble")} ${cls("sending")}`}>
+                  <p className="visually-hidden">{t.you}</p>
+                  <p className={cls("body")}>{item.body}</p>
+                  <span className={cls("time")}>{t.sending}</span>
+                </div>
+              </li>
+            ))}
           </ol>
         </div>
+
+        <p className={cls("typing")} aria-live="polite">
+          {typing ? (
+            <>
+              <span className={cls("dots")} aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+              {typingText(conversation, typing.name)}
+            </>
+          ) : null}
+        </p>
 
         {conversation.canSend ? (
           <form className={cls("composer")} onSubmit={(event) => void send(event)}>
@@ -194,9 +324,10 @@ export default function ConversationPage(props: PageProps<"/app/messages/[id]">)
                 aria-describedby={error ? "chat-error" : undefined}
                 onChange={(event) => {
                   setBody(event.target.value);
+                  if (event.target.value.trim() !== "") realtime.current?.typing(id);
                 }}
               />
-              <Button type="submit" busy={busy} className={cls("send")}>
+              <Button type="submit" className={cls("send")}>
                 <Send />
                 <span className="visually-hidden">{t.send}</span>
               </Button>

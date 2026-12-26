@@ -1,11 +1,18 @@
 "use client";
 
 import { copy, fill } from "@fleettrust/copy";
-import { formatDate, intlLocale, notificationHref, type NotificationDto } from "@fleettrust/types";
+import {
+  formatDate,
+  type FriendRequestDto,
+  intlLocale,
+  notificationHref,
+  type NotificationDto,
+} from "@fleettrust/types";
 import Link from "next/link";
 import { useState } from "react";
 
-import { Badge, EmptyState, ErrorNotice, Loading } from "@/components/feedback";
+import { Badge, EmptyState, ErrorNotice, Loading, Notice } from "@/components/feedback";
+import { FriendRequestActions, type FriendRequestOutcome } from "@/components/friend-requests";
 import { Icon, type IconName } from "@/components/icon";
 import { PageHeader } from "@/components/layout";
 import { EmptyBox } from "@/components/ui";
@@ -66,13 +73,24 @@ function ago(iso: string, now = Date.now()): string {
 export default function NotificationsPage() {
   const { api } = useSession();
   const inbox = useLoad(() => api.inbox(), "inbox");
+  // Friend requests still waiting for an answer get Accept and Decline on their notification.
+  const requests = useLoad(() => api.friendRequests("incoming"), "notification-friend-requests");
   const [unreadOnly, setUnreadOnly] = useState(false);
+  const [outcome, setOutcome] = useState<FriendRequestOutcome | null>(null);
+  const pending = new Map(
+    (requests.status === "ready" ? requests.data : []).map((request) => [request.id, request]),
+  );
 
   const unread = inbox.status === "ready" ? inbox.data.unreadNotifications : 0;
 
   return (
     <>
       <PageHeader title={t.title} description={t.description} />
+      {outcome ? (
+        <Notice tone={outcome.ok ? "success" : "danger"} live="polite">
+          <p>{outcome.text}</p>
+        </Notice>
+      ) : null}
       {inbox.status === "loading" ? <Loading /> : null}
       {inbox.status === "error" ? <ErrorNotice error={inbox.error} onRetry={inbox.reload} /> : null}
       {inbox.status === "ready" ? (
@@ -120,6 +138,12 @@ export default function NotificationsPage() {
                 (notification) => !unreadOnly || notification.readAt === null,
               )}
               onRead={(id) => void api.markNotificationRead(id).then(inbox.reload, inbox.reload)}
+              pending={pending}
+              onAnswered={(id, result) => {
+                setOutcome(result);
+                requests.reload();
+                void api.markNotificationRead(id).then(inbox.reload, inbox.reload);
+              }}
             />
           </section>
         )
@@ -131,9 +155,14 @@ export default function NotificationsPage() {
 function Rows({
   notifications,
   onRead,
+  pending,
+  onAnswered,
 }: {
   notifications: readonly NotificationDto[];
   onRead: (id: string) => void;
+  /** Incoming friend requests still open, by id. */
+  pending: ReadonlyMap<string, FriendRequestDto>;
+  onAnswered: (notificationId: string, outcome: FriendRequestOutcome) => void;
 }) {
   if (notifications.length === 0) {
     return (
@@ -147,6 +176,10 @@ function Rows({
       {notifications.map((notification) => {
         const href = notificationHref(notification);
         const fresh = notification.readAt === null;
+        const request =
+          notification.kind === "friend_request"
+            ? pending.get(notification.data["requestId"] ?? "")
+            : undefined;
         return (
           <li
             key={notification.id}
@@ -161,6 +194,14 @@ function Rows({
                 {fresh ? <Badge tone="caution">{t.newMark}</Badge> : null}
               </p>
               <p className={cls("body")}>{notification.body}</p>
+              {request ? (
+                <FriendRequestActions
+                  request={request}
+                  onDone={(result) => {
+                    onAnswered(notification.id, result);
+                  }}
+                />
+              ) : null}
               {href ? (
                 <Link className={cls("open")} href={href}>
                   {t.open}

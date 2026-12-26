@@ -216,6 +216,64 @@
 
 /* --- Composer ------------------------------------------------------------------------------- */
 
+/* A message on its way, before the API confirms it. */
+.sending {
+  opacity: 0.7;
+}
+
+/* "Sam is typing…" between the messages and the composer; keeps its height so nothing jumps. */
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 var(--space-md);
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots span {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
 .composer {
   display: grid;
   gap: 8px;

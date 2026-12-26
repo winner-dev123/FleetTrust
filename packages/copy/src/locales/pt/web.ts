@@ -69,6 +69,11 @@ export const web: WebMessages = {
   },
 
   shell: {
+    unreadMessages: { one: "{count} mensagem por ler", other: "{count} mensagens por ler" },
+    unreadNotifications: {
+      one: "{count} notificação por ler",
+      other: "{count} notificações por ler",
+    },
     findServices: "Encontrar serviços",
     signOut: "Terminar sessão",
     loadingAccount: "A carregar a sua conta…",
